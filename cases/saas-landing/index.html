@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pierline 落地页 · Forlan</title>
-<meta name="description" content="个人概念项目：为虚构的外贸订单跟踪 SaaS 设计落地页。先定构图灰稿，首屏出 3 种版式 × 深浅两版评选，再精修、拼整页。">
+<title>Pierline落地页 · Forlan</title>
+<meta name="description" content="个人概念项目：为虚构的外贸订单跟踪SaaS设计落地页。先定构图灰稿，首屏出3种版式 × 深浅两版评选，再精修、拼整页。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -85,7 +85,8 @@ header.site{position:sticky;top:0;z-index:20;background:rgba(246,245,241,.85);ba
 .s-row.alert.lit .tag{opacity:1}
 .s-lead{position:absolute;left:1059px;top:548px;width:2px;height:0;background:repeating-linear-gradient(180deg,var(--pl-amber) 0 4px,transparent 4px 8px);transition:height .3s ease}
 .s-lead.on{height:46px}
-.s-lead::after{content:"";position:absolute;left:-3px;bottom:-4px;width:8px;height:8px;border-radius:50%;background:var(--pl-amber);opacity:0}
+.s-lead{display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.s-lead::after{content:"";flex:none;width:8px;height:8px;margin-bottom:-4px;border-radius:50%;background:var(--pl-amber);opacity:0}
 .s-lead.on::after{opacity:1}
 .s-ai{position:absolute;left:1020px;top:330px;width:340px;padding:20px;border-radius:12px;background:#1A1F27;border:1px solid rgba(245,165,36,.55);box-shadow:0 16px 40px rgba(0,0,0,.5)}
 .s-ai .hd{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--pl-t3)}
@@ -184,9 +185,9 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--muted);text-align:center}
 <main>
   <section class="case-hero">
     <div class="wrap">
-      <div class="eyebrow">案例 02 · 落地页</div>
-      <h1>Pierline 外贸订单塔台 · 落地页</h1>
-      <p class="sum">给一个虚构的外贸订单跟踪 SaaS 做官网首页。先定每块的构图，首屏出 3 种版式、深浅各一版，打分选出一个再精修，最后用组件拼成整页。</p>
+      <div class="eyebrow">案例02 · 落地页</div>
+      <h1>Pierline外贸订单塔台 · 落地页</h1>
+      <p class="sum">给一个虚构的外贸订单跟踪SaaS做官网首页。先定每块的构图，首屏出3种版式、深浅各一版，打分选出一个再精修，最后用组件拼成整页。</p>
       <dl class="meta">
         <div><dt>项目类型</dt><dd>个人概念项目</dd></div>
         <div><dt>范围</dt><dd>6个模块＋首屏3×2方案</dd></div>
@@ -195,7 +196,7 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--muted);text-align:center}
       </dl>
 
       <div class="demo">
-        <div class="demo-frame" id="demoFrame" aria-label="Pierline 首屏演示：订单列表里一票货亮起预警，AI 给出补救建议">
+        <div class="demo-frame" id="demoFrame" aria-label="Pierline首屏演示：订单列表里一票货亮起预警，AI给出补救建议">
           <div class="stage" id="stage">
             <div class="s-nav">
               <div class="s-logo"><span class="s-mark"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 9a5 5 0 0 1 5-5" stroke="#0E1116" stroke-width="2" stroke-linecap="round"/><circle cx="8" cy="9" r="1.8" fill="#0E1116"/></svg></span>Pierline</div>
@@ -203,17 +204,17 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--muted);text-align:center}
               <div class="s-right"><span>登录</span><span class="s-btn sm pri">免费试用</span></div>
             </div>
             <div class="s-title">每一票货，出事之前你先知道</div>
-            <div class="s-sub">Pierline 把生产、验货、订舱、到港的消息收进一张塔台屏。哪票要延误，提前亮给你看，还附上补救办法。</div>
-            <div class="s-cta"><span class="s-btn pri">免费试用 14 天</span><span class="s-btn gho">看 2 分钟演示</span></div>
-            <div class="s-read mono">38 票在途 · <b>2 票要出事</b> · 更新于 09:42</div>
+            <div class="s-sub">Pierline把生产、验货、订舱、到港的消息收进一张塔台屏。哪票要延误，提前亮给你看，还附上补救办法。</div>
+            <div class="s-cta"><span class="s-btn pri">免费试用14天</span><span class="s-btn gho">看2分钟演示</span></div>
+            <div class="s-read mono">38票在途 · <b>2票要出事</b> · 更新于09:42</div>
             <div class="s-tray"></div>
             <div class="s-ui">
               <div class="s-side"><b>塔台</b><span class="on">全部在途&nbsp; 38</span><span class="warn">要出事的&nbsp; 2</span><span>本周到港&nbsp; 9</span><span>已完成</span></div>
               <div class="s-main">
-                <h4>在途订单<small>38 票 · 按预计到港排序</small></h4>
+                <h4>在途订单<small>38票 · 按预计到港排序</small></h4>
                 <div class="s-row head"><span>订单</span><span>客户</span><span>品名</span><span>进度</span><span>预计到港</span><span>状态</span></div>
                 <div class="s-row bin"><span class="id mono">PO-24103</span><span>Bremer GmbH</span><span>不锈钢水槽</span><span class="dots"><i class="t"></i><u class="t"></u><i class="t"></i><u class="t"></u><i class="t"></i><u class="t"></u><i class="t"></i><u></u><i></i><u></u><i></i></span><span class="mono">12-19</span><span class="tag">正常</span></div>
-                <div class="s-row alert bin" id="alertRow"><span class="id mono">PO-24118</span><span>Lumio Ltd.</span><span>LED 面板灯</span><span class="dots"><i class="t"></i><u class="t"></u><i class="t"></i><u class="a"></u><i class="a"></i><u></u><i></i><u></u><i></i><u></u><i></i></span><span class="eta mono">12-21 → 12-24</span><span class="tag amber">验货延期</span></div>
+                <div class="s-row alert bin" id="alertRow"><span class="id mono">PO-24118</span><span>Lumio Ltd.</span><span>LED面板灯</span><span class="dots"><i class="t"></i><u class="t"></u><i class="t"></i><u class="a"></u><i class="a"></i><u></u><i></i><u></u><i></i><u></u><i></i></span><span class="eta mono">12-21 → 12-24</span><span class="tag amber">验货延期</span></div>
                 <div class="s-row bin"><span class="id mono">PO-24121</span><span>Casa Norte</span><span>陶瓷餐具</span><span class="dots"><i class="t"></i><u class="t"></u><i class="t"></i><u class="t"></u><i class="t"></i><u></u><i></i><u></u><i></i><u></u><i></i></span><span class="mono">12-26</span><span class="tag">正常</span></div>
                 <div class="s-row bin"><span class="id mono">PO-24127</span><span>Kiwa Trading</span><span>户外折叠椅</span><span class="dots"><i class="t"></i><u></u><i></i><u></u><i></i><u></u><i></i><u></u><i></i><u></u><i></i></span><span class="mono">01-03</span><span class="tag">正常</span></div>
                 <div class="s-row bin"><span class="id mono">PO-24130</span><span>Atlas Home</span><span>棉麻抱枕套</span><span class="dots"><i class="t"></i><u class="t"></u><i class="t"></i><u class="t"></u><i class="t"></i><u class="t"></u><i class="t"></i><u class="t"></u><i class="t"></i><u></u><i></i></span><span class="mono">12-17</span><span class="tag blue">已离港</span></div>
@@ -223,8 +224,8 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--muted);text-align:center}
             <div class="s-lead" id="lead"></div>
             <div class="s-ai bin" id="aiCard">
               <div class="hd mono"><i></i>Pierline AI · 刚刚</div>
-              <p>PO-24118 验货延期 2 天，按现在的船期会错过 12-18 截关。</p>
-              <small>建议：改订 12-22 的船，预计到港晚 3 天；或申请加急验货，费用约 ¥600。</small>
+              <p>PO-24118验货延期2天，按现在的船期会错过12-18截关。</p>
+              <small>建议：改订12-22的船，预计到港晚3天；或申请加急验货，费用约 ¥600。</small>
               <div class="b"><span style="background:var(--pl-teal);color:var(--pl-night)">通知客户</span><span style="border:1px solid rgba(242,244,247,.25)">改订舱位</span></div>
             </div>
           </div>
@@ -269,12 +270,12 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--muted);text-align:center}
       <div class="gray-grid">
         <figure class="shot"><img src="img/gray.jpg" width="1274" height="2200" alt="Figma里的构图灰稿：六个模块各用一种构图手法，右侧写着手法、理由和动效" loading="lazy"><figcaption>Figma里的构图灰稿，右栏写着每块的手法、理由和动效。</figcaption></figure>
         <ol class="mods">
-          <li><span class="n">01 首屏</span><div><b>出框托板</b><span>产品界面越过首屏下沿压进下一块，把「冷静的屏」和「乱糟糟的现实」连成一个动作。</span></div></li>
-          <li><span class="n">02 痛点</span><div><b>层叠纵深</b><span>微信、邮件、跟单表、电话记录叠成一摞没理过的纸，「散」最直观的样子。</span></div></li>
-          <li><span class="n">03 航线</span><div><b>路线连线</b><span>一票货6个站排成一条线，卡住的验货站亮琥珀，下面带出AI建议。</span></div></li>
-          <li><span class="n">04 结果</span><div><b>大字压图</b><span>超大「3天」压在底层当锚点，三张数字卡浮在上面。</span></div></li>
-          <li><span class="n">05 同行</span><div><b>传送带</b><span>评价卡高低错落挂在一条轨道上，末张出血，像一群真实的人。</span></div></li>
-          <li><span class="n">06 收尾</span><div><b>票根</b><span>「14天免费试用」做成一张票，撕线右边就是按钮。</span></div></li>
+          <li><span class="n">01首屏</span><div><b>出框托板</b><span>产品界面越过首屏下沿压进下一块，把「冷静的屏」和「乱糟糟的现实」连成一个动作。</span></div></li>
+          <li><span class="n">02痛点</span><div><b>层叠纵深</b><span>微信、邮件、跟单表、电话记录叠成一摞没理过的纸，「散」最直观的样子。</span></div></li>
+          <li><span class="n">03航线</span><div><b>路线连线</b><span>一票货6个站排成一条线，卡住的验货站亮琥珀，下面带出AI建议。</span></div></li>
+          <li><span class="n">04结果</span><div><b>大字压图</b><span>超大「3天」压在底层当锚点，三张数字卡浮在上面。</span></div></li>
+          <li><span class="n">05同行</span><div><b>传送带</b><span>评价卡高低错落挂在一条轨道上，末张出血，像一群真实的人。</span></div></li>
+          <li><span class="n">06收尾</span><div><b>票根</b><span>「14天免费试用」做成一张票，撕线右边就是按钮。</span></div></li>
         </ol>
       </div>
       <p class="note">原本想在首屏和第二块之间做一道波浪衔接（内容是航运，有来由），但首屏的界面会跨过这条接缝，所以按规矩改成直线，靠出框本身把两块连起来。</p>
@@ -292,18 +293,18 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--muted);text-align:center}
         </div>
       </div>
       <div class="tabs" role="group" aria-label="切换方案">
-        <button type="button" data-s="a" aria-pressed="true">A 出框托板</button>
-        <button type="button" data-s="b" aria-pressed="false">B 雷达中轴</button>
-        <button type="button" data-s="c" aria-pressed="false">C 斜切前后</button>
+        <button type="button" data-s="a" aria-pressed="true">A出框托板</button>
+        <button type="button" data-s="b" aria-pressed="false">B雷达中轴</button>
+        <button type="button" data-s="c" aria-pressed="false">C斜切前后</button>
         <span class="sep"></span>
         <button type="button" data-m="dark" aria-pressed="true">深色</button>
         <button type="button" data-m="light" aria-pressed="false">浅色</button>
       </div>
       <figure class="shot"><img id="schemeImg" src="img/a-dark.jpg" width="1440" height="680" alt="首屏方案A深色版"><figcaption id="schemeCap">方案A · 深色</figcaption></figure>
       <div class="scheme-text">
-        <div class="win"><b>A 出框托板<span class="win-tag">胜出</span></b><span>产品界面就是主视觉，托在托板上越出首屏；要出事的那行亮琥珀，AI卡压在上面给建议。代价：概念要靠界面自己演示才出得来。</span></div>
-        <div><b>B 雷达中轴</b><span>每票货是雷达上的一个光点，要出事的那个拉出预警卡。概念最直接、最好记；代价：3秒内看不出这是什么产品。</span></div>
-        <div><b>C 斜切前后</b><span>左边散落的消息，斜线右边理成一条时间线。前后对比清楚；代价：首屏同时讲痛点和产品，有点挤。</span></div>
+        <div class="win"><b>A出框托板<span class="win-tag">胜出</span></b><span>产品界面就是主视觉，托在托板上越出首屏；要出事的那行亮琥珀，AI卡压在上面给建议。代价：概念要靠界面自己演示才出得来。</span></div>
+        <div><b>B雷达中轴</b><span>每票货是雷达上的一个光点，要出事的那个拉出预警卡。概念最直接、最好记；代价：3秒内看不出这是什么产品。</span></div>
+        <div><b>C斜切前后</b><span>左边散落的消息，斜线右边理成一条时间线。前后对比清楚；代价：首屏同时讲痛点和产品，有点挤。</span></div>
       </div>
       <div class="table-scroll">
       <table class="score">
@@ -404,7 +405,7 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--muted);text-align:center}
   </section>
 
   <div class="wrap next">
-    <a href="../b2b-design-system/">← 上一个：Norvik 组件库</a>
+    <a href="../b2b-design-system/">← 上一个：Norvik组件库</a>
     <a href="../../#work">返回全部作品 →</a>
   </div>
 </main>
