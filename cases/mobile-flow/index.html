@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Norvik 移动端流程 · Forlan</title>
+<meta name="description" content="个人概念项目：采购员在手机上从下单、付款、跟踪物流到当场收货的完整流程，6 屏主流程加 4 种容易卡住人的状态。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F5F1;--surface:#FFFFFF;--ink:#1C1C1E;--muted:#6B6B70;--line:#E3E1DA;--accent:#2E5BFF;--max:1120px;--nv:#0E7C6B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans SC",-apple-system,"PingFang SC",sans-serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+header.site{position:sticky;top:0;z-index:20;background:rgba(246,245,241,.85);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:700;font-size:17px}
+.back{font-size:14px;color:var(--muted)}
+.back:hover{color:var(--ink)}
+.case-hero{padding:88px 0 40px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--accent);margin-bottom:16px}
+.case-hero h1{font-size:clamp(34px,5vw,56px);line-height:1.15;font-weight:700;letter-spacing:-.02em;max-width:860px}
+.case-hero .sum{margin-top:20px;font-size:18px;color:var(--muted);max-width:700px}
+.meta{margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.meta div{padding:18px 20px 0 0}
+.meta dt{font-size:13px;color:var(--muted)}
+.meta dd{font-size:15px;font-weight:600;margin-top:4px}
+.cover{margin-top:40px;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+
+.chapter{padding:80px 0;border-top:1px solid var(--line)}
+.chapter-head{display:grid;grid-template-columns:120px 1fr;gap:24px;margin-bottom:40px}
+.chapter-no{font-size:14px;font-weight:600;color:var(--muted);line-height:40px}
+.chapter h2{font-size:clamp(26px,3.4vw,34px);line-height:1.25;font-weight:700}
+.chapter .lead{margin-top:12px;color:var(--muted);max-width:660px}
+.points{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.point{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.point b{display:block;font-size:16px;margin-bottom:6px}
+.point span{font-size:14px;color:var(--muted)}
+
+.phone{border-radius:28px;box-shadow:0 18px 40px -20px rgba(28,28,30,.35),0 0 0 1px rgba(28,28,30,.06);overflow:hidden;background:#F8FAFB}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:260px;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 24px 24px;margin:0 -24px;scrollbar-width:thin}
+.strip figure{scroll-snap-align:start}
+.step-no{display:flex;align-items:center;gap:10px;margin:18px 0 6px;font-weight:700;font-size:16px}
+.step-no i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--nv);color:#fff;font-size:13px}
+.strip figcaption p,.states figcaption p{font-size:14px;color:var(--muted)}
+.hint{font-size:13px;color:var(--muted);margin-top:4px}
+
+.states{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.states figcaption b{display:block;margin:16px 0 4px;font-size:16px}
+.states .tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;margin-bottom:2px}
+.tag.load{background:#F2F4F6;color:#5B6573}.tag.err{background:#FDECEC;color:#D23F3F}.tag.empty{background:#EAF1FD;color:#2F6FDE}.tag.warn{background:#FFF4E0;color:#B86E00}
+
+.decisions{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px}
+.decisions th,.decisions td{text-align:left;padding:16px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+.decisions th{font-size:13px;color:var(--muted);font-weight:500;background:#FAF9F6}
+.decisions td:first-child{font-weight:600;width:28%}
+.decisions td:last-child{color:var(--muted);font-size:14px}
+.table-scroll{overflow-x:auto}
+
+.sys{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.sys-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
+.sys-card b{display:block;font-size:16px;margin-bottom:10px}
+.sys-card ul{list-style:none}
+.sys-card li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.sys-card li span:last-child{color:var(--muted);text-align:right}
+.sw{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.sw i{width:28px;height:28px;border-radius:8px;border:1px solid rgba(0,0,0,.06)}
+
+.next{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:40px 0 64px;border-top:1px solid var(--line)}
+.next a{font-weight:600}
+.next a:hover{color:var(--accent)}
+footer{padding:28px 0 40px;font-size:13px;color:var(--muted);text-align:center}
+@media (max-width:860px){
+  .case-hero{padding:56px 0 32px}
+  .meta{grid-template-columns:1fr 1fr}
+  .chapter{padding:56px 0}
+  .chapter-head{grid-template-columns:1fr;gap:4px}
+  .chapter-no{line-height:20px}
+  .points,.sys{grid-template-columns:1fr}
+  .states{grid-template-columns:1fr 1fr;gap:20px}
+  .strip{grid-auto-columns:220px}
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="../../">Forlan</a>
+    <a class="back" href="../../#work">← 返回作品</a>
+  </div>
+</header>
+
+<main>
+  <section class="case-hero">
+    <div class="wrap">
+      <div class="eyebrow">案例 03 · 移动端</div>
+      <h1>Norvik 移动端：从下单到收货</h1>
+      <p class="sum">采购员在手机上下单、付款、跟踪物流，最后在仓库门口当场点数签收。6 屏主流程，加上 4 种容易把人卡住的状态。</p>
+      <dl class="meta">
+        <div><dt>项目类型</dt><dd>个人概念项目</dd></div>
+        <div><dt>范围</dt><dd>6屏主流程＋4种状态</dd></div>
+        <div><dt>延续</dt><dd>案例01的Norvik规范</dd></div>
+        <div><dt>交付</dt><dd>Figma源文件＋交互说明</dd></div>
+      </dl>
+      <img class="cover" src="img/cover.jpg" width="1600" height="1000" alt="三台手机：确认订单、物流跟踪、收货数量对不上时的处理">
+    </div>
+  </section>
+
+  <section class="chapter">
+    <div class="wrap">
+      <div class="chapter-head">
+        <div class="chapter-no">01</div>
+        <div>
+          <h2>先想清楚他在哪儿用</h2>
+          <p class="lead">下单可以坐在办公室，收货却是站在仓库门口、一只手拿手机、一边点箱数。很多设计决定都是从这个场景来的。</p>
+        </div>
+      </div>
+      <div class="points">
+        <div class="point"><b>站着、单手</b><span>按钮高48、输入框高40，主操作固定在底部，拇指够得到。</span></div>
+        <div class="point"><b>网络时好时坏</b><span>先出骨架占位，慢的时候说一句，不让页面白着。</span></div>
+        <div class="point"><b>单子大要审批</b><span>超过5万走主管审批，提交前就告诉他会发给谁。</span></div>
+        <div class="point"><b>货分批到</b><span>一个供应商一个包裹，物流和收货都按包裹分开。</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <div class="wrap">
+      <div class="chapter-head">
+        <div class="chapter-no">02</div>
+        <div>
+          <h2>主流程：下单 → 付款 → 跟踪 → 收货</h2>
+          <p class="lead">每屏只回答一个问题：买什么、怎么付、到哪了、对不对。左右滑动看完整流程。</p>
+        </div>
+      </div>
+      <div class="strip" tabindex="0" aria-label="主流程六屏，可横向滚动">
+        <figure><img class="phone" src="img/s1.jpg" width="375" height="812" alt="确认订单：收货地址、按供应商分组的商品、库存不足提示、合计和提交按钮"><figcaption><div class="step-no"><i>1</i>确认订单</div><p>按供应商分组，一个供应商就是一个包裹。库存不够时直接填到最多能买的数量，并说明原因，不弹窗打断。</p></figcaption></figure>
+        <figure><img class="phone" src="img/s2.jpg" width="375" height="812" alt="选择付款方式：对公转账已选，企业网银说明限额，企业账期因额度不足置灰"><figcaption><div class="step-no"><i>2</i>选付款方式</div><p>付不了的方式不藏起来，置灰并写清为什么。超过5万要审批，提交前就说会发给谁。</p></figcaption></figure>
+        <figure><img class="phone" src="img/s3.jpg" width="375" height="812" alt="订单详情：备货中，五步进度条，商品和订单信息，底部查看物流"><figcaption><div class="step-no"><i>3</i>订单详情</div><p>顶部一句话讲清状态和下一步时间；底部主按钮随状态变，备货中就是「查看物流」。</p></figcaption></figure>
+        <figure><img class="phone" src="img/s4.jpg" width="375" height="812" alt="物流跟踪：两个包裹分段切换，运输中概要、司机电话、物流时间线，确认收货按钮置灰"><figcaption><div class="step-no"><i>4</i>物流跟踪</div><p>两个包裹分开跟。没到货前「确认收货」置灰并直接写原因，不让人点了再报错。</p></figcaption></figure>
+        <figure><img class="phone" src="img/s5.jpg" width="375" height="812" alt="确认收货：逐项填实收数量，对上了打勾，拍照留底"><figcaption><div class="step-no"><i>5</i>确认收货</div><p>逐项填实收数，和应收对上就打勾。照片是选填，不在门口拦人。</p></figcaption></figure>
+        <figure><img class="phone" src="img/s6.jpg" width="375" height="812" alt="收货完成：已签收、签收单号、实收数量，提醒另一个包裹还没发货"><figcaption><div class="step-no"><i>6</i>收货完成</div><p>给签收单号和实收数，顺带提醒另一个包裹还没到，免得以为收齐了。</p></figcaption></figure>
+      </div>
+      <p class="hint">← 左右滑动 →</p>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <div class="wrap">
+      <div class="chapter-head">
+        <div class="chapter-no">03</div>
+        <div>
+          <h2>把会卡住人的地方都画出来</h2>
+          <p class="lead">只画顺利的路，开发就得自己猜出错时长什么样。这4种是这条流程里最常见的卡点。</p>
+        </div>
+      </div>
+      <div class="states">
+        <figure><img class="phone" src="img/st-loading.jpg" width="375" height="812" alt="订单详情加载中：骨架占位，底部提示网络有点慢" loading="lazy"><figcaption><b><span class="tag load">加载</span><br>网络慢</b><p>先出骨架占好位置，慢的时候说一句；按钮先置灰，数据回来再亮。</p></figcaption></figure>
+        <figure><img class="phone" src="img/st-fail.jpg" width="375" height="812" alt="付款失败：说明网银限额、钱没扣、订单保留倒计时，给出改用对公转账或拆两笔两个办法" loading="lazy"><figcaption><b><span class="tag err">报错</span><br>付款没成功</b><p>先说钱没扣、订单保留多久，再给两个能马上走的办法，推荐的那个也放在主按钮上。</p></figcaption></figure>
+        <figure><img class="phone" src="img/st-empty.jpg" width="375" height="812" alt="包裹还没发货：空状态说明预计发货时间，提醒供应商按钮每天限一次" loading="lazy"><figcaption><b><span class="tag empty">空</span><br>包裹还没发货</b><p>说清什么时候发、发了会推送；给一个「提醒供应商」，每天限一次，免得变成骚扰。</p></figcaption></figure>
+        <figure><img class="phone" src="img/st-mismatch.jpg" width="375" height="812" alt="收货数量对不上：实收1180套比应收少20套，默认先收下等补发，少货照片必填" loading="lazy"><figcaption><b><span class="tag warn">异常</span><br>数量对不上</b><p>差几套直接算出来；默认先收下能用的，差的等补发；少货时照片变成必填，留下证据。</p></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <div class="wrap">
+      <div class="chapter-head">
+        <div class="chapter-no">04</div>
+        <div>
+          <h2>几个关键决定</h2>
+          <p class="lead">每个决定都能回到「他在哪儿用、怕什么」。</p>
+        </div>
+      </div>
+      <div class="table-scroll">
+      <table class="decisions">
+        <thead><tr><th>决定</th><th>为什么</th><th>放弃了什么</th></tr></thead>
+        <tbody>
+          <tr><td>不能用的付款方式置灰并写原因</td><td>藏起来他会以为系统坏了，去问财务；写清「额度不够」他就知道换一种。</td><td>页面更干净的观感</td></tr>
+          <tr><td>按供应商拆包裹</td><td>真实情况就是分批到，物流和收货也只能一包一包处理。</td><td>一张大订单的简单感</td></tr>
+          <tr><td>数量对不上时默认「先收下」</td><td>工地等着用，整单拒收的代价通常更大；差的部分走补发。</td><td>默认最保守的选项</td></tr>
+          <tr><td>照片平时选填、少货时必填</td><td>平时不在门口拦人；真出了差异，照片是和供应商对账的证据。</td><td>一套统一的必填规则</td></tr>
+          <tr><td>按钮置灰时直接写原因</td><td>「到货后可确认收货」比一个点不动的按钮少一次困惑。</td><td>按钮文案的统一</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <div class="wrap">
+      <div class="chapter-head">
+        <div class="chapter-no">05</div>
+        <div>
+          <h2>沿用同一套规范，只补移动端缺的</h2>
+          <p class="lead">颜色、圆角、间距直接用案例01的Norvik变量，10屏里的颜色全部引用变量、没有写死的值；只补了手机上需要的字号和4个组件。</p>
+        </div>
+      </div>
+      <div class="sys">
+        <div class="sys-card">
+          <b>直接复用</b>
+          <ul>
+            <li><span>颜色、间距、圆角变量</span><span>77个</span></li>
+            <li><span>状态标签、图标</span><span>案例01原组件</span></li>
+          </ul>
+          <div class="sw"><i style="background:#0E7C6B"></i><i style="background:#EEF8F6"></i><i style="background:#F8FAFB"></i><i style="background:#161B22"></i><i style="background:#B86E00"></i><i style="background:#D23F3F"></i><i style="background:#2F6FDE"></i></div>
+        </div>
+        <div class="sys-card">
+          <b>移动端新增</b>
+          <ul>
+            <li><span>文字样式</span><span>22 / 17 / 15 / 13 四档</span></li>
+            <li><span>M/Button</span><span>3种类型×4种状态，高48</span></li>
+            <li><span>M/Nav Bar</span><span>返回＋居中标题，高44</span></li>
+            <li><span>M/Cell</span><span>左标签右值，最小高52</span></li>
+            <li><span>M/Bottom Bar</span><span>合计＋主按钮，含安全区</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap next">
+    <a href="../saas-landing/">← 上一个：Pierline 落地页</a>
+    <a href="../../#work">返回全部作品 →</a>
+  </div>
+</main>
+<footer>© 2026 Forlan · 作品均为个人项目，品牌和数据均为虚构</footer>
+</body>
+</html>
