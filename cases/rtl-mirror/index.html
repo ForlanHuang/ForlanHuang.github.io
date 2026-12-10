@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阿拉伯语镜像对照 · Forlan</title>
+<meta name="description" content="个人概念项目：把移动端采购流程做成阿拉伯语从右往左的版本，并排标出哪些翻转、哪些不翻转、哪些要特殊处理。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F5F1;--surface:#FFFFFF;--ink:#1C1C1E;--muted:#6B6B70;--line:#E3E1DA;--accent:#2E5BFF;--max:1120px;--flip:#0E7C6B;--keep:#2F6FDE;--spec:#B86E00}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans SC",-apple-system,"PingFang SC",sans-serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+header.site{position:sticky;top:0;z-index:20;background:rgba(246,245,241,.85);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:700;font-size:17px}
+.back{font-size:14px;color:var(--muted)}
+.back:hover{color:var(--ink)}
+.case-hero{padding:88px 0 40px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--accent);margin-bottom:16px}
+.case-hero h1{font-size:clamp(34px,5vw,56px);line-height:1.15;font-weight:700;letter-spacing:-.02em;max-width:860px}
+.case-hero .sum{margin-top:20px;font-size:18px;color:var(--muted);max-width:700px}
+.meta{margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.meta div{padding:18px 20px 0 0}
+.meta dt{font-size:13px;color:var(--muted)}
+.meta dd{font-size:15px;font-weight:600;margin-top:4px}
+.cover{margin-top:40px;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+
+.chapter{padding:80px 0;border-top:1px solid var(--line)}
+.chapter-head{display:grid;grid-template-columns:120px 1fr;gap:24px;margin-bottom:40px}
+.chapter-no{font-size:14px;font-weight:600;color:var(--muted);line-height:40px}
+.chapter h2{font-size:clamp(26px,3.4vw,34px);line-height:1.25;font-weight:700}
+.chapter .lead{margin-top:12px;color:var(--muted);max-width:660px}
+
+.kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.kind{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;border-top:4px solid}
+.kind.flip{border-top-color:var(--flip)}.kind.keep{border-top-color:var(--keep)}.kind.spec{border-top-color:var(--spec)}
+.kind b{display:block;font-size:17px;margin-bottom:8px}
+.kind ul{list-style:none;font-size:14px;color:var(--muted)}
+.kind li{padding:5px 0;border-top:1px dashed var(--line)}
+.kind li:first-child{border-top:0}
+
+.pair{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:28px;align-items:start;padding:40px 0;border-top:1px solid var(--line)}
+.pair:first-of-type{border-top:0;padding-top:0}
+.pair figure figcaption{font-size:13px;color:var(--muted);margin-top:10px;text-align:center}
+.phone{border-radius:28px;box-shadow:0 18px 40px -20px rgba(28,28,30,.35),0 0 0 1px rgba(28,28,30,.06);overflow:hidden;background:#F8FAFB}
+.rules h3{font-size:20px;margin-bottom:14px}
+.rules ol{list-style:none;counter-reset:r}
+.rules li{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;color:#3D434C}
+.rules li i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;color:#fff;font-size:11px;font-weight:700;margin-top:1px}
+.rules .f i{background:var(--flip)}.rules .k i{background:var(--keep)}.rules .s i{background:var(--spec)}
+
+.traps{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.trap{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
+.trap b{display:block;font-size:16px;margin-bottom:8px}
+.trap p{font-size:14px;color:var(--muted)}
+.trap .ex{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.trap .bad,.trap .good{padding:4px 10px;border-radius:8px;font-family:"Noto Sans Arabic",Inter,sans-serif}
+.trap .bad{background:#FDECEC;color:#B83333;text-decoration:line-through}
+.trap .good{background:#EEF8F6;color:#0B6457}
+
+.spec-table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px}
+.spec-table th,.spec-table td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.spec-table th{font-size:13px;color:var(--muted);font-weight:500;background:#FAF9F6}
+.spec-table td:first-child{font-weight:600;width:22%}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;color:#fff}
+.pill.f{background:var(--flip)}.pill.k{background:var(--keep)}.pill.s{background:var(--spec)}
+.table-scroll{overflow-x:auto}
+.note{margin-top:16px;font-size:13px;color:var(--muted)}
+
+.next{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:40px 0 64px;border-top:1px solid var(--line)}
+.next a{font-weight:600}
+.next a:hover{color:var(--accent)}
+footer{padding:28px 0 40px;font-size:13px;color:var(--muted);text-align:center}
+@media (max-width:860px){
+  .case-hero{padding:56px 0 32px}
+  .meta{grid-template-columns:1fr 1fr}
+  .chapter{padding:56px 0}
+  .chapter-head{grid-template-columns:1fr;gap:4px}
+  .chapter-no{line-height:20px}
+  .kinds,.traps{grid-template-columns:1fr}
+  .pair{grid-template-columns:1fr 1fr;gap:16px}
+  .pair .rules{grid-column:1 / -1}
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="../../">Forlan</a>
+    <a class="back" href="../../#work">← 返回作品</a>
+  </div>
+</header>
+
+<main>
+  <section class="case-hero">
+    <div class="wrap">
+      <div class="eyebrow">案例 04 · 多语种</div>
+      <h1>阿拉伯语镜像对照</h1>
+      <p class="sum">把案例03的移动端采购流程做成阿拉伯语、从右往左的版本。不是整张图左右翻一下：哪些要翻、哪些不能翻、哪些要另外处理，逐项标出来。</p>
+      <dl class="meta">
+        <div><dt>项目类型</dt><dd>个人概念项目</dd></div>
+        <div><dt>范围</dt><dd>3屏 · 中文和阿语并排</dd></div>
+        <div><dt>基于</dt><dd>案例03 移动端流程</dd></div>
+        <div><dt>交付</dt><dd>Figma对照稿＋镜像规则</dd></div>
+      </dl>
+      <img class="cover" src="img/cover.jpg" width="1600" height="1000" alt="确认订单页的中文版和阿拉伯语版并排：阿语版的导航、商品图、步进器、底部按钮都换到了另一侧">
+    </div>
+  </section>
+
+  <section class="chapter">
+    <div class="wrap">
+      <div class="chapter-head">
+        <div class="chapter-no">01</div>
+        <div>
+          <h2>镜像分三类处理</h2>
+          <p class="lead">阿拉伯语从右往左读，界面的阅读顺序跟着反过来；但数字、品牌、没有方向的图标不跟着翻。</p>
+        </div>
+      </div>
+      <div class="kinds">
+        <div class="kind flip"><b>翻转</b><ul><li>横排元素的顺序和左右内边距</li><li>文字对齐方式</li><li>返回、下一步这类有方向的箭头</li><li>步进器、单选圆点、时间线轨道的位置</li><li>单侧圆角、单侧描边</li></ul></div>
+        <div class="kind keep"><b>不翻转</b><ul><li>订单号、运单号、电话、金额、日期</li><li>警示、对勾、盒子这类没有方向的图标</li><li>品牌标识、型号（M8、6205）</li><li>数字用西式写法和千分位</li></ul></div>
+        <div class="kind spec"><b>特殊处理</b><ul><li>阿语字体缺的拉丁字形换字体补上</li><li>夹在阿语句子里的号码单独成层</li><li>价格写成阿语习惯的「价格＋每单位」</li><li>阿语更长，长句改成按宽度换行</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <div class="wrap">
+      <div class="chapter-head">
+        <div class="chapter-no">02</div>
+        <div>
+          <h2>三屏并排对照</h2>
+          <p class="lead">左边原版、右边阿语版，编号和Figma稿上的标注一一对应。</p>
+        </div>
+      </div>
+
+      <div class="pair">
+        <figure><img class="phone" src="img/order-ltr.jpg" width="375" height="812" alt="确认订单 中文版"><figcaption>原版 · 从左往右</figcaption></figure>
+        <figure><img class="phone" src="img/order-rtl.jpg" width="375" height="812" alt="确认订单 阿拉伯语版" loading="lazy"><figcaption>阿语版 · 从右往左</figcaption></figure>
+        <div class="rules"><h3>确认订单</h3><ol>
+          <li class="f"><i>1</i><span>状态栏：时间换到右边，电量到左边，跟系统一致</span></li>
+          <li class="f"><i>2</i><span>返回箭头翻转，朝右</span></li>
+          <li class="f"><i>3</i><span>商品图、价格换边；步进器顺序反过来，「+」在左</span></li>
+          <li class="f"><i>4</i><span>底部合计到右、主按钮到左</span></li>
+          <li class="k"><i>5</i><span>电话、订单号、数量这类数字始终从左往右</span></li>
+          <li class="k"><i>6</i><span>警示、盒子、对勾图标不翻转</span></li>
+          <li class="s"><i>7</i><span>¥、/、型号M8改用Inter，阿拉伯字母用Noto Sans Arabic</span></li>
+        </ol></div>
+      </div>
+
+      <div class="pair">
+        <figure><img class="phone" src="img/track-ltr.jpg" width="375" height="812" alt="物流跟踪 中文版" loading="lazy"><figcaption>原版 · 从左往右</figcaption></figure>
+        <figure><img class="phone" src="img/track-rtl.jpg" width="375" height="812" alt="物流跟踪 阿拉伯语版" loading="lazy"><figcaption>阿语版 · 从右往左</figcaption></figure>
+        <div class="rules"><h3>物流跟踪</h3><ol>
+          <li class="f"><i>1</i><span>分段切换：「包裹1」排到右边，从右开始读</span></li>
+          <li class="f"><i>2</i><span>时间线的轨道和圆点整体换到右侧，文字右对齐</span></li>
+          <li class="k"><i>3</i><span>运单号 SF1428 3390 112 保持从左往右</span></li>
+          <li class="k"><i>4</i><span>日期时间顺序不变，用西式数字</span></li>
+          <li class="s"><i>5</i><span>阿语句子更长，改成按宽度换行，行高跟着撑开</span></li>
+        </ol></div>
+      </div>
+
+      <div class="pair">
+        <figure><img class="phone" src="img/recv-ltr.jpg" width="375" height="812" alt="收货数量对不上 中文版" loading="lazy"><figcaption>原版 · 从左往右</figcaption></figure>
+        <figure><img class="phone" src="img/recv-rtl.jpg" width="375" height="812" alt="收货数量对不上 阿拉伯语版" loading="lazy"><figcaption>阿语版 · 从右往左</figcaption></figure>
+        <div class="rules"><h3>收货数量对不上</h3><ol>
+          <li class="f"><i>1</i><span>输入框：数值靠右，单位到左边</span></li>
+          <li class="f"><i>2</i><span>单选圆点换到右侧，选项文字右对齐</span></li>
+          <li class="f"><i>3</i><span>照片格从右往左排，「添加」在已拍照片左边</span></li>
+          <li class="k"><i>4</i><span>警示图标本身不翻，只跟着句首换到右侧</span></li>
+          <li class="s"><i>5</i><span>按钮里的数量1,180保持西式数字和千分位，和输入框一致</span></li>
+        </ol></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <div class="wrap">
+      <div class="chapter-head">
+        <div class="chapter-no">03</div>
+        <div>
+          <h2>做的时候真正踩到的坑</h2>
+          <p class="lead">结构镜像对了不等于做完。下面这几处都是第一版出图后检查出来、再改掉的。</p>
+        </div>
+      </div>
+      <div class="traps">
+        <div class="trap"><b>阿语字体里没有「¥」和「/」</b><p>Noto Sans Arabic只收阿拉伯字母，价格里的¥、规格里的/、型号M8直接显示成空白。做法：一段文字里拉丁字符和数字的部分单独换成Inter，阿拉伯字母保持原字体，字重对齐。</p></div>
+        <div class="trap"><b>电话号码被打乱顺序</b><p>「138****2210」夹在阿语句子里时，星号会把号码拆开重排。做法：号码单独放一个从左往右的文字层，和阿语标签并排，不混在一句里。</p></div>
+        <div class="trap"><b>价格的读法要换成阿语习惯</b><p>直接把「¥20.25/件」翻过来，从右往左读成了「件/¥20.25」。改成阿语常见的「价格＋每单位」写法，读起来价格在前。</p><div class="ex"><span class="bad" dir="ltr"><bdi>قطعة</bdi>/¥20.25</span><span>→</span><span class="good" dir="rtl">¥20.25 للقطعة</span></div></div>
+        <div class="trap"><b>箭头要分有没有方向</b><p>返回箭头、列表右侧的小箭头要翻；对勾、盒子、警示三角不翻。按图层名逐个确认，并把中文版和阿语版的箭头放大对比方向。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <div class="wrap">
+      <div class="chapter-head">
+        <div class="chapter-no">04</div>
+        <div>
+          <h2>交给开发的规则表</h2>
+          <p class="lead">开发做阿语版时可以按这张表逐项核对，不用每个页面重新问一遍。</p>
+        </div>
+      </div>
+      <div class="table-scroll">
+      <table class="spec-table">
+        <thead><tr><th>元素</th><th>处理</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>横排布局</td><td><span class="pill f">翻转</span></td><td>用 dir="rtl" 和逻辑方向属性（start/end），不写死 left/right</td></tr>
+          <tr><td>文字</td><td><span class="pill f">翻转</span></td><td>对齐用 start；长句允许换行，按钮和标签不要固定宽度</td></tr>
+          <tr><td>方向箭头</td><td><span class="pill f">翻转</span></td><td>返回、前进、列表箭头水平翻转；加载圈、播放按钮不翻</td></tr>
+          <tr><td>数字与编号</td><td><span class="pill k">不翻转</span></td><td>订单号、电话、金额、日期保持从左往右；夹在句中的号码单独包一层并设为从左往右</td></tr>
+          <tr><td>无方向图标</td><td><span class="pill k">不翻转</span></td><td>对勾、警示、盒子、关闭等保持原样</td></tr>
+          <tr><td>字体</td><td><span class="pill s">特殊</span></td><td>阿拉伯字母用 Noto Sans Arabic，拉丁字符和数字回落到 Inter，字重一致</td></tr>
+          <tr><td>价格</td><td><span class="pill s">特殊</span></td><td>货币符号紧贴数字放在前面，单位写成「每单位」的阿语说法</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note">阿语文案为示意，上线前需要母语译者校对用词和语气。</p>
+    </div>
+  </section>
+
+  <div class="wrap next">
+    <a href="../mobile-flow/">← 上一个：移动端下单到收货</a>
+    <a href="../../#work">返回全部作品 →</a>
+  </div>
+</main>
+<footer>© 2026 Forlan · 作品均为个人项目，品牌和数据均为虚构</footer>
+</body>
+</html>
