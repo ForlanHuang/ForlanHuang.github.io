@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>［你的名字］· UI/UX设计师</title>
+<meta name="description" content="UI/UX设计师，专注设计系统、B2B业务页面与落地页，可长期分包合作。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== 改这里就能换内容 / 颜色 ===== */
+:root{
+  --bg:#F6F5F1;        /* 暖白底 */
+  --surface:#FFFFFF;
+  --ink:#1C1C1E;       /* 主文字 */
+  --muted:#6B6B70;     /* 次要文字 */
+  --line:#E3E1DA;
+  --accent:#2E5BFF;    /* 唯一强调色 */
+  --accent-soft:#E9EEFF;
+  --radius:14px;
+  --max:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans SC",-apple-system,"PingFang SC",sans-serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+section{padding:96px 0;border-top:1px solid var(--line)}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;margin-bottom:16px}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.25;font-weight:700;letter-spacing:-.01em;margin-bottom:16px}
+.lead{color:var(--muted);max-width:640px}
+
+/* 顶栏 */
+header{position:sticky;top:0;z-index:10;background:rgba(246,245,241,.85);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:700;font-size:17px}
+.nav ul{display:flex;gap:28px;list-style:none;font-size:14px;color:var(--muted)}
+.nav ul a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 22px;border-radius:999px;font-size:15px;font-weight:600;transition:.2s}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-primary:hover{background:var(--accent)}
+.btn-ghost{border:1px solid var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+.nav .btn{height:36px;padding:0 16px;font-size:14px}
+
+/* 首屏：大字排版 + 侧边状态卡 */
+.hero{padding:112px 0 96px;border-top:0}
+.hero-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:56px;align-items:end}
+.hero h1{font-size:clamp(40px,6.4vw,76px);line-height:1.08;font-weight:700;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{margin-top:28px;font-size:18px;color:var(--muted);max-width:560px}
+.hero .cta{margin-top:36px;display:flex;gap:12px;flex-wrap:wrap}
+.status{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.status .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2EB872;margin-right:8px;box-shadow:0 0 0 4px rgba(46,184,114,.15)}
+.status dl{margin-top:20px;display:grid;grid-template-columns:auto 1fr;gap:12px 20px;font-size:14px}
+.status dt{color:var(--muted)}
+.status dd{font-weight:500}
+
+/* 服务：编号列表，不用卡片网格 */
+.svc{margin-top:48px}
+.svc-row{display:grid;grid-template-columns:80px 1fr 1.3fr;gap:32px;padding:32px 0;border-top:1px solid var(--line)}
+.svc-row:last-child{border-bottom:1px solid var(--line)}
+.svc-no{font-size:14px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.svc-row h3{font-size:22px;font-weight:600;line-height:1.35}
+.svc-row .fit{margin-top:8px;font-size:14px;color:var(--accent)}
+.svc-row p{color:var(--muted)}
+
+/* 作品：大小错落 */
+.works{margin-top:48px;display:grid;grid-template-columns:repeat(6,1fr);gap:24px}
+.work{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+.work:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(28,28,30,.25)}
+.work.w-lg{grid-column:span 4}
+.work.w-sm{grid-column:span 2}
+.work.w-md{grid-column:span 3}
+.thumb{aspect-ratio:16/10;background:repeating-linear-gradient(135deg,var(--accent-soft) 0 12px,#F2F4FF 12px 24px);display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:13px;font-weight:600;letter-spacing:.04em}
+.work.w-sm .thumb{aspect-ratio:4/5}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.work-body{padding:20px 22px 24px}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:10px}
+.work h3{font-size:18px;font-weight:600;line-height:1.4}
+.work p{font-size:14px;color:var(--muted);margin-top:6px}
+
+/* 合作方式：横向步骤 */
+.steps{margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s}
+.step{padding:0 24px 0 0;position:relative}
+.step::before{counter-increment:s;content:counter(s,decimal-leading-zero);display:block;font-size:13px;line-height:20px;font-weight:600;color:var(--accent);margin-bottom:14px;background:linear-gradient(var(--line),var(--line)) no-repeat right 16px center/calc(100% - 52px) 1px}
+.step:last-child::before{background:none}
+.step h3{font-size:17px;font-weight:600}
+.step p{font-size:14px;color:var(--muted);margin-top:6px}
+.terms{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.term{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.term b{display:block;font-size:14px;color:var(--muted);font-weight:500;margin-bottom:8px}
+.term span{font-size:18px;font-weight:600}
+
+/* 联系：深色收尾 */
+.contact{background:var(--ink);color:#fff;border-top:0;border-radius:28px;margin:0 24px 24px;padding:88px 0}
+.contact .eyebrow{color:#8FA8FF}
+.contact .lead{color:#B8B8BE}
+.contact-list{margin-top:36px;display:flex;gap:16px;flex-wrap:wrap}
+.contact .btn-primary{background:#fff;color:var(--ink)}
+.contact .btn-primary:hover{background:var(--accent);color:#fff}
+.contact .btn-ghost{border-color:#fff;color:#fff}
+.contact .btn-ghost:hover{background:#fff;color:var(--ink)}
+footer{padding:28px 0 40px;font-size:13px;color:var(--muted);text-align:center}
+
+/* 手机 */
+@media (max-width:860px){
+  .nav ul{display:none}
+  .hero{padding:72px 0 64px}
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  section{padding:72px 0}
+  .svc-row{grid-template-columns:1fr;gap:10px}
+  .works{grid-template-columns:1fr}
+  .work.w-lg,.work.w-md,.work.w-sm{grid-column:auto}
+  .work.w-sm .thumb{aspect-ratio:16/10}
+  .steps{grid-template-columns:1fr 1fr;gap:28px}
+  .step::before{background:none}
+  .terms{grid-template-columns:1fr}
+  .contact{margin:0 12px 12px;padding:64px 0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">［你的名字］</a>
+    <ul>
+      <li><a href="#services">服务</a></li>
+      <li><a href="#works">作品</a></li>
+      <li><a href="#process">合作方式</a></li>
+    </ul>
+    <a class="btn btn-primary" href="#contact">联系我</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 首屏 -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">UI / UX设计师 · 可长期分包</div>
+        <h1>把<em>乱的稿子</em><br>变成开发拿到就能用的设计</h1>
+        <p>做B2B平台设计［填年限］年，擅长搭建组件库、做业务页面和落地页。用AI工具提效，出稿快、改稿成本低。</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#works">看作品 →</a>
+          <a class="btn btn-ghost" href="#contact">聊聊合作</a>
+        </div>
+      </div>
+      <aside class="status">
+        <div><span class="dot"></span><b>正在接受新合作</b></div>
+        <dl>
+          <dt>每周可投入</dt><dd>5～8小时</dd>
+          <dt>合作方式</dt><dd>按月包干 / 按件</dd>
+          <dt>交付</dt><dd>Figma源文件 + 标注说明</dd>
+          <dt>响应</dt><dd>白天回复消息，晚上和周末出稿</dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 服务 -->
+  <section id="services">
+    <div class="wrap">
+      <div class="eyebrow">我能做什么</div>
+      <h2>四类常接的活</h2>
+      <p class="lead">都按组件和规范来做，交给开发时不用再反复确认间距、颜色和状态。</p>
+      <div class="svc">
+        <div class="svc-row">
+          <div class="svc-no">01</div>
+          <div><h3>组件库搭建与整理</h3><div class="fit">适合：页面已经不少，但组件不统一</div></div>
+          <p>颜色、字号、间距统一成样式和变量；按钮、表单、弹窗、表格做成带状态的组件；顺带清理图层命名，也能接手整理组件和样式不统一的旧稿。</p>
+        </div>
+        <div class="svc-row">
+          <div class="svc-no">02</div>
+          <div><h3>后台与业务页面</h3><div class="fit">适合：中后台、SaaS、B2B平台日常需求</div></div>
+          <p>列表、详情、表单、弹窗、空状态等常见页面，PC和移动端都能做，会把加载、报错、没有数据这些情况一起想到。</p>
+        </div>
+        <div class="svc-row">
+          <div class="svc-no">03</div>
+          <div><h3>落地页与宣传页</h3><div class="fit">适合：产品介绍页、活动页、出海官网</div></div>
+          <p>先梳理卖点和模块，每个模块出2～3种版式，可出深色、浅色两套配色，能配合出头图素材。</p>
+        </div>
+        <div class="svc-row">
+          <div class="svc-no">04</div>
+          <div><h3>多语种与阿拉伯语界面</h3><div class="fit">适合：出海产品、多语种站点</div></div>
+          <p>处理文字变长后的换行和截断；阿拉伯语等从右往左阅读的语言，整套界面镜像，并标清哪些元素要翻转、哪些不翻转。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 作品（占位，做完一个换一个） -->
+  <section id="works">
+    <div class="wrap">
+      <div class="eyebrow">作品</div>
+      <h2>精选案例</h2>
+      <p class="lead">以下为个人练习与概念项目，品牌和数据均为虚构。</p>
+      <div class="works">
+        <a class="work w-lg" href="#">
+          <div class="thumb">案例图制作中</div>
+          <div class="work-body"><span class="tag">组件库</span><h3>B2B后台组件库</h3><p>规范页 + 带状态的常用组件 + 用组件拼出的列表页</p></div>
+        </a>
+        <a class="work w-sm" href="#">
+          <div class="thumb">案例图制作中</div>
+          <div class="work-body"><span class="tag">移动端</span><h3>下单到收货流程</h3><p>4～6屏完整流程，含空状态和报错</p></div>
+        </a>
+        <a class="work w-md" href="#">
+          <div class="thumb">案例图制作中</div>
+          <div class="work-body"><span class="tag">落地页</span><h3>SaaS产品落地页</h3><p>首屏3种版式对比，深色、浅色各一版</p></div>
+        </a>
+        <a class="work w-md" href="#">
+          <div class="thumb">案例图制作中</div>
+          <div class="work-body"><span class="tag">多语种</span><h3>阿拉伯语镜像对照</h3><p>英文版和阿拉伯语版并排，标注镜像规则</p></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 合作方式 -->
+  <section id="process">
+    <div class="wrap">
+      <div class="eyebrow">合作方式</div>
+      <h2>怎么一起干活</h2>
+      <div class="steps">
+        <div class="step"><h3>了解需求</h3><p>你发需求或参考，我确认范围和时间。</p></div>
+        <div class="step"><h3>线框图</h3><p>大一点的页面先出线框图，只排版块和内容。</p></div>
+        <div class="step"><h3>高保真稿</h3><p>小需求2～3天出稿，按组件和规范来做。</p></div>
+        <div class="step"><h3>交付与修改</h3><p>交Figma源文件和标注说明，按约定修改。</p></div>
+      </div>
+      <div class="terms">
+        <div class="term"><b>按月包干</b><span>每月［填小时数］小时内</span></div>
+        <div class="term"><b>按件计费</b><span>报价面谈</span></div>
+        <div class="term"><b>时间</b><span>每周5～8小时</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系 -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="eyebrow">联系</div>
+      <h2>有需要分包的设计活，欢迎来聊</h2>
+      <p class="lead">一般当天回复。合作前可以先试一个小需求，彼此都觉得合适再长期做。</p>
+      <div class="contact-list">
+        <a class="btn btn-primary" href="mailto:［你的邮箱］">发邮件 ［你的邮箱］</a>
+        <a class="btn btn-ghost" href="#">微信：［你的微信号］</a>
+        <a class="btn btn-ghost" href="#">站酷主页</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>© 2026 ［你的名字］ · 作品均为个人项目</footer>
+
+</body>
+</html>
