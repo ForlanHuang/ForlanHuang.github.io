@@ -48,9 +48,9 @@ section{position:relative}
 .hero{height:680px;overflow:hidden;background:var(--canvas);color:var(--ink-d);touch-action:pan-y;user-select:none;-webkit-user-select:none;--p:41.7%}
 .hero .in{position:relative;height:100%}
 .hl{position:absolute;inset:0}
-.hl.m{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
-.hl.t{clip-path:inset(0 0 0 var(--p))}
-.hero.anim .hl{transition:clip-path .9s cubic-bezier(.45,0,.2,1)} .hero.anim .bar,.hero.anim .knob,.hero.anim .lbl2{transition:left .9s cubic-bezier(.45,0,.2,1)}
+.hl.m{clip-path:inset(0 0 0 var(--p))} /* 12-11 乱稿在拖杆右边 */
+.hl.t{clip-path:inset(0 calc(100% - var(--p)) 0 0)} /* 整齐的在拖杆左边，往右拖越来越整齐 */
+.hero.anim .hl{transition:clip-path 1.6s cubic-bezier(.45,0,.2,1)} .hero.anim .bar,.hero.anim .knob,.hero.anim .lbl2{transition:left 1.6s cubic-bezier(.45,0,.2,1)}
 .big1{position:absolute;left:var(--pad);top:176px;font-weight:700;font-size:128px;line-height:140px;white-space:nowrap}
 .big1 .ln{display:block;height:140px}
 .big1 i{display:inline-block;font-style:normal;width:128px;text-align:center}
@@ -72,6 +72,7 @@ section{position:relative}
 .bar{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:var(--ink-d);pointer-events:none}
 .knob{position:absolute;top:560px;left:var(--p);width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:var(--org);color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(255,90,31,.35);cursor:ew-resize}
 .knob:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.hint{transition:opacity .3s} .lbl2{transition:opacity .3s} .hero.edgeL .lL,.hero.edgeR .lR{opacity:0}.hero.anim .hint,.hero.used .hint,.hero.lo .hint{opacity:0}
 .hint{position:absolute;top:551px;left:calc(var(--p) + 44px);font-family:var(--mono);font-size:13px;color:var(--weak-d);white-space:nowrap;pointer-events:none}
 
 /* ---------- 02 作品·画布画板 ---------- */
@@ -385,7 +386,7 @@ section{position:relative}
 
 <main id="live">
 <!-- 01 首屏 · 巨字对比（深） -->
-<section class="hero dark" id="top">
+<section class="hero dark lo" id="top">
   <div class="in" id="hero">
     <div class="hl m" aria-hidden="true"><div class="big1" id="bigM"></div></div>
     <div class="hl t" aria-hidden="true">
@@ -394,15 +395,15 @@ section{position:relative}
       <span class="tag an" style="left:calc(var(--pad) + 640px);top:150px">字号128 · Bold</span>
       <span class="tag an" style="left:calc(var(--pad) + 932px);top:236px">140</span><span class="lhl" style="left:calc(var(--pad) + 948px);top:262px;height:140px"></span>
     </div>
-    <span class="lbl2" style="left:calc(var(--p) - 130px)">客户手里的稿</span>
-    <span class="lbl2" style="left:calc(var(--p) + 24px)">交出去的稿</span>
+    <span class="lbl2 lL" style="left:calc(var(--p) - 116px)">交出去的稿</span>
+    <span class="lbl2 lR" style="left:calc(var(--p) + 24px)">客户手里的稿</span>
     <div class="eb">[ UI/UX设计师 · 10年以上 ]</div>
     <h1 class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">把乱的稿子，交成能用的设计</h1>
     <p class="sub">深耕设计行业10年以上，做组件库、后台页面和落地页。<br>先把问题想清楚，交出去的稿开发拿到就能直接用。</p>
     <div class="acts"><a class="btn btn-org" href="#works">看作品 ↓</a></div>
     <div class="bar"></div>
-    <button class="knob" id="knob" role="slider" aria-label="拖动对比：左边乱稿，右边交出去的稿" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42"><svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h20M5 2 1 6l4 4M17 2l4 4-4 4"/></svg></button>
-    <span class="hint">← 拖中间的杆，把乱的推成整齐的 →</span>
+    <button class="knob" id="knob" role="slider" aria-label="拖动对比：往右拖，乱稿变成交出去的整齐稿子" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42"><svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h20M5 2 1 6l4 4M17 2l4 4-4 4"/></svg></button>
+    <span class="hint">拖着杆往右，把乱的理整齐 →</span>
   </div>
 </section>
 
@@ -489,7 +490,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* 01 巨字对比：同一句标题画两层，左层每个字歪斜错乱，右层整齐带标注，拖杆决定分界 */
 (function(){const h=$('#hero'),sec=$('#top'),k=$('#knob');
- const LINES=[['把乱的稿子，'],['交成能用的','设计']];
+ const LINES=[['把乱的稿子，'],['交成','能用的设计']]; /* 12-11 手机在「交成」后断行，「能用的设计」整块落在一行 */
  const rnd=i=>{const v=Math.sin(i*12.9898)*43758.5453;return v-Math.floor(v);};
  const COL=['#F1F0EC','#A1A1A8','#7C7C84','#2E5BFF','#C9C7BF'],W=[400,500,700];
  let n=0;const mk=mess=>LINES.map(parts=>'<span class="ln">'+parts.map((seg,pi)=>(pi?'<b class="mbr"></b>':'')+[...seg].map(ch=>{const k=n++;
@@ -498,18 +499,18 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  $('#bigM').innerHTML=mk(true);n=0;$('#bigT').innerHTML=mk(false);
  /* 右层给「能用的设计」加选中框 */
  const ti=[...$('#bigT').querySelectorAll('.ln')[1].children].filter(x=>x.tagName==='I');
- const sel=document.createElement('span');sel.className='sel';ti[2].before(sel);ti.slice(2).forEach(x=>sel.appendChild(x));const mb=$('#bigT').querySelectorAll('.ln')[1].querySelector('.mbr');sel.insertBefore(mb,ti[5]);
+ const sel=document.createElement('span');sel.className='sel';ti[2].before(sel);ti.slice(2).forEach(x=>sel.appendChild(x));
  sel.insertAdjacentHTML('beforeend','<b class="hd" style="left:-10px;top:4px"></b><b class="hd" style="right:-10px;top:4px"></b><b class="hd" style="left:-10px;bottom:0"></b><b class="hd" style="right:-10px;bottom:0"></b><span class="tag b">能用的设计 · 640 × 128</span>');
- const set=p=>{p=Math.max(3,Math.min(97,p));sec.style.setProperty('--p',p+'%');k.setAttribute('aria-valuenow',Math.round(p));sec.dataset.p=Math.round(p);};
+ const set=p=>{p=Math.max(3,Math.min(97,p));sec.style.setProperty('--p',p+'%');k.setAttribute('aria-valuenow',Math.round(p));sec.dataset.p=Math.round(p);sec.classList.toggle('lo',p<45&&innerWidth>1100);sec.classList.toggle('edgeL',p<12);sec.classList.toggle('edgeR',p>88);};
  let drag=false;const at=e=>{const r=sec.getBoundingClientRect();set((e.clientX-r.left)/r.width*100);};
- sec.addEventListener('pointerdown',e=>{if(e.target.closest('a'))return;drag=true;sec.classList.remove('anim');sec.setPointerCapture(e.pointerId);at(e);});
+ sec.addEventListener('pointerdown',e=>{if(e.target.closest('a'))return;drag=true;sec.classList.remove('anim');sec.classList.add('used');sec.setPointerCapture(e.pointerId);at(e);});
  sec.addEventListener('pointermove',e=>{if(drag)at(e);});
  ['pointerup','pointercancel'].forEach(t=>sec.addEventListener(t,()=>drag=false));
  k.addEventListener('keydown',e=>{const p=+sec.dataset.p||42;if(e.key==='ArrowLeft'){e.preventDefault();sec.classList.remove('anim');set(p-5);}if(e.key==='ArrowRight'){e.preventDefault();sec.classList.remove('anim');set(p+5);}});
- const P0=matchMedia('(max-width:1100px)').matches?50.7:41.7;set(P0);
- if(RM){set(4);return;}
- /* 进屏扫一次：往左推到全整齐，再回到初始位置 */
- setTimeout(()=>{sec.classList.add('anim');set(5);setTimeout(()=>{set(P0);setTimeout(()=>sec.classList.remove('anim'),950);},1300);},900);
+ const P0=matchMedia('(max-width:1100px)').matches?49.3:58.3;
+ if(RM){set(96);return;}
+ /* 进屏扫一次：先全乱，再从左往右理到初始位置 */
+ set(4);setTimeout(()=>{sec.classList.add('anim');set(P0);setTimeout(()=>sec.classList.remove('anim'),1650);},700);
 })();
 
 /* 02 作品：默认手风琴；?works=bento 便当盒 / index 索引表 / big 巨号压图 / canvas 画布画板 */
