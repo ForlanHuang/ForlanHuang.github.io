@@ -141,6 +141,7 @@ section{position:relative}
 .sig .who{font-size:15px;color:var(--sub);margin-left:16px}
 .sig .rec{font-size:15px;color:var(--sub);margin-top:8px}
 .sig .mail{margin-top:0}
+.mail .lbl.wx{margin-top:20px} .sig .mail .r{justify-content:space-between} .sig .mail .btn{min-width:148px;justify-content:center} /* 12-11 用户要求加微信号 */
 .dark .mail .lbl{color:var(--weak-d)} .dark .mail .addr:hover{background:rgba(255,255,255,.06)}
 .dark .foot{border-color:var(--line-d);color:var(--weak-d)} .dark .foot .wm{color:var(--ink-d)}
 /* ---------- 04 关于·版权页（旧，未用） ---------- */
@@ -207,13 +208,108 @@ section{position:relative}
 .about.dark .tenets div{border-color:var(--line-d)} .about.dark .tenets p{color:var(--sub-d)}
 .about.dark .sig .who,.about.dark .sig .rec{color:var(--sub-d)}
 
+/* ========== 12-11 作品区·巨号压图（.works.big） ========== */
+.works.big{--gut:max(var(--pad),calc((100% - var(--w))/2));padding-bottom:200px;overflow-x:clip /* 歪着进场时角会探出页边 */}
+.works.big .board{display:block} .works.big .board .head{padding-bottom:0}
+.works.big .h2{font-size:112px;line-height:120px;letter-spacing:-.01em}
+.works.big .head .lead{max-width:560px;margin-top:24px}
+.works.big .zoom{display:none}
+.rows{display:flex;flex-direction:column;gap:200px;margin-top:140px}
+.row{position:relative;display:grid;grid-template-columns:400px minmax(0,1fr);column-gap:80px;align-items:start;padding-left:var(--gut);color:inherit}
+.row:nth-child(even){grid-template-columns:minmax(0,1fr) 400px;padding:0 var(--gut) 0 0}
+.row .tx{order:1} .row .pn{order:2} /* 单数行：字在左、图出血到右边 */
+.row:nth-child(even) .pn{order:1} .row:nth-child(even) .tx{order:2} /* 双数行：图出血到左边 */
+.row:nth-child(even) .tx{justify-self:end}
+.row .pn{position:relative}
+.row .im{display:block;overflow:hidden;box-shadow:0 32px 64px rgba(0,0,0,.45);transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .6s ease-out,box-shadow .3s}
+.row .im img{display:block;width:100%;height:auto}
+.row .pn.mat .im{aspect-ratio:16/9;background:#ECEBE6;display:flex;justify-content:center;padding:36px 0}
+.row .pn.mat .im img{width:auto;height:100%}
+.row .big{position:absolute;left:-.28em;bottom:-.16em;z-index:2;font-family:var(--latin);font-weight:600;font-size:320px;line-height:.8;letter-spacing:-.06em;color:var(--org);pointer-events:none;margin-bottom:-.26em;transition:transform .8s cubic-bezier(.2,.7,.2,1) .15s,opacity .6s ease-out .15s}
+.row:nth-child(even) .big{left:auto;right:-.28em}
+.row .tx{padding-top:8px;max-width:360px;transition:opacity .6s ease-out .25s,transform .6s cubic-bezier(.2,.7,.2,1) .25s}
+.row .k{font-family:var(--mono);font-weight:500;font-size:14px;color:var(--org)}
+.row .k em{font-style:normal;margin-left:10px;padding:2px 8px;border:1px solid var(--org);border-radius:999px;font-size:12px}
+.row h3{font-weight:700;font-size:32px;line-height:40px;margin-top:14px}
+.row .ds{font-size:16px;line-height:26px;color:var(--sub-d);margin-top:14px}
+.row .mt{font-family:var(--mono);font-size:13px;color:var(--weak-d);margin-top:16px}
+.row .go{display:inline-flex;gap:8px;margin-top:28px;font-weight:500;font-size:15px;border-bottom:1.5px solid currentColor;padding-bottom:2px;transition:color .15s,gap .15s}
+.row:hover .go,.row:focus-visible .go{color:var(--org);gap:14px}
+.row:hover .im{box-shadow:0 40px 80px rgba(0,0,0,.55)}
+.row:focus-visible{outline:none} .row:focus-visible .im{outline:2px solid var(--org);outline-offset:6px}
+/* 出场：稿子先歪着落下来再摆正（借「散稿归位」），编号随后升起 */
+.row:not(.shown) .im{opacity:0;transform:translateY(56px) rotate(-2.5deg)}
+.row:nth-child(even):not(.shown) .im{transform:translateY(56px) rotate(2.5deg)}
+.row:not(.shown) .big{opacity:0;transform:translateY(30%)}
+.row:not(.shown) .tx{opacity:0;transform:translateY(16px)}
+.works.big.lite .row .ds{color:var(--sub)} .works.big.lite .row .mt{color:var(--weak)} .works.big.lite .row .im{box-shadow:0 24px 48px rgba(0,0,0,.12)}
+
+/* ========== 12-11 作品区·紧凑三方向（.works.wkx）：高度控制在约1.5屏 ========== */
+.works.wkx{--gut:max(var(--pad),calc((100% - var(--w))/2));padding:140px 0 140px;overflow-x:clip}
+.works.wkx .zoom{display:none}
+.works.wkx .board{display:grid;grid-template-columns:minmax(0,1fr) 440px;column-gap:80px;row-gap:0;align-items:end}
+.works.wkx .board .head{display:contents}
+.works.wkx .head .eb{grid-column:1/3} .works.wkx .h2{grid-column:1;font-size:96px;line-height:104px;letter-spacing:-.01em}
+.works.wkx .head .lead{grid-column:2;margin:0 0 10px;max-width:none}
+.wkx .k{font-family:var(--mono);font-weight:500;font-size:13px;color:var(--org)}
+.wkx .k em{font-style:normal;margin-left:8px;padding:1px 7px;border:1px solid var(--org);border-radius:999px;font-size:11px}
+.wkx .go{display:inline-flex;gap:8px;font-weight:500;font-size:15px;border-bottom:1.5px solid currentColor;padding-bottom:2px;transition:gap .15s}
+.wkx a:hover .go{gap:14px}
+.wkx .im img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
+.wkx .mat .im{background:#ECEBE6} .wkx .mat .im img{object-fit:contain;object-position:center;padding:20px 0}
+/* A' 手风琴：6条竖条一行排开，停在哪条哪条展开 */
+#rows.fold{display:flex;gap:12px;height:600px;margin:64px var(--gut) 0}
+.fp{position:relative;flex:1 1 0;min-width:0;overflow:hidden;border-radius:4px;background:#1F1F23;color:var(--ink-d);transition:flex-grow .6s cubic-bezier(.2,.7,.2,1)}
+.fp.on{flex-grow:9}
+.fp .im{position:absolute;inset:0;opacity:0;transition:opacity .45s}
+.fp.on .im{opacity:1}
+.fp::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(12,12,14,.9),rgba(12,12,14,0) 58%);opacity:0;transition:opacity .45s;pointer-events:none}
+.fp.on::after{opacity:1}
+.fp .n{position:absolute;z-index:2;left:14px;top:18px;font-family:var(--latin);font-weight:600;font-size:56px;line-height:.8;letter-spacing:-.05em;color:var(--org);transition:font-size .5s cubic-bezier(.2,.7,.2,1),top .5s cubic-bezier(.2,.7,.2,1)}
+.fp.on .n{font-size:200px;top:calc(100% - 184px)}
+.fp .vt{position:absolute;z-index:2;left:22px;top:84px;writing-mode:vertical-rl;font-weight:700;font-size:20px;letter-spacing:.04em;color:var(--sub-d);white-space:nowrap;transition:opacity .3s}
+.fp.on .vt{opacity:0}
+.fp .cap{position:absolute;z-index:2;right:32px;bottom:32px;width:340px;opacity:0;transform:translateY(12px);transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1)}
+.fp.on .cap{opacity:1;transform:none;transition-delay:.25s}
+.fp h3{font-weight:700;font-size:28px;line-height:36px;margin-top:10px} .fp .ds{font-size:15px;line-height:24px;color:#C9C9CF;margin-top:10px}
+.fp .mt{font-family:var(--mono);font-size:12px;color:#9A9AA2;margin-top:12px} .fp .go{margin-top:18px}
+.fp:not(.on):hover{background:#26262B}
+.fp:focus-visible{outline:2px solid var(--org);outline-offset:3px}
+/* B' 便当盒：01最大，其余大小不一，编号压在图上 */
+#rows.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:290px;gap:20px;margin:64px var(--gut) 0}
+.bt{position:relative;overflow:hidden;border-radius:4px;background:#1F1F23;color:var(--ink-d)}
+.bt:nth-child(1){grid-column:1/8;grid-row:1/3} .bt:nth-child(2){grid-column:8/13;grid-row:1} .bt:nth-child(3){grid-column:8/13;grid-row:2}
+.bt:nth-child(4){grid-column:1/5;grid-row:3} .bt:nth-child(5){grid-column:5/9;grid-row:3} .bt:nth-child(6){grid-column:9/13;grid-row:3}
+.bt .im{position:absolute;inset:0;transition:transform .6s cubic-bezier(.2,.7,.2,1)} .bt:hover .im{transform:scale(1.04)}
+.bt::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(12,12,14,.88),rgba(12,12,14,0) 55%);pointer-events:none}
+.bt .n{position:absolute;z-index:2;left:16px;bottom:-.14em;font-family:var(--latin);font-weight:600;font-size:120px;line-height:.8;letter-spacing:-.05em;color:var(--org)}
+.bt:nth-child(1) .n{font-size:240px}
+.bt .cap{position:absolute;z-index:2;right:20px;bottom:20px;max-width:58%;text-align:right}
+.bt h3{font-weight:700;font-size:20px;line-height:28px;margin-top:6px} .bt:nth-child(1) h3{font-size:28px;line-height:36px}
+/* C' 索引表：左边巨号标题列表，右边预览跟着换 */
+#rows.index{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;margin:64px var(--gut) 0;align-items:start}
+.it{display:grid;grid-template-columns:148px minmax(0,1fr) auto;align-items:center;gap:24px;padding:16px 0;border-top:1px solid var(--line-d);color:var(--weak-d);transition:color .2s}
+.it:last-child{border-bottom:1px solid var(--line-d)}
+.it .n{font-family:var(--latin);font-weight:600;font-size:88px;line-height:.9;letter-spacing:-.05em;transition:color .2s}
+.it h3{font-weight:700;font-size:28px;line-height:36px;margin-top:4px}
+.it .th{display:none}
+.it .go{border:0;font-size:24px}
+.it.on{color:var(--ink-d)} .it.on .n{color:var(--org)}
+.pv{position:sticky;top:100px}
+.pv .im{aspect-ratio:4/3;overflow:hidden;background:#1F1F23;box-shadow:0 32px 64px rgba(0,0,0,.45)}
+.pv .ds{font-size:16px;line-height:26px;color:var(--sub-d);margin-top:20px} .pv .mt{font-family:var(--mono);font-size:13px;color:var(--weak-d);margin-top:10px}
+/* 浅底（预设B） */
+.works.wkx.lite .fp,.works.wkx.lite .bt{background:#E2E0DA} .works.wkx.lite .fp .vt{color:var(--sub)}
+.works.wkx.lite .it{color:var(--weak);border-color:var(--line)} .works.wkx.lite .it.on{color:var(--ink)}
+.works.wkx.lite .pv .ds{color:var(--sub)} .works.wkx.lite .pv .im{box-shadow:0 24px 48px rgba(0,0,0,.12)}
+
 /* 12-11 预设B（?preset=b）：作品浅 / 方法深 / 关于浅 的补丁，和 Figma 整页v4·预设B 对齐 */
 .works.lite{background-color:var(--paper);background-image:radial-gradient(#DCDAD3 1px,transparent 1.2px)}
 .works.lite .ab .num{color:var(--ink)} .works.lite .ab.sel .num,.works.lite .ab:hover .num{color:var(--org)}
 .flow.dark .ver .v{color:var(--ink-d)} .flow.dark .ver.head .v{color:var(--org)}
 .ver .th{color:var(--ink)} .flow.dark .ver .th{background:var(--card);border-color:var(--line-d)}
 
-@media (prefers-reduced-motion:reduce){.band .tr{animation:none}*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.band .tr{animation:none} .fp,.fp *,.fp::after,.bt .im{transition:none!important} .row .im,.row .big,.row .tx{transition:none!important;transform:none!important;opacity:1!important}*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 
 /* ---------- 手机 375 ---------- */
 @media (max-width:1100px){
@@ -257,6 +353,23 @@ section{position:relative}
   .mail{margin-top:48px} .mail .r{display:block} .mail .addr{display:inline-block;font-size:22px;margin-bottom:12px}
   .foot{display:block;margin-top:56px;font-size:12px} .foot .wm{display:block;margin-bottom:8px}
   .band{height:52px} .band .tr{font-size:16px}
+  .works.wkx{padding:88px 0 96px} .works.wkx .board{display:block} .works.wkx .h2{font-size:48px;line-height:56px} .works.wkx .head .lead{margin-top:16px}
+  #rows.fold{flex-direction:column;height:auto;gap:8px;margin:40px 16px 0}
+  .fp{flex:none;height:68px;transition:height .5s cubic-bezier(.2,.7,.2,1)} .fp.on{height:440px}
+  .fp .n{font-size:40px;left:14px;top:14px} .fp.on .n{font-size:96px;top:16px}
+  .fp .vt{writing-mode:horizontal-tb;left:76px;top:22px;font-size:17px;max-width:calc(100% - 92px);overflow:hidden;text-overflow:ellipsis}
+  .fp .cap{left:16px;right:16px;bottom:18px;width:auto} .fp h3{font-size:22px;line-height:30px} .fp .ds{font-size:14px;line-height:22px}
+  #rows.bento{grid-template-columns:minmax(0,1fr);grid-auto-rows:220px;gap:12px;margin:40px 16px 0}
+  #rows.bento .bt{grid-column:auto!important;grid-row:auto!important} .bt:nth-child(1) .n,.bt .n{font-size:96px} .bt h3,.bt:nth-child(1) h3{font-size:18px;line-height:26px}
+  #rows.index{display:block;margin:40px 16px 0} .pv{display:none}
+  .it{grid-template-columns:64px minmax(0,1fr) 88px;gap:14px;padding:14px 0} .it .n{font-size:44px} .it h3{font-size:18px;line-height:26px}
+  .it .th{display:block;width:88px;height:60px;object-fit:cover;object-position:left top;border-radius:3px} .it .go{display:none} .it{color:var(--ink-d)} .it .n{color:var(--org)}
+  .works.big{padding-bottom:96px} .works.big .h2{font-size:48px;line-height:56px}
+  .rows{gap:96px;margin-top:64px}
+  .row,.row:nth-child(even){display:flex;flex-direction:column;padding:0}
+  .row:nth-child(even) .pn,.row .pn{order:1;width:100%} .row .im{width:100%} .row .tx,.row:nth-child(even) .tx{order:2;padding:72px 16px 0;max-width:none}
+  .row .big{font-size:128px;left:12px;bottom:-.2em;margin-bottom:-.24em} .row:nth-child(even) .big{left:auto;right:12px}
+  .row .pn.mat .im{padding:20px 0} .row h3{font-size:24px;line-height:32px;margin-top:10px} .row .ds{font-size:15px;line-height:24px}
   .works .h2{font-size:40px;line-height:48px} .ab .num{font-size:44px;line-height:44px;margin-bottom:8px} .board{row-gap:56px}
   .flow .h2{font-size:44px;line-height:52px} .ver .v{font-size:32px;line-height:36px} .ver .t{font-size:22px;line-height:30px}
   .about .say2{font-size:40px;line-height:52px} .say2 .selb .tag,.about .ztag{display:none} .say2 .selb{inset:4px -4px 0 -4px}
@@ -296,17 +409,18 @@ section{position:relative}
 <div class="band" aria-hidden="true"><div class="tr" id="band"></div></div>
 
 <!-- 02 作品 · 画布画板（深·大胆） -->
-<section class="works dark" id="works">
+<section class="works dark big" id="works">
   <div class="wrap">
     <div class="board" id="board">
       <div class="head rv">
         <div class="eb">[ 02作品 ]</div>
         <h2 class="h2">交出去的稿，<br>长这样</h2>
-        <p class="lead">6个项目，点开每块画板能看到完整的设计过程。01–04是个人项目，品牌和数据均为虚构；05–06是工作中做的落地页。</p>
+        <p class="lead">6个项目，点开每个项目能看到完整的设计过程。01–04是个人项目，品牌和数据均为虚构；05–06是工作中做的落地页。</p>
       </div>
     </div>
     <div class="zoom"><span>悬停看尺寸，点开进案例页</span><span aria-hidden="true">－　100%　＋</span></div>
   </div>
+  <div class="rows" id="rows"></div>
 </section>
 
 <!-- 03 方法 · 版本记录 -->
@@ -343,6 +457,9 @@ section{position:relative}
         <div class="lbl">邮箱</div>
         <div class="r"><a class="addr" href="mailto:forlan7329327@163.com" style="font-size:26px">forlan7329327@163.com</a>
           <button class="btn btn-line" style="border-radius:10px;height:46px;font-size:15px" data-copy="forlan7329327@163.com" data-msg="已复制邮箱"><svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="1" width="12" height="12" rx="3"/><path d="M13 13v1a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h1"/></svg><span>复制邮箱</span></button></div>
+        <div class="lbl wx">微信</div>
+        <div class="r"><span class="addr" style="font-size:26px">forlan7329327</span>
+          <button class="btn btn-line" style="border-radius:10px;height:46px;font-size:15px" data-copy="forlan7329327" data-msg="已复制微信号"><svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="1" width="12" height="12" rx="3"/><path d="M13 13v1a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h1"/></svg><span>复制微信号</span></button></div>
       </div>
     </div>
     <footer class="foot"><span class="wm"><b>[</b>Forlan<b>]</b></span><span>© 2026 Forlan · 01–04为个人项目，品牌和数据均为虚构；05–06为工作中做的落地页</span></footer>
@@ -395,8 +512,25 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  setTimeout(()=>{sec.classList.add('anim');set(5);setTimeout(()=>{set(P0);setTimeout(()=>sec.classList.remove('anim'),950);},1300);},900);
 })();
 
-/* 02 画板 */
-$('#board').insertAdjacentHTML('beforeend',CASES.map((c,i)=>`<a class="ab a${i+1} rv${i?'':' sel'}" href="${CASE_BASE+c.href}">
+/* 02 作品：默认手风琴；?works=bento 便当盒 / index 索引表 / big 巨号压图 / canvas 画布画板 */
+const WM=((location.search.match(/[?&]works=(\w+)/i)||[])[1]||'fold').toLowerCase();const CANVAS=WM==='canvas';
+const WK=$('#works');WK.classList.remove('big');
+const tagK=c=>`<div class="k">[ ${c.k} ]${c.work?'<em>工作项目</em>':''}</div>`;
+if(WM==='big'){WK.classList.add('big');$('#rows').innerHTML=CASES.map(c=>`<a class="row rv" href="${CASE_BASE+c.href}">
+<div class="pn${c.n==='02'?' mat':''}"><div class="im"><img src="${c.img}" alt="${c.t}" loading="lazy"></div><span class="big" aria-hidden="true">${c.n}</span></div>
+<div class="tx">${tagK(c)}<h3>${c.t}</h3><p class="ds">${c.d}</p><p class="mt">${c.m}</p><span class="go">看案例<span>→</span></span></div></a>`).join('');}
+else if(!CANVAS){const R=$('#rows');WK.classList.add('wkx');
+ if(WM==='bento'){R.className='bento rv';R.innerHTML=CASES.map(c=>`<a class="bt${c.n==='02'?' mat':''}" href="${CASE_BASE+c.href}"><div class="im"><img src="${c.img}" alt="${c.t}" loading="lazy"></div><span class="n" aria-hidden="true">${c.n}</span><div class="cap">${tagK(c)}<h3>${c.t}</h3></div></a>`).join('');}
+ else if(WM==='index'){R.className='index rv';R.innerHTML=`<div class="il">${CASES.map((c,i)=>`<a class="it${i?'':' on'}" data-i="${i}" href="${CASE_BASE+c.href}"><span class="n">${c.n}</span><div>${tagK(c)}<h3>${c.t}</h3></div><img class="th" src="${c.img}" alt="" loading="lazy"><span class="go">→</span></a>`).join('')}</div>
+<div class="pv"><div class="im${CASES[0].n==='02'?' mat':''}" id="pvIm"><img id="pvImg" src="${CASES[0].img}" alt="${CASES[0].t}"></div><p class="ds" id="pvDs">${CASES[0].d}</p><p class="mt" id="pvMt">${CASES[0].m}</p></div>`;
+  const act=a=>{$$('.it').forEach(x=>x.classList.toggle('on',x===a));const c=CASES[+a.dataset.i];$('#pvImg').src=c.img;$('#pvImg').alt=c.t;$('#pvDs').textContent=c.d;$('#pvMt').textContent=c.m;$('#pvIm').parentElement.classList.toggle('mat',c.n==='02');};
+  $$('.it').forEach(a=>{a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')act(a);});a.addEventListener('focus',()=>{if(a.matches(':focus-visible'))act(a);});});}
+ else{R.className='fold rv';R.innerHTML=CASES.map((c,i)=>`<a class="fp${i?'':' on'}${c.n==='02'?' mat':''}" href="${CASE_BASE+c.href}" aria-label="${c.n} ${c.t}"><div class="im"><img src="${c.img}" alt="${c.t}"></div><span class="n" aria-hidden="true">${c.n}</span><span class="vt" aria-hidden="true">${c.t}</span><div class="cap">${tagK(c)}<h3>${c.t}</h3><p class="ds">${c.d}</p><p class="mt">${c.m}</p><span class="go">看案例<span>→</span></span></div></a>`).join('');
+  const act=p=>$$('.fp').forEach(x=>x.classList.toggle('on',x===p));
+  /* 鼠标停上去就展开；触屏上第一下先展开，展开后再点才进案例页 */
+  $$('.fp').forEach(p=>{p.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')act(p);});p.addEventListener('focus',()=>{if(p.matches(':focus-visible'))act(p);});p.addEventListener('click',e=>{if(!p.classList.contains('on')){e.preventDefault();act(p);}});});}}
+else{$('#rows').remove();}
+if(CANVAS)$('#board').insertAdjacentHTML('beforeend',CASES.map((c,i)=>`<a class="ab a${i+1} rv${i?'':' sel'}" href="${CASE_BASE+c.href}">
 <span class="num">${c.n}</span><div class="lb"><b>${c.n}</b>${c.k} / ${c.t}${c.work?'<em>工作项目</em>':''}</div>
 <div class="sc"><img src="${c.img}" alt="${c.t}" loading="lazy"><i></i><i></i><i></i><i></i><span class="tag b sz">${c.dim}</span></div>
 <p class="ds">${c.d}<span class="go">→</span></p><p class="mt">${c.m}</p></a>`).join(''));
@@ -416,7 +550,7 @@ $('#vers').innerHTML=VERS.map((v,i)=>`<div class="ver${i===3?' head':''}"><span 
 let tt;function toast(msg){const t=$('#toast');t.querySelector('span').textContent=msg;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400);}
 async function copy(text,msg){let ok=false;try{await navigator.clipboard.writeText(text);ok=true;}catch(e){const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();try{ok=document.execCommand('copy');}catch(_){}ta.remove();}
  toast(ok?msg:'没复制上，长按文字手动复制');return ok;}
-$$('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const ok=await copy(b.dataset.copy,b.dataset.msg);const sp=b.querySelector('span');if(ok&&sp){sp.textContent='已复制';clearTimeout(b._t);b._t=setTimeout(()=>sp.textContent='复制邮箱',2000);}}));
+$$('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const ok=await copy(b.dataset.copy,b.dataset.msg);const sp=b.querySelector('span');if(ok&&sp){sp.dataset.o=sp.dataset.o||sp.textContent;sp.textContent='已复制';clearTimeout(b._t);b._t=setTimeout(()=>sp.textContent=sp.dataset.o,2000);}}));
 
 /* 导航吸顶 + 深底识别 + 当前锚点 */
 const nav=$('#nav');const darkSecs=$$('section.dark');const secs=['works','flow','about'].map(id=>document.getElementById(id));
