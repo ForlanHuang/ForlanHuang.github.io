@@ -48,6 +48,10 @@ section{position:relative}
 .hero{height:680px;overflow:hidden;background:var(--canvas);color:var(--ink-d);touch-action:pan-y;user-select:none;-webkit-user-select:none;--p:41.7%}
 .hero .in{position:relative;height:100%}
 .hl{position:absolute;inset:0}
+/* 12-11 背景图：左层清晰、右层马赛克（小图放大＋像素化）；左侧压暗保证大字和介绍可读 */
+.hl .bgi{position:absolute;inset:0;pointer-events:none;background-repeat:no-repeat;background-size:cover,cover;background-position:0 0,right center}
+.hl.t .bgi{background-image:linear-gradient(90deg,rgba(28,28,31,.9) 0%,rgba(28,28,31,.7) 45%,rgba(28,28,31,.42) 100%),var(--bgc,none)}
+.hl.m .bgi{background-image:linear-gradient(90deg,rgba(28,28,31,.9) 0%,rgba(28,28,31,.7) 45%,rgba(28,28,31,.42) 100%),var(--bgm,none);image-rendering:pixelated}
 .hl.m{clip-path:inset(0 0 0 var(--p))} /* 12-11 乱稿在拖杆右边 */
 .hl.t{clip-path:inset(0 calc(100% - var(--p)) 0 0)} /* 整齐的在拖杆左边，往右拖越来越整齐 */
 .hero.anim .hl{transition:clip-path 1.6s cubic-bezier(.45,0,.2,1)} .hero.anim .bar,.hero.anim .knob,.hero.anim .lbl2{transition:left 1.6s cubic-bezier(.45,0,.2,1)}
@@ -72,7 +76,7 @@ section{position:relative}
 .bar{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:var(--ink-d);pointer-events:none}
 .knob{position:absolute;top:560px;left:var(--p);width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:var(--org);color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(255,90,31,.35);cursor:ew-resize}
 .knob:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.hint{transition:opacity .3s} .lbl2{transition:opacity .3s} .hero.edgeL .lL,.hero.edgeR .lR{opacity:0}.hero.anim .hint,.hero.used .hint,.hero.lo .hint{opacity:0}
+.hint{transition:opacity .3s} .lbl2{transition:opacity .3s} .hero.edgeL .lbl2,.hero.edgeR .lR,.hero.anim .lbl2{opacity:0}.hero.anim .hint,.hero.used .hint,.hero.lo .hint{opacity:0}
 .hint{position:absolute;top:551px;left:calc(var(--p) + 44px);font-family:var(--mono);font-size:13px;color:var(--weak-d);white-space:nowrap;pointer-events:none}
 
 /* ---------- 02 作品·画布画板 ---------- */
@@ -386,10 +390,10 @@ section{position:relative}
 
 <main id="live">
 <!-- 01 首屏 · 巨字对比（深） -->
-<section class="hero dark lo" id="top">
+<section class="hero dark lo edgeL" id="top">
   <div class="in" id="hero">
-    <div class="hl m" aria-hidden="true"><div class="big1" id="bigM"></div></div>
-    <div class="hl t" aria-hidden="true">
+    <div class="hl m" aria-hidden="true"><div class="bgi"></div><div class="big1" id="bigM"></div></div>
+    <div class="hl t" aria-hidden="true"><div class="bgi"></div>
       <span class="base" style="top:306px"></span><span class="base" style="top:446px"></span>
       <div class="big1" id="bigT"></div>
       <span class="tag an" style="left:calc(var(--pad) + 640px);top:150px">字号128 · Bold</span>
@@ -488,6 +492,9 @@ const VERS=[['v0.1','找真实问题','先问这页到底要解决什么，每�
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* 12-11 首屏背景图：?bg=canvas 设计画布（默认）/ wall 作品墙 / none 不垫 */
+{const B=((location.search.match(/[?&]bg=(\w+)/i)||[])[1]||'canvas').toLowerCase();const t=document.getElementById('top');
+ if(B==='canvas'||B==='wall'){t.style.setProperty('--bgc',`url(assets/hero-bg-${B}.jpg)`);t.style.setProperty('--bgm',`url(assets/hero-bg-${B}-mosaic.png)`);t.dataset.bg=B;}}
 /* 01 巨字对比：同一句标题画两层，左层每个字歪斜错乱，右层整齐带标注，拖杆决定分界 */
 (function(){const h=$('#hero'),sec=$('#top'),k=$('#knob');
  const LINES=[['把乱的稿子，'],['交成','能用的设计']]; /* 12-11 手机在「交成」后断行，「能用的设计」整块落在一行 */
