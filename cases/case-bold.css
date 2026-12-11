@@ -1,0 +1,61 @@
+/* 案例页外壳·大胆风格（跟首页同一套取值）。只改外壳：导航、头部、章节标题、上下篇、页脚；案例里的演示和画板不动 */
+:root{
+  --c-paper:#F1F0EC; --c-canvas:#1C1C1F; --c-ink:#17171A; --c-sub:#5C5C63; --c-line:#D9D8D2;
+  --c-ink-d:#F1F0EC; --c-sub-d:#A1A1A8; --c-weak-d:#7C7C84; --c-line-d:#3A3A40;
+  --c-org:#FF5A1F; --c-blu:#2E5BFF;
+  --c-mono:"Geist Mono","SF Mono",Menlo,"Noto Sans SC",monospace;
+  --c-latin:"Geist","Noto Sans SC",sans-serif;
+}
+body{background:var(--c-paper);color:var(--c-ink);font-family:"Noto Sans SC","PingFang SC",-apple-system,sans-serif}
+
+/* 导航：深色胶囊，跟首页滚到深色区时一样 */
+header.site{position:fixed;top:20px;left:50%;transform:translateX(-50%);width:auto;z-index:50;background:rgba(42,42,46,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--c-line-d);border-radius:999px;color:var(--c-ink-d)}
+header.site .wrap.nav{max-width:none;padding:0 24px;height:52px;gap:48px}
+header.site .logo{font-family:var(--c-latin);font-weight:600;font-size:18px}
+header.site .logo::before{content:"[ ";font-family:var(--c-mono);font-weight:500;color:var(--c-org)}
+header.site .logo::after{content:" ]";font-family:var(--c-mono);font-weight:500;color:var(--c-org)}
+header.site .back{color:var(--c-sub-d);font-weight:500}
+header.site .back:hover{color:#fff}
+header.site .wrap.nav{flex-wrap:nowrap;white-space:nowrap} header.site .logo,header.site .back{white-space:nowrap;flex:none}
+
+/* 头部：深底，左上大编号，标题放大 */
+.case-hero{background:var(--c-canvas);color:var(--c-ink-d);padding:152px 0 72px;
+  --ink:#F1F0EC; --muted:#A1A1A8; --line:#3A3A40}
+.case-hero>.wrap{position:relative}
+.case-hero>.wrap::before{content:attr(data-no);display:block;font-family:var(--c-latin);font-weight:600;font-size:120px;line-height:104px;letter-spacing:-.04em;color:var(--c-org);margin-bottom:28px}
+.case-hero .eyebrow{font-family:var(--c-mono);font-weight:500;font-size:15px;letter-spacing:.02em;color:var(--c-org)}
+.case-hero .eyebrow::before{content:"[ "} .case-hero .eyebrow::after{content:" ]"}
+.case-hero h1{font-size:clamp(40px,6vw,72px);line-height:1.1;letter-spacing:-.02em;max-width:960px}
+.case-hero .sum{color:var(--c-sub-d)}
+.case-hero .meta{border-top-color:var(--c-line-d)}
+.case-hero .meta dt{color:var(--c-weak-d)}
+.case-hero .shot,.case-hero .cover{background:#2A2A2E;border-color:var(--c-line-d)}
+.case-hero figcaption,.case-hero .demo-bar{color:var(--c-sub-d)}
+
+/* 章节：浅纸底，编号换成大数字（同首页「方法」的步骤号） */
+.chapter{border-top:1px solid var(--c-line)}
+.chapter-head{grid-template-columns:160px 1fr}
+.chapter-no{font-family:var(--c-latin);font-weight:600;font-size:56px;line-height:56px;letter-spacing:-.02em;color:var(--c-ink)}
+.chapter h2{font-size:clamp(28px,3.6vw,40px);line-height:1.2}
+.chapter:last-of-type .chapter-no{color:var(--c-org)}
+
+/* 上下篇：深色大字条 */
+.wrap.next{max-width:none;margin:0;background:var(--c-canvas);color:var(--c-ink-d);border:0;padding:56px max(24px,calc((100% - 1120px)/2 + 24px));display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.next a{display:block;font-family:"Noto Sans SC",sans-serif;font-weight:700;font-size:clamp(20px,2.4vw,32px);line-height:1.3;padding:24px 0;border-top:1px solid var(--c-line-d);transition:color .15s}
+.next a:last-child{text-align:right}
+.next a:hover{color:var(--c-org)}
+.next a small{display:block;font-family:var(--c-mono);font-weight:500;font-size:13px;letter-spacing:.02em;color:var(--c-weak-d);margin-bottom:8px}
+.next a:hover small{color:var(--c-org)}
+
+body>footer{background:var(--c-canvas);color:var(--c-weak-d);border-top:1px solid var(--c-line-d);margin:0;padding:24px;text-align:center;font-size:13px}
+
+@media (max-width:640px){
+  header.site{top:12px;max-width:calc(100% - 32px)}
+  header.site .wrap.nav{height:44px;padding:0 18px;gap:24px}
+  .case-hero{padding:96px 0 48px}
+  .case-hero>.wrap::before{font-size:72px;line-height:64px;margin-bottom:20px}
+  .chapter-head{grid-template-columns:1fr}
+  .chapter-no{font-size:36px;line-height:40px}
+  .wrap.next{grid-template-columns:1fr;gap:0;padding:32px 16px}
+  .next a:last-child{text-align:left}
+}

@@ -1,0 +1,7 @@
+/* 网站自带字体：只保留站上用到的字（12-11 从 google/fonts 官方仓库子集化，OFL 授权） */
+@font-face{font-family:"Noto Sans SC";src:url("noto-sans-sc.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist";src:url("geist.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url("geist-mono.woff2") format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url("inter.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("jetbrains-mono.woff2") format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
+@font-face{font-family:"Noto Sans Arabic";src:url("noto-sans-arabic.woff2") format("woff2");font-weight:400 600;font-style:normal;font-display:swap}

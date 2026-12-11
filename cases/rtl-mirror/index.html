@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>阿拉伯语镜像对照 · Forlan</title>
 <meta name="description" content="个人概念项目：把移动端采购流程做成阿拉伯语从右往左的版本，并排标出哪些翻转、哪些不翻转、哪些要特殊处理。">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../fonts/fonts.css">
 <style>
 :root{--bg:#F6F5F1;--surface:#FFFFFF;--ink:#1C1C1E;--muted:#6B6B70;--line:#E3E1DA;--accent:#2E5BFF;--max:1120px;--flip:#0E7C6B;--keep:#2F6FDE;--spec:#B86E00}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -87,25 +85,26 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--muted);text-align:center}
   .pair .rules{grid-column:1 / -1}
 }
 </style>
+<link rel="stylesheet" href="../case-bold.css">
 </head>
 <body>
 <header class="site">
   <div class="wrap nav">
     <a class="logo" href="../../">Forlan</a>
-    <a class="back" href="../../#work">← 返回作品</a>
+    <a class="back" href="../../#works">← 返回作品</a>
   </div>
 </header>
 
 <main>
   <section class="case-hero">
-    <div class="wrap">
-      <div class="eyebrow">案例 04 · 多语种</div>
+    <div class="wrap" data-no="04">
+      <div class="eyebrow">案例 · 多语种</div>
       <h1>阿拉伯语镜像对照</h1>
       <p class="sum">把案例03的移动端采购流程做成阿拉伯语、从右往左的版本。不是整张图左右翻一下：哪些要翻、哪些不能翻、哪些要另外处理，逐项标出来。</p>
       <dl class="meta">
         <div><dt>项目类型</dt><dd>个人概念项目</dd></div>
         <div><dt>范围</dt><dd>3屏 · 中文和阿语并排</dd></div>
-        <div><dt>基于</dt><dd>案例03 移动端流程</dd></div>
+        <div><dt>基于</dt><dd>案例03移动端流程</dd></div>
         <div><dt>交付</dt><dd>Figma对照稿＋镜像规则</dd></div>
       </dl>
       <img class="cover" src="img/cover.jpg" width="1600" height="1000" alt="确认订单页的中文版和阿拉伯语版并排：阿语版的导航、商品图、步进器、底部按钮都换到了另一侧">
@@ -159,7 +158,7 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--muted);text-align:center}
         <div class="rules"><h3>物流跟踪</h3><ol>
           <li class="f"><i>1</i><span>分段切换：「包裹1」排到右边，从右开始读</span></li>
           <li class="f"><i>2</i><span>时间线的轨道和圆点整体换到右侧，文字右对齐</span></li>
-          <li class="k"><i>3</i><span>运单号 SF1428 3390 112 保持从左往右</span></li>
+          <li class="k"><i>3</i><span>运单号SF1428 3390 112保持从左往右</span></li>
           <li class="k"><i>4</i><span>日期时间顺序不变，用西式数字</span></li>
           <li class="s"><i>5</i><span>阿语句子更长，改成按宽度换行，行高跟着撑开</span></li>
         </ol></div>
@@ -210,12 +209,12 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--muted);text-align:center}
       <table class="spec-table">
         <thead><tr><th>元素</th><th>处理</th><th>说明</th></tr></thead>
         <tbody>
-          <tr><td>横排布局</td><td><span class="pill f">翻转</span></td><td>用 dir="rtl" 和逻辑方向属性（start/end），不写死 left/right</td></tr>
-          <tr><td>文字</td><td><span class="pill f">翻转</span></td><td>对齐用 start；长句允许换行，按钮和标签不要固定宽度</td></tr>
+          <tr><td>横排布局</td><td><span class="pill f">翻转</span></td><td>用dir="rtl" 和逻辑方向属性（start/end），不写死left/right</td></tr>
+          <tr><td>文字</td><td><span class="pill f">翻转</span></td><td>对齐用start；长句允许换行，按钮和标签不要固定宽度</td></tr>
           <tr><td>方向箭头</td><td><span class="pill f">翻转</span></td><td>返回、前进、列表箭头水平翻转；加载圈、播放按钮不翻</td></tr>
           <tr><td>数字与编号</td><td><span class="pill k">不翻转</span></td><td>订单号、电话、金额、日期保持从左往右；夹在句中的号码单独包一层并设为从左往右</td></tr>
           <tr><td>无方向图标</td><td><span class="pill k">不翻转</span></td><td>对勾、警示、盒子、关闭等保持原样</td></tr>
-          <tr><td>字体</td><td><span class="pill s">特殊</span></td><td>阿拉伯字母用 Noto Sans Arabic，拉丁字符和数字回落到 Inter，字重一致</td></tr>
+          <tr><td>字体</td><td><span class="pill s">特殊</span></td><td>阿拉伯字母用Noto Sans Arabic，拉丁字符和数字回落到Inter，字重一致</td></tr>
           <tr><td>价格</td><td><span class="pill s">特殊</span></td><td>货币符号紧贴数字放在前面，单位写成「每单位」的阿语说法</td></tr>
         </tbody>
       </table>
@@ -225,8 +224,8 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--muted);text-align:center}
   </section>
 
   <div class="wrap next">
-    <a href="../mobile-flow/">← 上一个：移动端下单到收货</a>
-    <a href="../../#work">返回全部作品 →</a>
+    <a href="../saas-landing/"><small>← 上一个 · 03</small>Pierline 外贸订单塔台</a>
+    <a href="../secured-trading/"><small>下一个 · 05 →</small>Secured Trading 交易担保宣传页</a>
   </div>
 </main>
 <footer>© 2026 Forlan · 作品均为个人项目，品牌和数据均为虚构</footer>
