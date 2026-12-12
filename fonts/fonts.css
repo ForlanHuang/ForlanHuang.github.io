@@ -5,3 +5,5 @@
 @font-face{font-family:"Inter";src:url("inter.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url("jetbrains-mono.woff2") format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
 @font-face{font-family:"Noto Sans Arabic";src:url("noto-sans-arabic.woff2") format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow Semi Condensed";src:url("barlow-sc-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow Semi Condensed";src:url("barlow-sc-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}

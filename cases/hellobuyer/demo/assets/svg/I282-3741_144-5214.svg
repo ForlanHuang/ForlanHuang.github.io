@@ -1,0 +1,16 @@
+<svg width="560" height="980" viewBox="0 0 560 980" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_d_0_2550)">
+<path d="M50 20H510V900L500 886L490 900L480 886L470 900L460 886L450 900L440 886L430 900L420 886L410 900L400 886L390 900L380 886L370 900L360 886L350 900L340 886L330 900L320 886L310 900L300 886L290 900L280 886L270 900L260 886L250 900L240 886L230 900L220 886L210 900L200 886L190 900L180 886L170 900L160 886L150 900L140 886L130 900L120 886L110 900L100 886L90 900L80 886L70 900L60 886L50 900V20Z" fill="#F4F6EF"/>
+</g>
+<defs>
+<filter id="filter0_d_0_2550" x="0" y="0" width="560" height="980" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="30"/>
+<feGaussianBlur stdDeviation="25"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0.05 0 0 0 0 0.02 0 0 0 0.35 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_2550"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_2550" result="shape"/>
+</filter>
+</defs>
+</svg>

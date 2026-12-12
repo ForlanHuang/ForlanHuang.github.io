@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Forlan · UI/UX设计师</title>
-<meta name="description" content="Forlan，UI/UX设计师，深耕设计行业10年以上。组件库、后台页面、落地页的作品和设计过程。">
+<meta name="description" content="Forlan，UI/UX设计师，10年以上。帮产品把需求理成方案，帮开发拿到能直接用的稿，帮品牌做落地页。组件库、后台页面、落地页和多语种界面的作品与设计过程。">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{
@@ -60,6 +60,7 @@ section{position:relative}
 .big1 i{display:inline-block;font-style:normal;width:128px;text-align:center}
 .big1 .mbr{display:none}
 .hl.m i{color:#A1A1A8}
+.hl.t i.c-org{color:var(--org)} .hl.t i.c-blu{color:var(--blu)} /* 12-12 需求 #FF5A1F、设计 #2E5BFF */
 .hl.t .sel{position:relative;display:inline-block}
 .hl.t .sel::before{content:"";position:absolute;inset:8px -6px 4px -6px;border:1.5px solid var(--blu)}
 .hl.t .sel .hd{position:absolute;width:8px;height:8px;background:#fff;border:1.5px solid var(--blu);z-index:1}
@@ -69,6 +70,7 @@ section{position:relative}
 .lhl{position:absolute;width:1px;background:var(--org)}
 .hero .lbl2{position:absolute;top:112px;font-family:var(--mono);font-size:13px;color:var(--weak-d);white-space:nowrap}
 .hero .eb{position:absolute;left:var(--pad);top:128px}
+.hero .sub.l3{top:480px}
 .hero .sub{position:absolute;left:var(--pad);top:508px;font-size:17px;line-height:28px;color:var(--sub-d);max-width:540px}
 .hero .acts{position:absolute;left:var(--pad);top:592px}
 .btn-org{background:var(--org);color:#fff} .btn-org:hover{background:#F04A10}
@@ -285,6 +287,7 @@ section{position:relative}
 .bt{position:relative;overflow:hidden;border-radius:4px;background:#1F1F23;color:var(--ink-d)}
 .bt:nth-child(1){grid-column:1/8;grid-row:1/3} .bt:nth-child(2){grid-column:8/13;grid-row:1} .bt:nth-child(3){grid-column:8/13;grid-row:2}
 .bt:nth-child(4){grid-column:1/5;grid-row:3} .bt:nth-child(5){grid-column:5/9;grid-row:3} .bt:nth-child(6){grid-column:9/13;grid-row:3}
+.bt:nth-child(7){grid-column:1/13;grid-row:4} /* 12-12 第7个案例：整行 */
 .bt .im{position:absolute;inset:0;transition:transform .6s cubic-bezier(.2,.7,.2,1)} .bt:hover .im{transform:scale(1.04)}
 .bt::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(12,12,14,.88),rgba(12,12,14,0) 55%);pointer-events:none}
 .bt .n{position:absolute;z-index:2;left:16px;bottom:-.14em;font-family:var(--latin);font-weight:600;font-size:120px;line-height:.8;letter-spacing:-.05em;color:var(--org)}
@@ -324,7 +327,8 @@ section{position:relative}
   .nav .logo{font-size:18px} .nav .links{gap:18px;padding-left:0;font-size:14px}
   .nav.stuck{top:8px}
   .hero{height:680px;--p:50.7%}
-  .big1{top:128px;font-size:52px;line-height:64px} .big1 .ln{height:auto} .big1 i{width:52px} .big1 .mbr{display:block}
+  .big1{top:128px;font-size:52px;line-height:64px} .big1 .ln{height:auto} .big1 i{width:52px}
+  .hero.c7 .big1{font-size:46px;line-height:58px} .hero.c7 .big1 i{width:46px} /* 7个字的行在手机上缩一档 */ .big1 .mbr{display:block}
   .hl.t .sel .tag,.hl.t .sel .hd,.an,.lhl{display:none} .hl.t .sel::before{inset:4px -3px 2px -3px}
   .base{display:none}
   .hero .lbl2{top:100px;font-size:11px}
@@ -397,13 +401,13 @@ section{position:relative}
       <span class="base" style="top:306px"></span><span class="base" style="top:446px"></span>
       <div class="big1" id="bigT"></div>
       <span class="tag an" style="left:calc(var(--pad) + 640px);top:150px">字号128 · Bold</span>
-      <span class="tag an" style="left:calc(var(--pad) + 932px);top:236px">140</span><span class="lhl" style="left:calc(var(--pad) + 948px);top:262px;height:140px"></span>
+      <span class="tag an" id="lhT" style="left:calc(var(--pad) + 932px);top:236px">140</span><span class="lhl" id="lhL" style="left:calc(var(--pad) + 948px);top:262px;height:140px"></span>
     </div>
-    <span class="lbl2 lL" style="left:calc(var(--p) - 116px)">交出去的稿</span>
-    <span class="lbl2 lR" style="left:calc(var(--p) + 24px)">客户手里的稿</span>
-    <div class="eb">[ UI/UX设计师 · 10年以上 ]</div>
-    <h1 class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">把乱的稿子，交成能用的设计</h1>
-    <p class="sub">深耕设计行业10年以上，做组件库、后台页面和落地页。<br>先把问题想清楚，交出去的稿开发拿到就能直接用。</p>
+    <span class="lbl2 lL" id="lblL" style="left:calc(var(--p) - 116px)">交出去的稿</span>
+    <span class="lbl2 lR" id="lblR" style="left:calc(var(--p) + 24px)">客户手里的稿</span>
+    <div class="eb" id="heroEb">[ UI/UX设计师 · 10年以上 ]</div>
+    <h1 class="sr" id="heroH1" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">把乱的稿子，交成能用的设计</h1>
+    <p class="sub" id="heroSub">深耕设计行业10年以上，做组件库、后台页面和落地页。<br>先把问题想清楚，交出去的稿开发拿到就能直接用。</p>
     <div class="acts"><a class="btn btn-org" href="#works">看作品 ↓</a></div>
     <div class="bar"></div>
     <button class="knob" id="knob" role="slider" aria-label="拖动对比：往右拖，乱稿变成交出去的整齐稿子" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42"><svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h20M5 2 1 6l4 4M17 2l4 4-4 4"/></svg></button>
@@ -483,8 +487,8 @@ const CASES=[
  {n:'02',k:'移动端',t:'下单到收货流程',d:'主流程6屏＋4个异常状态，颜色全部绑变量',m:'iOS · 375 · 6 屏＋4 状态',img:'assets/case02.jpg',dim:'375 × 812',href:'mobile-flow/'},
  {n:'03',k:'落地页',t:'Pierline 外贸订单塔台',d:'首屏3种版式×深浅两档，打分后精修成整页',m:'Web · 1440 · 3 版式 × 深浅',img:'assets/case03.jpg',dim:'1440 × 680',href:'saas-landing/'},
  {n:'04',k:'多语种',t:'阿拉伯语镜像对照',d:'中文和阿语并排3组，逐处标出翻转规则',m:'iOS · 375 · RTL · 3 组对照',img:'assets/case04.jpg',dim:'1600 × 1000',href:'rtl-mirror/'},
- {n:'05',k:'落地页',t:'Secured Trading 交易担保宣传页',d:'7个模块各出3种版式×深浅，每套配一张视觉说明卡',m:'Web · 1920 · 7 模块 · 4 套整页',img:'assets/case05.jpg',dim:'1440 × 651',href:'secured-trading/',work:1},
- {n:'06',k:'落地页',t:'Factory Stories 栏目首页',d:'每块一种构图手法，头图3种版式打分后精修成整页',m:'Web · 1920 · 8 模块 · 2 套整页',img:'assets/case06.jpg',dim:'1440 × 615',href:'factory-stories/',work:1}];
+ {n:'05',k:'落地页',t:'Factory Stories 栏目首页',d:'每块一种构图手法，头图3种版式打分后精修成整页',m:'Web · 1920 · 8 模块 · 2 套整页',img:'assets/case06.jpg',dim:'1440 × 615',href:'factory-stories/',work:1},
+ {n:'06',k:'落地页',t:'hellobuyer 交易宣传页改版',d:'需求文档、设计稿到能点开的 demo，把「钱先到平台」讲到首屏',m:'Web · 1920 · 9 模块 · 手机＋5档屏宽',img:'assets/case07.jpg',dim:'1440 × 651',href:'hellobuyer/',work:1}];
 const VERS=[['v0.1','找真实问题','先问这页到底要解决什么，每块写清目标和衡量办法，不急着画。','目标表'],
  ['v0.5','灰稿定构图','灰稿阶段就给每块定一种构图手法，全页不重复。','构图灰稿'],
  ['v1.0','三套方案打分','每块出3种版式×深浅两档，按定位打分选出赢家。','评分表'],
@@ -495,19 +499,38 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* 12-11 首屏背景图：?bg=canvas 设计画布（默认）/ wall 作品墙 / none 不垫 */
 {const B=((location.search.match(/[?&]bg=(\w+)/i)||[])[1]||'canvas').toLowerCase();const t=document.getElementById('top');
  if(B==='canvas'||B==='wall'){t.style.setProperty('--bgc',`url(assets/hero-bg-${B}.jpg)`);t.style.setProperty('--bgm',`url(assets/hero-bg-${B}-mosaic.png)`);t.dataset.bg=B;}}
+/* 12-12 首屏文案：?copy=1 能做什么 / 2 帮谁做成什么（默认）/ 3 换标题 */
+const COPY={
+ 1:{eb:'[ UI/UX设计师 · 10年以上 ]',lines:[['把乱的稿子，'],['交成','能用的设计']],sel:'能用的设计 · 640 × 128',
+    sub:'组件库、B端后台、品牌落地页、多语种界面，从理需求做到交给开发。<br>每份稿都带组件、变量和标注，开发拿到就能直接用。'},
+ 2:{eb:'[ UI/UX设计师 · 10年以上 · 组件库 / 后台 / 落地页 / 多语种 ]',lines:[['把乱的稿子，'],['交成','能用的设计']],sel:'能用的设计 · 640 × 128',
+    sub:'帮产品经理，把需求理成能评审的方案；<br>帮开发，拿到带组件、变量和标注的稿，不用来回问；<br>帮品牌，做出一眼讲清卖点的落地页。',l3:1,
+    ebM:'[ UI/UX设计师 · 10年以上 ]',subM:'帮产品理需求，帮开发拿到能直接用的稿，帮品牌做讲清卖点的落地页。'},
+ 4:{eb:'[ UI/UX设计师 · 10年以上 ]',lines:[['把冗余的需求，'],['交付成','清晰的设计']],sel:'清晰的设计 · 640 × 128',lbl:['清晰的设计','冗余的需求'],lh:1060,hl:[['需求','org'],['设计','blu']],hint:'拖着杆往右，从冗余到清晰 →',aria:'拖动对比：往右拖，冗余的需求变成清晰的设计',
+    sub:'10年UI/UX，做过组件库、B端后台、品牌落地页和多语种界面。<br>先把问题想清楚，再交组件、变量和标注，开发不用来回问。'},
+ 3:{eb:'[ UI/UX设计师 · 10年以上 ]',lines:[['把乱的需求，'],['交成','能上线的设计']],sel:'能上线的设计 · 768 × 128',lbl:['交出去的设计','手里的需求'],lh:1060,
+    sub:'10年UI/UX，做过组件库、B端后台、品牌落地页和多语种界面。<br>先把问题想清楚，再交组件、变量和标注，开发不用来回问。'}};
+const CP=COPY[(location.search.match(/[?&]copy=(\d)/)||[])[1]]||COPY[4]; /* 12-12 用户定：「把冗余的需求，交付成清晰的设计」 */
+{const MOB=matchMedia('(max-width:1100px)').matches;$('#heroEb').textContent=MOB&&CP.ebM||CP.eb;$('#heroSub').innerHTML=MOB&&CP.subM||CP.sub;$('#heroSub').classList.toggle('l3',!!CP.l3&&!MOB);
+ $('#heroH1').textContent=CP.lines.map(l=>l.join('')).join('');$('#top').classList.toggle('c7',CP.lines.some(l=>l.join('').length>=7&&l.length===1));
+ if(CP.lbl){$('#lblL').textContent=CP.lbl[0];$('#lblR').textContent=CP.lbl[1];$('#lblL').style.left='calc(var(--p) - 130px)';}
+ if(CP.hint){document.querySelector('.hint').textContent=CP.hint;$('#knob').setAttribute('aria-label',CP.aria);}
+ if(CP.lh){$('#lhT').style.left=`calc(var(--pad) + ${CP.lh}px)`;$('#lhL').style.left=`calc(var(--pad) + ${CP.lh+16}px)`;}}
 /* 01 巨字对比：同一句标题画两层，左层每个字歪斜错乱，右层整齐带标注，拖杆决定分界 */
 (function(){const h=$('#hero'),sec=$('#top'),k=$('#knob');
- const LINES=[['把乱的稿子，'],['交成','能用的设计']]; /* 12-11 手机在「交成」后断行，「能用的设计」整块落在一行 */
+ const LINES=CP.lines; /* 12-11 手机在「交成」后断行，「能用的设计」整块落在一行 */
  const rnd=i=>{const v=Math.sin(i*12.9898)*43758.5453;return v-Math.floor(v);};
  const COL=['#F1F0EC','#A1A1A8','#7C7C84','#2E5BFF','#C9C7BF'],W=[400,500,700];
  let n=0;const mk=mess=>LINES.map(parts=>'<span class="ln">'+parts.map((seg,pi)=>(pi?'<b class="mbr"></b>':'')+[...seg].map(ch=>{const k=n++;
   if(mess)return `<i style="color:${COL[Math.floor(rnd(k+3)*5)]};font-weight:${W[Math.floor(rnd(k+1)*3)]};transform:translate(${((rnd(k+4)-.5)*.28).toFixed(2)}em,${((rnd(k+5)-.5)*.3).toFixed(2)}em) rotate(${((rnd(k+6)-.5)*26).toFixed(1)}deg) scale(${(.8+rnd(k+2)*.38).toFixed(2)})">${ch}</i>`;
   return `<i>${ch}</i>`;}).join('')).join('')+'</span>').join('');
  $('#bigM').innerHTML=mk(true);n=0;$('#bigT').innerHTML=mk(false);
+ /* 12-12 整齐层（清晰一侧）给关键词上色：需求橙、设计蓝；乱稿层保持原色 */
+ if(CP.hl){const I=[...$('#bigT').querySelectorAll('i')],str=I.map(x=>x.textContent).join('');CP.hl.forEach(([w,c])=>{const k=str.lastIndexOf(w);if(k>=0)for(let j=0;j<w.length;j++)I[k+j].classList.add('c-'+c);});}
  /* 右层给「能用的设计」加选中框 */
  const ti=[...$('#bigT').querySelectorAll('.ln')[1].children].filter(x=>x.tagName==='I');
- const sel=document.createElement('span');sel.className='sel';ti[2].before(sel);ti.slice(2).forEach(x=>sel.appendChild(x));
- sel.insertAdjacentHTML('beforeend','<b class="hd" style="left:-10px;top:4px"></b><b class="hd" style="right:-10px;top:4px"></b><b class="hd" style="left:-10px;bottom:0"></b><b class="hd" style="right:-10px;bottom:0"></b><span class="tag b">能用的设计 · 640 × 128</span>');
+ const sel=document.createElement('span');const S0=LINES[1][0].length;sel.className='sel';ti[S0].before(sel);ti.slice(S0).forEach(x=>sel.appendChild(x));
+ sel.insertAdjacentHTML('beforeend','<b class="hd" style="left:-10px;top:4px"></b><b class="hd" style="right:-10px;top:4px"></b><b class="hd" style="left:-10px;bottom:0"></b><b class="hd" style="right:-10px;bottom:0"></b><span class="tag b">'+CP.sel+'</span>');
  const set=p=>{p=Math.max(3,Math.min(97,p));sec.style.setProperty('--p',p+'%');k.setAttribute('aria-valuenow',Math.round(p));sec.dataset.p=Math.round(p);sec.classList.toggle('lo',p<45&&innerWidth>1100);sec.classList.toggle('edgeL',p<12);sec.classList.toggle('edgeR',p>88);};
  let drag=false;const at=e=>{const r=sec.getBoundingClientRect();set((e.clientX-r.left)/r.width*100);};
  sec.addEventListener('pointerdown',e=>{if(e.target.closest('a'))return;drag=true;sec.classList.remove('anim');sec.classList.add('used');sec.setPointerCapture(e.pointerId);at(e);});
