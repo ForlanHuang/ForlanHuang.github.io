@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="20px" height="20px" viewBox="0 0 20 20" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>B11A0FCA-3DD8-434A-AEA1-E408A2E90F3C</title>
+    <g id="焦谈视觉规范" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="图标" transform="translate(-241.000000, -933.000000)">
+            <g id="icon/表情（默认）" transform="translate(241.000000, 933.000000)">
+                <rect id="矩形" fill="#D8D8D8" opacity="0" x="0" y="0" width="20" height="20"></rect>
+                <path d="M19.5,10 C19.5,15.247 15.247,19.5 10,19.5 C4.753,19.5 0.5,15.247 0.5,10 C0.5,4.753 4.753,0.5 10,0.5 C15.247,0.5 19.5,4.753 19.5,10 Z" id="Stroke-1" stroke="#8C9397"></path>
+                <path d="M14.5962,13.5962 C12.0572,16.1352 7.9422,16.1352 5.4042,13.5962" id="Stroke-3" stroke="#8C9397"></path>
+                <line x1="5.5" y1="9" x2="5.5" y2="7" id="Stroke-5" stroke="#8C9397"></line>
+                <line x1="14.5" y1="9" x2="14.5" y2="7" id="Stroke-7" stroke="#8C9397"></line>
+            </g>
+        </g>
+    </g>
+</svg>

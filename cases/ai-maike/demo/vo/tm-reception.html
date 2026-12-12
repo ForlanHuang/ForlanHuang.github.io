@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TM接待设置 · AI接待（示意）</title>
+<style>
+  /* VO「商机›通用设置›TM接待设置›AI接待」示意页（Figma 1630:34846：现有线上截图·只示意·不用开发）
+     画面＝线上截图；只有「开启接待」开关是真的，开关状态同步回麦可 demo（首页AI接待卡、右轨图标） */
+  html,body{margin:0;background:#F5F7FA;font-family:'Roboto',-apple-system,'PingFang SC',sans-serif;color:#222}
+  .note{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:8px 16px;background:#FEF6E5;border-bottom:1px solid #FFE3A7;font-size:12px;line-height:18px;color:#555}
+  .note b{color:#222;font-weight:700}
+  .shot{position:relative;width:1468px;max-width:100%;margin:0 auto}
+  .shot img{display:block;width:100%;height:auto}
+  /* 盖住截图里的开关，换成真开关：位置按截图像素量（2936×1894 里 x605～677、y458～493） */
+  .sw-hit{position:absolute;left:20.4%;top:23.9%;width:2.75%;height:2.3%;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;border:0;padding:0}
+  .sw{position:relative;width:88%;height:78%;border-radius:999px;background:#B3B3B3;transition:background .2s}
+  .sw::after{content:'';position:absolute;top:10%;left:5%;height:80%;aspect-ratio:1;border-radius:50%;background:#fff;transition:left .2s}
+  .sw-hit[aria-checked="true"] .sw{background:#007DFA}
+  .sw-hit[aria-checked="true"] .sw::after{left:auto;right:5%}
+  .sw-hit:focus-visible{outline:2px solid rgba(0,113,225,.5);outline-offset:2px}
+  .toast{position:fixed;left:50%;top:56px;transform:translateX(-50%);background:#fff;border-radius:8px;padding:8px 12px;font-size:14px;line-height:22px;box-shadow:0 6px 16px rgba(0,0,0,.08),0 9px 28px rgba(0,0,0,.05);opacity:0;transition:opacity .2s;pointer-events:none}
+  .toast.show{opacity:1}
+</style>
+</head>
+<body>
+  <div class="note"><b>示意页</b>VO「TM接待设置›AI接待」是线上现有页面，这里用线上截图示意，只有「开启接待」开关能点；开关切换后回到麦可面板，首页「运行中的任务」和右轨「AI接待」图标会跟着变。</div>
+  <div class="shot">
+    <img src="a/958d0ac35942.png" alt="VO TM接待设置AI接待 页面截图">
+    <button class="sw-hit" type="button" role="switch" aria-checked="false" aria-label="开启接待" onclick="toggle()"><span class="sw"></span></button>
+  </div>
+  <div class="toast" role="status"></div>
+<script>
+  const KEY='mk-rc-on';
+  let bc=null; try{ bc=new BroadcastChannel('mk-rc'); }catch(e){}
+  const get=()=>{ try{ return localStorage.getItem(KEY); }catch(e){ return null; } };
+  const btn=document.querySelector('.sw-hit');
+  function paint(on){ btn.setAttribute('aria-checked',on?'true':'false'); }
+  function toggle(){
+    const on=btn.getAttribute('aria-checked')!=='true'; paint(on);
+    try{ localStorage.setItem(KEY,on?'1':'0'); }catch(e){}
+    if(bc) bc.postMessage({on});
+    try{ if(window.opener) window.opener.postMessage({mkRc:{on}},'*'); }catch(e){}
+    const t=document.querySelector('.toast'); t.textContent=on?'AI接待已开启，回麦可面板看看':'AI接待已关闭'; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),2500);
+  }
+  // 打开时按麦可 demo 当前状态摆开关（demo 打开本页时带 ?on=1/0）
+  const q=new URLSearchParams(location.search).get('on'); paint(q!=null?q==='1':get()==='1');
+</script>
+</body>
+</html>

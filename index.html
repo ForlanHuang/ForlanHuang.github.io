@@ -306,6 +306,62 @@ section{position:relative}
 .pv{position:sticky;top:100px}
 .pv .im{aspect-ratio:4/3;overflow:hidden;background:#1F1F23;box-shadow:0 32px 64px rgba(0,0,0,.45)}
 .pv .ds{font-size:16px;line-height:26px;color:var(--sub-d);margin-top:20px} .pv .mt{font-family:var(--mono);font-size:13px;color:var(--weak-d);margin-top:10px}
+
+/* ========== 12-12 作品区·更高级：截图装进外框、放在项目色画布上（借 Dribbble 作品区常见做法），图字不叠放 ========== */
+.stage{position:relative;overflow:hidden;background:var(--tint,#24242A)}
+.stage::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 0%,rgba(255,255,255,.08),transparent 60%);pointer-events:none}
+.frm{position:absolute;left:9%;right:9%;top:28px;bottom:-36px;border-radius:12px 12px 0 0;overflow:hidden;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.06);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.frm .bz{height:22px;display:flex;align-items:center;gap:6px;padding:0 10px;background:#ECEBE6;border-bottom:1px solid #DDDCD6}
+.frm .bz i{width:7px;height:7px;border-radius:50%;background:#C9C7C0}
+.frm img{display:block;width:100%;height:calc(100% - 22px);object-fit:cover;object-position:left top}
+.frm.ph{left:50%;right:auto;width:34%;transform:translateX(-50%);border-radius:26px 26px 0 0;background:#111;padding:8px 8px 0}
+.frm.ph .bz{display:none} .frm.ph img{height:100%;border-radius:18px 18px 0 0;object-fit:cover;object-position:center top}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips span{font-family:var(--mono);font-size:12px;line-height:22px;padding:0 10px;border-radius:999px;border:1px solid #3A3A40;color:#A1A1A8}
+.chips span.w{border-color:var(--org);color:var(--org)}
+.arw{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid #3A3A40;color:#F1F0EC;font-size:18px;transition:background .2s,border-color .2s,transform .2s;flex:none}
+a:hover .arw,a:focus-visible .arw{background:var(--org);border-color:var(--org);transform:rotate(-45deg)}
+.cardtx .no{font-family:var(--mono);font-size:13px;color:#7C7C84}
+.cardtx h3{font-weight:700;font-size:22px;line-height:30px;color:#F1F0EC;margin-top:6px}
+.cardtx .ds{font-size:14px;line-height:22px;color:#A1A1A8;margin-top:6px}
+/* 方向1 手风琴精修：展开格上半部分换成「画布＋外框截图」，信息区加胶囊和圆形箭头 */
+.fold2 .fp .im{display:none}
+.fold2 .fp .stage{position:absolute;inset:0 0 auto 0;height:56%;opacity:0;transition:opacity .45s}
+.fold2 .fp.on .stage{opacity:1}
+.fold2 .fp.on:hover .frm:not(.ph){transform:translateY(-8px)} .fold2 .fp.on:hover .frm.ph{transform:translateX(-50%) translateY(-8px)}
+.fold2 .fp .cap .k,.fold2 .fp .cap .mt,.fold2 .fp .cap .go{display:none}
+.fold2 .fp .cap .row2{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:14px}
+/* 方向2 两列错位卡片 */
+#rows.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 32px;margin:64px var(--gut) 0}
+.gc{display:block;color:inherit} .gc:nth-child(even){margin-top:80px}
+.gc .stage{aspect-ratio:2/1;border-radius:20px} .gc .cardtx .ds{display:none}
+.gc:hover .frm:not(.ph){transform:translateY(-8px)} .gc:hover .frm.ph{transform:translateX(-50%) translateY(-8px)}
+.gc .cardtx{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-top:20px}
+/* 方向3 横向滑动大卡 */
+#rows.slide,#rowsS.slide{margin:56px 0 0}
+.sl-tr{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--gut);padding:0 var(--gut) 8px;scrollbar-width:none}
+.sl-tr::-webkit-scrollbar{display:none}
+.sc{flex:none;width:440px;scroll-snap-align:start;color:inherit;display:block}
+.sc .stage{height:340px;border-radius:20px}
+.sc:hover .frm:not(.ph){transform:translateY(-8px)} .sc:hover .frm.ph{transform:translateX(-50%) translateY(-8px)}
+.sc .cardtx{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-top:20px}
+.sl-ctl{display:flex;align-items:center;gap:16px;margin:28px var(--gut) 0}
+.sl-ctl button{width:48px;height:48px;border-radius:50%;border:1px solid #3A3A40;color:#F1F0EC;font-size:18px}
+.sl-ctl button:hover{background:#F1F0EC;color:#17171A}
+.sl-bar{flex:1;height:2px;background:#3A3A40;position:relative} .sl-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--org);width:20%}
+.sl-ctl .pg{font-family:var(--mono);font-size:13px;color:#A1A1A8;min-width:64px;text-align:right}
+.works.wkx.lite .gc .cardtx h3,.works.wkx.lite .sc .cardtx h3{color:var(--ink)} .works.wkx.lite .gc .cardtx .ds,.works.wkx.lite .sc .cardtx .ds{color:var(--sub)}
+.works.wkx.lite .gc .arw,.works.wkx.lite .sc .arw,.works.wkx.lite .sl-ctl button{color:var(--ink);border-color:#C9C7C0} .works.wkx.lite .chips span{border-color:#C9C7C0;color:var(--sub)}
+
+/* 12-12 方向2 定稿：标题区放进左列当错位，整段变短 */
+.works.wkx.g2 .board{display:none}
+.works.wkx.g2{padding-top:120px}
+#rows.grid2{display:flex;gap:40px;margin:0 var(--gut)}
+#rows.grid2 .gcol{flex:1;min-width:0;display:flex;flex-direction:column;gap:56px}
+#rows.grid2 .gc:nth-child(even){margin-top:0}
+/* 12-12 右列整体下移（用户「右侧那一列整体往下移，更错位」）：右列每张卡比左列同排的卡低半张卡（半个卡距）。标题区高度随屏宽变，所以下移量由脚本按左列实际位置算，写进 --rOff；1440 时约 206px */
+#rows.grid2 .gcol.R{padding-top:var(--rOff,200px)}
+.ghead{padding:8px 0 16px} .ghead .h2{font-size:88px;line-height:96px;margin-top:16px} .ghead .lead{max-width:520px;margin-top:24px}
 /* 浅底（预设B） */
 .works.wkx.lite .fp,.works.wkx.lite .bt{background:#E2E0DA}
 /* 12-12 作品区：图和字分开，不再把文字压在带字的截图上（用户反馈手机上文案和图片混在一起） */
@@ -401,6 +457,20 @@ section{position:relative}
   .bt .n,.bt:nth-child(1) .n{font-size:64px;bottom:12px} .bt .cap,.bt:nth-child(1) .cap{bottom:14px}
   .bt .im,.bt:nth-child(1) .im{height:calc(100% - 88px)}
 }
+@media (max-width:1100px){
+  .frm{top:18px;left:7%;right:7%} .frm.ph{width:42%}
+  .fold2 .fp.on{height:500px} .fold2 .fp .stage{height:200px} .fold2 .fp.on .n{top:216px} .fold2 .fp .cap{top:278px}
+  #rows.grid2{grid-template-columns:minmax(0,1fr);gap:40px;margin:40px 16px 0} .gc:nth-child(even){margin-top:0}
+  .sc{width:min(82vw,440px)} .sc .stage{height:clamp(240px,30vw,320px)} /* 平板上一屏能看到两张多 */ .sl-tr{gap:14px;padding:0 16px 8px;scroll-padding-left:16px} .sl-ctl{margin:20px 16px 0}
+  .cardtx h3{font-size:19px;line-height:27px}
+}
+@media (max-width:1100px){
+  .works.wkx.g2 .board{display:block} .works.wkx.g2{padding-top:88px}
+  #rows.grid2{flex-direction:column;gap:40px;margin:40px 16px 0} #rows.grid2 .gcol{display:contents} .ghead{display:none}
+}
+/* 12-12 auto：电脑只显示两列错位，≤1100 只显示横滑 */
+.works.auto #rowsS{display:none}
+@media (max-width:1100px){.works.auto #rows{display:none!important} .works.auto #rowsS{display:block} .works.auto.g2 .board{display:block}}
 </style>
 </head>
 <body>
@@ -442,7 +512,7 @@ section{position:relative}
       <div class="head rv">
         <div class="eb">[ 02作品 ]</div>
         <h2 class="h2">交出去的稿，<br>长这样</h2>
-        <p class="lead">6个项目，点开每个项目能看到完整的设计过程。01–04是个人项目，品牌和数据均为虚构；05–06是工作中做的落地页。</p>
+        <p class="lead">7个项目，点开每个项目能看到完整的设计过程。01–03是工作中做的项目（交易宣传页、AI助手、栏目首页）；04–07是个人项目，品牌和数据均为虚构。</p>
       </div>
     </div>
     <div class="zoom"><span>悬停看尺寸，点开进案例页</span><span aria-hidden="true">－　100%　＋</span></div>
@@ -489,7 +559,7 @@ section{position:relative}
           <button class="btn btn-line" style="border-radius:10px;height:46px;font-size:15px" data-copy="forlan7329327" data-msg="已复制微信号"><svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="1" width="12" height="12" rx="3"/><path d="M13 13v1a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h1"/></svg><span>复制微信号</span></button></div>
       </div>
     </div>
-    <footer class="foot"><span class="wm"><b>[</b>Forlan<b>]</b></span><span>© 2026 Forlan · 01–04为个人项目，品牌和数据均为虚构；05–06为工作中做的落地页</span></footer>
+    <footer class="foot"><span class="wm"><b>[</b>Forlan<b>]</b></span><span>© 2026 Forlan · 01–03为工作中做的项目；04–07为个人项目，品牌和数据均为虚构</span></footer>
   </div>
 </section>
 </main>
@@ -501,12 +571,13 @@ const CASE_BASE='cases/'; /* 12-11 起指向 demo 里套了新外壳的案例副
 /* 12-11 预设B（深浅交替）：网址加 ?preset=b，作品浅 / 方法深 / 关于浅；默认不变 */
 if(/[?&]preset=b/i.test(location.search)){const sw=(id,a,b)=>{const e=document.getElementById(id);e.classList.remove(a);e.classList.add(b);};sw('works','dark','lite');sw('flow','lite','dark');sw('about','dark','lite');document.documentElement.dataset.preset='b';}
 const CASES=[
- {n:'01',k:'组件库',t:'Norvik 采购后台组件库',d:'14个组件、77个变量，用组件拼出整张订单列表页',m:'Web · 1440 · 14 组件 · 77 变量',img:'assets/case01.png',dim:'1440 × 802',href:'b2b-design-system/'},
- {n:'02',k:'移动端',t:'下单到收货流程',d:'主流程6屏＋4个异常状态，颜色全部绑变量',m:'iOS · 375 · 6 屏＋4 状态',img:'assets/case02.jpg',dim:'375 × 812',href:'mobile-flow/'},
- {n:'03',k:'落地页',t:'Pierline 外贸订单塔台',d:'首屏3种版式×深浅两档，打分后精修成整页',m:'Web · 1440 · 3 版式 × 深浅',img:'assets/case03.jpg',dim:'1440 × 680',href:'saas-landing/'},
- {n:'04',k:'多语种',t:'阿拉伯语镜像对照',d:'中文和阿语并排3组，逐处标出翻转规则',m:'iOS · 375 · RTL · 3 组对照',img:'assets/case04.jpg',dim:'1600 × 1000',href:'rtl-mirror/'},
- {n:'05',k:'落地页',t:'Factory Stories 栏目首页',d:'每块一种构图手法，头图3种版式打分后精修成整页',m:'Web · 1920 · 8 模块 · 2 套整页',img:'assets/case06.jpg',dim:'1440 × 615',href:'factory-stories/',work:1},
- {n:'06',k:'落地页',t:'hellobuyer 交易宣传页改版',d:'需求文档、设计稿到能点开的 demo，把「钱先到平台」讲到首屏',m:'Web · 1920 · 9 模块 · 手机＋5档屏宽',img:'assets/case07.jpg',dim:'1440 × 651',href:'hellobuyer/',work:1}];
+ {n:'01',k:'落地页',t:'hellobuyer 交易宣传页改版',d:'需求文档、设计稿到能点开的 demo，把「钱先到平台」讲到首屏',m:'Web · 1920 · 9 模块 · 手机＋5档屏宽',img:'assets/case07.jpg',dim:'1440 × 651',href:'hellobuyer/',work:1},
+ {n:'02',k:'AI 助手',t:'AI 麦可助手面板改版',d:'458宽的窄面板里放下待办、对话和一排 Agent，大任务往左展开成宽抽屉',m:'Web · 458 窄面板 · 上百个状态',img:'assets/case08.jpg',dim:'1440 × 900',href:'ai-maike/',work:1,ai:1},
+ {n:'03',k:'落地页',t:'Factory Stories 栏目首页',d:'每块一种构图手法，头图3种版式打分后精修成整页',m:'Web · 1920 · 8 模块 · 2 套整页',img:'assets/case06.jpg',dim:'1440 × 615',href:'factory-stories/',work:1},
+ {n:'04',k:'组件库',t:'Norvik 采购后台组件库',d:'14个组件、77个变量，用组件拼出整张订单列表页',m:'Web · 1440 · 14 组件 · 77 变量',img:'assets/case01.png',dim:'1440 × 802',href:'b2b-design-system/'},
+ {n:'05',k:'移动端',t:'下单到收货流程',d:'主流程6屏＋4个异常状态，颜色全部绑变量',m:'iOS · 375 · 6 屏＋4 状态',img:'assets/case02.jpg',dim:'375 × 812',href:'mobile-flow/',ph:1},
+ {n:'06',k:'落地页',t:'Pierline 外贸订单塔台',d:'首屏3种版式×深浅两档，打分后精修成整页',m:'Web · 1440 · 3 版式 × 深浅',img:'assets/case03.jpg',dim:'1440 × 680',href:'saas-landing/'},
+ {n:'07',k:'多语种',t:'阿拉伯语镜像对照',d:'中文和阿语并排3组，逐处标出翻转规则',m:'iOS · 375 · RTL · 3 组对照',img:'assets/case04.jpg',dim:'1600 × 1000',href:'rtl-mirror/'}];
 const VERS=[['v0.1','找真实问题','先问这页到底要解决什么，每块写清目标和衡量办法，不急着画。','目标表'],
  ['v0.5','灰稿定构图','灰稿阶段就给每块定一种构图手法，全页不重复。','构图灰稿'],
  ['v1.0','三套方案打分','每块出3种版式×深浅两档，按定位打分选出赢家。','评分表'],
@@ -562,25 +633,47 @@ const CP=COPY[(location.search.match(/[?&]copy=(\d)/)||[])[1]]||COPY[4]; /* 12-1
 })();
 
 /* 02 作品：默认手风琴；?works=bento 便当盒 / index 索引表 / big 巨号压图 / canvas 画布画板 */
-const WM=((location.search.match(/[?&]works=(\w+)/i)||[])[1]||'fold').toLowerCase();const CANVAS=WM==='canvas';
+const WQ=(location.search.match(/[?&]works=(\w+)/i)||[])[1];const WMQ=matchMedia('(max-width:1100px)');
+const WM=(WQ||'auto').toLowerCase(); /* 12-12 用户定：默认 auto＝电脑两列错位卡片、手机/平板（≤1100）横向滑动大卡；两种都生成，靠样式按宽度显示，拖窗口不用刷新 */const CANVAS=WM==='canvas';
 const WK=$('#works');WK.classList.remove('big');
-const tagK=c=>`<div class="k">[ ${c.k} ]${c.work?'<em>工作项目</em>':''}</div>`;
+const tagK=c=>`<div class="k">[ ${c.k} ]${c.ai?'<em>AI 项目</em>':''}${c.work?'<em>工作项目</em>':''}</div>`;
 if(WM==='big'){WK.classList.add('big');$('#rows').innerHTML=CASES.map(c=>`<a class="row rv" href="${CASE_BASE+c.href}">
-<div class="pn${c.n==='02'?' mat':''}"><div class="im"><img src="${c.img}" alt="${c.t}" loading="lazy"></div><span class="big" aria-hidden="true">${c.n}</span></div>
+<div class="pn${c.ph?' mat':''}"><div class="im"><img src="${c.img}" alt="${c.t}" loading="lazy"></div><span class="big" aria-hidden="true">${c.n}</span></div>
 <div class="tx">${tagK(c)}<h3>${c.t}</h3><p class="ds">${c.d}</p><p class="mt">${c.m}</p><span class="go">看案例<span>→</span></span></div></a>`).join('');}
 else if(!CANVAS){const R=$('#rows');WK.classList.add('wkx');
- if(WM==='bento'){R.className='bento rv';R.innerHTML=CASES.map(c=>`<a class="bt${c.n==='02'?' mat':''}" href="${CASE_BASE+c.href}"><div class="im"><img src="${c.img}" alt="${c.t}" loading="lazy"></div><span class="n" aria-hidden="true">${c.n}</span><div class="cap">${tagK(c)}<h3>${c.t}</h3></div></a>`).join('');}
+ if(WM==='bento'){R.className='bento rv';R.innerHTML=CASES.map(c=>`<a class="bt${c.ph?' mat':''}" href="${CASE_BASE+c.href}"><div class="im"><img src="${c.img}" alt="${c.t}" loading="lazy"></div><span class="n" aria-hidden="true">${c.n}</span><div class="cap">${tagK(c)}<h3>${c.t}</h3></div></a>`).join('');}
  else if(WM==='index'){R.className='index rv';R.innerHTML=`<div class="il">${CASES.map((c,i)=>`<a class="it${i?'':' on'}" data-i="${i}" href="${CASE_BASE+c.href}"><span class="n">${c.n}</span><div>${tagK(c)}<h3>${c.t}</h3></div><img class="th" src="${c.img}" alt="" loading="lazy"><span class="go">→</span></a>`).join('')}</div>
-<div class="pv"><div class="im${CASES[0].n==='02'?' mat':''}" id="pvIm"><img id="pvImg" src="${CASES[0].img}" alt="${CASES[0].t}"></div><p class="ds" id="pvDs">${CASES[0].d}</p><p class="mt" id="pvMt">${CASES[0].m}</p></div>`;
-  const act=a=>{$$('.it').forEach(x=>x.classList.toggle('on',x===a));const c=CASES[+a.dataset.i];$('#pvImg').src=c.img;$('#pvImg').alt=c.t;$('#pvDs').textContent=c.d;$('#pvMt').textContent=c.m;$('#pvIm').parentElement.classList.toggle('mat',c.n==='02');};
+<div class="pv"><div class="im${CASES[0].ph?' mat':''}" id="pvIm"><img id="pvImg" src="${CASES[0].img}" alt="${CASES[0].t}"></div><p class="ds" id="pvDs">${CASES[0].d}</p><p class="mt" id="pvMt">${CASES[0].m}</p></div>`;
+  const act=a=>{$$('.it').forEach(x=>x.classList.toggle('on',x===a));const c=CASES[+a.dataset.i];$('#pvImg').src=c.img;$('#pvImg').alt=c.t;$('#pvDs').textContent=c.d;$('#pvMt').textContent=c.m;$('#pvIm').parentElement.classList.toggle('mat',c.ph);};
   $$('.it').forEach(a=>{a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')act(a);});a.addEventListener('focus',()=>{if(a.matches(':focus-visible'))act(a);});});}
- else{R.className='fold rv';R.innerHTML=CASES.map((c,i)=>`<a class="fp${i?'':' on'}${c.n==='02'?' mat':''}" href="${CASE_BASE+c.href}" aria-label="${c.n} ${c.t}"><div class="im"><img src="${c.img}" alt="${c.t}"></div><span class="n" aria-hidden="true">${c.n}</span><span class="vt" aria-hidden="true">${c.t}</span><div class="cap">${tagK(c)}<h3>${c.t}</h3><p class="ds">${c.d}</p><p class="mt">${c.m}</p><span class="go">看案例<span>→</span></span></div></a>`).join('');
+ else if(WM==='fold2'||WM==='grid2'||WM==='slide'||WM==='auto'){
+  const TINT={'b2b-design-system/':'#1D2A27','mobile-flow/':'#2A2724','saas-landing/':'#1C2130','rtl-mirror/':'#2A2722','factory-stories/':'#2C2520','hellobuyer/':'#1B2A21','ai-maike/':'#211F2E'};
+  const frm=c=>`<div class="stage" style="--tint:${TINT[c.href]||'#24242A'}"><div class="frm${c.ph?' ph':''}"><div class="bz"><i></i><i></i><i></i></div><img src="${c.img}" alt="${c.t}" loading="lazy"></div></div>`;
+  const chips=c=>`<div class="chips"><span>${c.k}</span>${c.m.split(' · ').slice(0,2).map(x=>`<span>${x}</span>`).join('')}${c.ai?'<span class="w">AI 项目</span>':''}${c.work?'<span class="w">工作项目</span>':''}</div>`;
+  const tx=c=>`<div class="cardtx"><div><div class="no">${c.n}</div><h3>${c.t}</h3><p class="ds">${c.d}</p>${chips(c)}</div><span class="arw" aria-hidden="true">→</span></div>`;
+  const buildGrid=T=>{T.className='grid2 rv';WK.classList.add('g2');
+   /* 电脑：左列先放标题区再放偶数号，右列从顶上放奇数号——标题区本身就是错位；手机：标题在上、按编号顺序排（.gcol 变 display:contents，靠 order 排序） */
+   const card=(c,i)=>`<a class="gc" style="order:${i+1}" href="${CASE_BASE+c.href}">${frm(c)}${tx(c)}</a>`;
+   const hd=document.querySelector('#works .board .head');
+   T.innerHTML=`<div class="gcol L"><div class="ghead">${hd?hd.innerHTML:''}</div>${CASES.map((c,i)=>i%2?card(c,i):'').join('')}</div><div class="gcol R">${CASES.map((c,i)=>i%2?'':card(c,i)).join('')}</div>`;
+   const L=T.querySelector('.gcol.L'),fit=()=>{const cs=L.querySelectorAll('.gc');if(cs.length<2||!cs[0].offsetHeight)return;const top=cs[0].offsetTop-L.offsetTop,step=cs[1].offsetTop-cs[0].offsetTop;T.style.setProperty('--rOff',Math.max(0,Math.round(top-step/2))+'px');};
+   fit();addEventListener('resize',fit);addEventListener('load',fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(L);};
+  const buildSlide=T=>{T.className='slide rv';T.innerHTML=`<div class="sl-tr" id="slTr">${CASES.map(c=>`<a class="sc" href="${CASE_BASE+c.href}">${frm(c)}${tx(c)}</a>`).join('')}</div><div class="sl-ctl"><button type="button" id="slP" aria-label="上一个">←</button><button type="button" id="slN" aria-label="下一个">→</button><div class="sl-bar"><i id="slB"></i></div><span class="pg" id="slG">01 / ${String(CASES.length).padStart(2,'0')}</span></div>`;
+   const tr=$('#slTr'),step=()=>tr.querySelector('.sc').getBoundingClientRect().width+24;
+   const upd=()=>{const max=tr.scrollWidth-tr.clientWidth,k=max>0?tr.scrollLeft/max:0;$('#slB').style.width=(20+80*k)+'%';const i=Math.round(tr.scrollLeft/step());$('#slG').textContent=String(Math.min(i+1,CASES.length)).padStart(2,'0')+' / '+String(CASES.length).padStart(2,'0');};
+   tr.addEventListener('scroll',upd,{passive:true});$('#slP').addEventListener('click',()=>tr.scrollBy({left:-step(),behavior:RM?'auto':'smooth'}));$('#slN').addEventListener('click',()=>tr.scrollBy({left:step(),behavior:RM?'auto':'smooth'}));upd();};
+  if(WM==='grid2')buildGrid(R);else if(WM==='slide')buildSlide(R);
+  else if(WM==='auto'){buildGrid(R);const R2=document.createElement('div');R2.id='rowsS';R.after(R2);buildSlide(R2);WK.classList.add('auto');}
+  else{R.className='fold fold2 rv';R.innerHTML=CASES.map((c,i)=>`<a class="fp${i?'':' on'}" href="${CASE_BASE+c.href}" aria-label="${c.n} ${c.t}">${frm(c)}<span class="n" aria-hidden="true">${c.n}</span><span class="vt" aria-hidden="true">${c.t}</span><div class="cap"><h3>${c.t}</h3><p class="ds">${c.d}</p><div class="row2">${chips(c)}<span class="arw" aria-hidden="true">→</span></div></div></a>`).join('');
+   const act=p=>$$('.fp').forEach(x=>x.classList.toggle('on',x===p));
+   $$('.fp').forEach(p=>{p.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')act(p);});p.addEventListener('focus',()=>{if(p.matches(':focus-visible'))act(p);});p.addEventListener('click',e=>{if(!p.classList.contains('on')){e.preventDefault();act(p);}});});}}
+ else{R.className='fold rv';R.innerHTML=CASES.map((c,i)=>`<a class="fp${i?'':' on'}${c.ph?' mat':''}" href="${CASE_BASE+c.href}" aria-label="${c.n} ${c.t}"><div class="im"><img src="${c.img}" alt="${c.t}"></div><span class="n" aria-hidden="true">${c.n}</span><span class="vt" aria-hidden="true">${c.t}</span><div class="cap">${tagK(c)}<h3>${c.t}</h3><p class="ds">${c.d}</p><p class="mt">${c.m}</p><span class="go">看案例<span>→</span></span></div></a>`).join('');
   const act=p=>$$('.fp').forEach(x=>x.classList.toggle('on',x===p));
   /* 鼠标停上去就展开；触屏上第一下先展开，展开后再点才进案例页 */
   $$('.fp').forEach(p=>{p.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')act(p);});p.addEventListener('focus',()=>{if(p.matches(':focus-visible'))act(p);});p.addEventListener('click',e=>{if(!p.classList.contains('on')){e.preventDefault();act(p);}});});}}
 else{$('#rows').remove();}
 if(CANVAS)$('#board').insertAdjacentHTML('beforeend',CASES.map((c,i)=>`<a class="ab a${i+1} rv${i?'':' sel'}" href="${CASE_BASE+c.href}">
-<span class="num">${c.n}</span><div class="lb"><b>${c.n}</b>${c.k} / ${c.t}${c.work?'<em>工作项目</em>':''}</div>
+<span class="num">${c.n}</span><div class="lb"><b>${c.n}</b>${c.k} / ${c.t}${c.ai?'<em>AI 项目</em>':''}${c.work?'<em>工作项目</em>':''}</div>
 <div class="sc"><img src="${c.img}" alt="${c.t}" loading="lazy"><i></i><i></i><i></i><i></i><span class="tag b sz">${c.dim}</span></div>
 <p class="ds">${c.d}<span class="go">→</span></p><p class="mt">${c.m}</p></a>`).join(''));
 $$('.ab').forEach(a=>a.addEventListener('mouseenter',()=>$$('.ab').forEach(x=>x.classList.toggle('sel',x===a))));

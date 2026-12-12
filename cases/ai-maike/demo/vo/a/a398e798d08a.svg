@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="24px" height="24px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>产品</title>
+    <g id="页面-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="TM样式-发送产品" transform="translate(-182.000000, -771.000000)">
+            <g id="发送消息" transform="translate(14.000000, 761.000000)">
+                <g id="产品" transform="translate(168.000000, 10.000000)">
+                    <g id="箱子" transform="translate(1.000000, 3.000000)" stroke="#888888">
+                        <path d="M13.6151123,16 L13.6151123,16 L2,16 C0.8954305,16 0,15.1045695 0,14 L0,5 L0,5 L18,5 L18,8.99279785" id="路径" stroke-linejoin="round"></path>
+                        <rect id="矩形" stroke-linejoin="round" x="7" y="5" width="4" height="6"></rect>
+                        <polygon id="路径" stroke-linejoin="round" points="10.513916 0 11 5 7 5 7.49121094 0"></polygon>
+                        <path d="M0,5 L1.49711254,1.25721865 C1.80083924,0.497901888 2.53625675,0 3.35406592,0 L14.6459341,0 C15.4637433,0 16.1991608,0.497901888 16.5028875,1.25721865 L18,5 L18,5" id="路径"></path>
+                    </g>
+                    <g id="+" transform="translate(14.000000, 12.000000)">
+                        <circle id="椭圆形" stroke="#888888" cx="4.5" cy="4.5" r="4.5"></circle>
+                        <rect id="矩形" fill="#888888" x="2" y="4" width="5" height="1" rx="0.5"></rect>
+                        <rect id="矩形" fill="#888888" transform="translate(4.500000, 4.500000) rotate(90.000000) translate(-4.500000, -4.500000) " x="2" y="4" width="5" height="1" rx="0.5"></rect>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>
