@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Forlan · UI/UX设计师</title>
+<link rel="preload" as="image" href="assets/hero-bg-canvas.webp" fetchpriority="high"> <!-- 12-12 首屏背景提前下载 -->
 <meta name="description" content="Forlan，UI/UX设计师，10年以上。帮产品把需求理成方案，帮开发拿到能直接用的稿，帮品牌做落地页。组件库、后台页面、落地页和多语种界面的作品与设计过程。">
-<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="preload" href="fonts/noto-sans-sc-home.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts-home.css">
 <style>
 :root{
   --paper:#F1F0EC; --warm:#E9E7E1; --canvas:#1C1C1F; --card:#FAFAF8; --card-d:#2A2A2E;
@@ -625,7 +627,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* 12-11 首屏背景图：?bg=canvas 设计画布（默认）/ wall 作品墙 / none 不垫 */
 {const B=((location.search.match(/[?&]bg=(\w+)/i)||[])[1]||'canvas').toLowerCase();const t=document.getElementById('top');
- if(B==='canvas'||B==='wall'){t.style.setProperty('--bgc',`url(assets/hero-bg-${B}.jpg)`);t.style.setProperty('--bgm',`url(assets/hero-bg-${B}-mosaic.png)`);t.dataset.bg=B;}}
+ if(B==='canvas'||B==='wall'){t.style.setProperty('--bgc',`url(assets/hero-bg-${B}.${B==='canvas'?'webp':'jpg'})`); /* 12-12 首屏背景 WebP 43KB（原 jpg 127KB） */t.style.setProperty('--bgm',`url(assets/hero-bg-${B}-mosaic.png)`);t.dataset.bg=B;}}
 /* 12-12 首屏文案：?copy=1 能做什么 / 2 帮谁做成什么（默认）/ 3 换标题 */
 const COPY={
  1:{eb:'[ UI/UX设计师 · 10年以上 ]',lines:[['把乱的稿子，'],['交成','能用的设计']],sel:'能用的设计 · 640 × 128',
@@ -687,7 +689,10 @@ else if(!CANVAS){const R=$('#rows');WK.classList.add('wkx');
   $$('.it').forEach(a=>{a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')act(a);});a.addEventListener('focus',()=>{if(a.matches(':focus-visible'))act(a);});});}
  else if(WM==='fold2'||WM==='grid2'||WM==='slide'||WM==='auto'){
   const TINT={'b2b-design-system/':'#1D2A27','mobile-flow/':'#2A2724','saas-landing/':'#1C2130','rtl-mirror/':'#2A2722','factory-stories/':'#2C2520','hellobuyer/':'#1B2A21','ai-maike/':'#211F2E'};
-  const frm=c=>`<div class="stage" style="--tint:${TINT[c.href]||'#24242A'}"><div class="frm${c.ph?' ph':''}"><div class="bz"><i></i><i></i><i></i></div><img src="${c.img}" alt="${c.t}" loading="lazy"></div></div>`;
+  /* 12-12 性能：作品封面用 WebP，按「铺满裁切后实际要显示的宽」出1倍/2倍两档，浏览器按屏幕清晰度挑；原图留作兜底 */
+  const IMG2={"assets/case01.png": {"set": "assets/case01-567.webp 567w, assets/case01-1134.webp 1134w", "sizes": "(max-width:1100px) 567px, 496px"}, "assets/case02.jpg": {"set": "assets/case02-264.webp 264w, assets/case02-528.webp 528w", "sizes": "(max-width:1100px) 264px, 232px"}, "assets/case03.jpg": {"set": "assets/case03-669.webp 669w, assets/case03-1338.webp 1338w", "sizes": "(max-width:1100px) 669px, 584px"}, "assets/case04.jpg": {"set": "assets/case04-506.webp 506w, assets/case04-1012.webp 1012w", "sizes": "(max-width:1100px) 506px, 476px"}, "assets/case06.jpg": {"set": "assets/case06-740.webp 740w, assets/case06-1440.webp 1440w", "sizes": "(max-width:1100px) 740px, 646px"}, "assets/case07.jpg": {"set": "assets/case07-699.webp 699w, assets/case07-1398.webp 1398w", "sizes": "(max-width:1100px) 699px, 611px"}, "assets/case08.jpg": {"set": "assets/case08-496.webp 496w, assets/case08-992.webp 992w", "sizes": "(max-width:1100px) 496px, 476px"}};
+  const srcs=c=>{const m=IMG2[c.img];return m?` srcset="${m.set}" sizes="${m.sizes}"`:''};
+  const frm=c=>`<div class="stage" style="--tint:${TINT[c.href]||'#24242A'}"><div class="frm${c.ph?' ph':''}"><div class="bz"><i></i><i></i><i></i></div><img src="${c.img}"${srcs(c)} alt="${c.t}" loading="lazy" decoding="async"></div></div>`;
   const chips=c=>`<div class="chips"><span>${c.k}</span>${c.m.split(' · ').slice(0,2).map(x=>`<span>${x}</span>`).join('')}${c.ai?'<span class="w">AI 项目</span>':''}${c.work?'<span class="w">工作项目</span>':''}</div>`;
   const tx=c=>`<div class="cardtx"><div><div class="no">${c.n}</div><h3>${c.t}</h3><p class="ds">${c.d}</p>${chips(c)}</div><span class="arw" aria-hidden="true">→</span></div>`;
   const buildGrid=T=>{T.className='grid2 rv';WK.classList.add('g2');
@@ -724,7 +729,7 @@ $('#branchLink').href=CASE_BASE+'saas-landing/';
 const thumbs=[`<div style="background:#FFF1C7;height:100%;padding:8px;font-size:9px;line-height:14px">这页要解决什么？<br>· 谁来看<br>· 看完做什么</div>`,
  `<div style="padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:5px">${'<i style="display:block;height:12px;background:#D2D1CB;border-radius:2px"></i>'.repeat(6)}</div>`,
  `<div style="padding:8px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;height:100%">${['#2E5BFF','#E2E1DB','#E2E1DB'].map((c,i)=>`<i style="display:block;background:${c};border-radius:2px;${i?'':'outline:1.5px solid #FF5A1F;outline-offset:1px'}"></i>`).join('')}</div>`,
- `<img src="assets/case01.png" alt="" style="width:260%;margin:-2% 0 0 -40%">`];
+ `<img src="assets/case01-1134.webp" alt="" loading="lazy" decoding="async" style="width:260%;margin:-2% 0 0 -40%">`];
 $('#vers').innerHTML=VERS.map((v,i)=>`<div class="ver${i===3?' head':''}"><span class="node${i===3?' h':''}" style="top:34px"></span><span class="v">${String(i+1).padStart(2,'0')}</span><div><div class="t">${v[1]}</div><div class="d">${v[2]}</div></div><span class="w">${v[3]}</span><div class="th">${thumbs[i]}</div></div>`).join('');
 
 /* 04 复制邮箱 */

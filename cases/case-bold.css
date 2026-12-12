@@ -71,3 +71,6 @@ body>footer{background:var(--c-canvas);color:var(--c-weak-d);border-top:1px soli
 :root{--c-blu:#2E5BFF}
 .chapter:last-of-type .chapter-no{color:var(--c-blu)}
 .mods li em{color:var(--c-blu)}
+
+/* 12-12 性能：案例图包了 <picture>（WebP＋原图兜底），picture 本身不参与排版 */
+picture{display:contents}
