@@ -179,11 +179,12 @@ section{position:relative}
 
 /* ========== 12-10 全站大胆风格（跟首屏巨字对比） ========== */
 /* 橙色方向条 */
-.band{background:var(--org);color:var(--ink);height:72px;overflow:hidden;display:flex;align-items:center}
+.band{background:var(--blu);color:#fff;height:72px;overflow:hidden;display:flex;align-items:center}
 .band .tr{display:flex;white-space:nowrap;animation:marq 28s linear infinite;font-family:var(--mono);font-weight:500;font-size:22px}
 .band .tr span{padding-right:0}
 @keyframes marq{to{transform:translateX(-50%)}}
 .band:hover .tr{animation-play-state:paused} /* 12-11 鼠标停在条上就停下 */
+/* 12-12 用户「动态橙色条换成蓝色」：底色用站里的蓝 #2E5BFF（同首屏「设计」），字改白，对比度5.2 */
 /* 02 作品：更深的底，大字标题，每块画板上方大编号，不再出框压进首屏 */
 .works.dark{background-color:#141416;background-image:radial-gradient(#232327 1px,transparent 1.2px)}
 .works .h2{font-size:72px;line-height:80px}
@@ -493,6 +494,19 @@ a:hover .arw,a:focus-visible .arw{background:var(--org);border-color:var(--org);
   .ctw{margin-top:56px;padding-top:28px;scroll-margin-top:72px} .ctw .sig{margin-top:20px}
   .flow{padding-bottom:40px}
 }
+
+/* ========== 12-12 橙蓝分工（用户选B）：橙＝要你动手的＋品牌方括号＋「需求」；蓝＝设计稿标注、信息标签、数字 ==========
+   蓝两档：浅底/大面积 #2E5BFF（对比4.5）；深底小字 #6F8CFF（对比5.6）。浅底眉题换深一档橙 #C43A08（对比4.7） */
+:root{--blu-d:#6F8CFF;--org-l:#C43A08}
+.hl.t .tag.an,.tag.ztag{background:var(--blu)} .lhl{background:var(--blu)}
+.say2 u{background-image:linear-gradient(var(--blu),var(--blu))}
+.chips span.w,.works.wkx .chips span.w{color:var(--blu-d);border-color:var(--blu-d)}
+.works.lite .chips span.w,.works.wkx.lite .chips span.w{color:var(--blu);border-color:var(--blu)}
+.tenets em{color:var(--blu)} .about.dark .tenets em{color:var(--blu-d)}
+.nums div:last-child b{color:var(--blu)} .flow.dark .nums div:last-child b{color:var(--blu-d)}
+.ver.head .v{color:var(--blu)} .flow.dark .ver.head .v{color:var(--blu-d)}
+.flow .node.h,.flow.lite .node.h{background:var(--blu)}
+.flow.lite .eb,.works.lite .eb,.about.lite .eb{color:var(--org-l)}
 </style>
 </head>
 <body>
