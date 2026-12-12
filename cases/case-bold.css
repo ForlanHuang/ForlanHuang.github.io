@@ -59,3 +59,10 @@ body>footer{background:var(--c-canvas);color:var(--c-weak-d);border-top:1px soli
   .wrap.next{grid-template-columns:1fr;gap:0;padding:32px 16px}
   .next a:last-child{text-align:left}
 }
+
+/* 12-12 ⑤ 头图主图出框：往下伸出压到浅色第一章（只占内容宽度），说明区和按钮都在主图上方 */
+.case-hero.ov{--ov:clamp(110px,20vw,280px);padding-bottom:0;display:flow-root} /* flow-root：负边距不和父级合并，主图才真的伸出去 */
+.case-hero.ov :is(.shot,.cover){position:relative;z-index:2;margin-bottom:calc(-1 * var(--ov));box-shadow:0 30px 60px rgba(0,0,0,.28)}
+.case-hero.ov .open{margin:28px 0 32px}
+.case-hero.ov + .chapter{border-top:0;--ov:clamp(110px,20vw,280px)} /* 变量不会传给兄弟元素，这里再定义一次 */
+.case-hero.ov + .chapter>.wrap{padding-top:var(--ov)}

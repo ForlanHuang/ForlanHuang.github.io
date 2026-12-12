@@ -71,7 +71,8 @@ section{position:relative}
 .hero .lbl2{position:absolute;top:112px;font-family:var(--mono);font-size:13px;color:var(--weak-d);white-space:nowrap}
 .hero .eb{position:absolute;left:var(--pad);top:128px}
 .hero .sub.l3{top:480px}
-.hero .sub{position:absolute;left:var(--pad);top:508px;font-size:17px;line-height:28px;color:var(--sub-d);max-width:540px}
+.hero .sub{position:absolute;left:var(--pad);top:508px;font-size:17px;line-height:28px;color:var(--sub-d);max-width:628px} /* 12-12 两句并成一段：放宽到628，让第一行正好断在「先把问题想清楚，」的逗号处 */
+@media (min-width:1101px) and (max-width:1340px){.hero .sub{font-size:16px;max-width:592px}} /* 窄一点的电脑上拖杆手柄会靠近第一行末尾，字号降一档让开 */
 .hero .acts{position:absolute;left:var(--pad);top:592px}
 .btn-org{background:var(--org);color:#fff} .btn-org:hover{background:#F04A10}
 .hero .acts .btn{height:51px;font-size:17px}
@@ -252,7 +253,7 @@ section{position:relative}
 .works.big.lite .row .ds{color:var(--sub)} .works.big.lite .row .mt{color:var(--weak)} .works.big.lite .row .im{box-shadow:0 24px 48px rgba(0,0,0,.12)}
 
 /* ========== 12-11 作品区·紧凑三方向（.works.wkx）：高度控制在约1.5屏 ========== */
-.works.wkx{--gut:max(var(--pad),calc((100% - var(--w))/2));padding:140px 0 140px;overflow-x:clip}
+.works.wkx{--gut:max(var(--pad),calc((100% - var(--w))/2));padding:140px 0 96px;overflow-x:clip} /* 12-12 底部 140→96：右列下移后左下本来就空 */
 .works.wkx .zoom{display:none}
 .works.wkx .board{display:grid;grid-template-columns:minmax(0,1fr) 440px;column-gap:80px;row-gap:0;align-items:end}
 .works.wkx .board .head{display:contents}
@@ -396,14 +397,21 @@ a:hover .arw,a:focus-visible .arw{background:var(--org);border-color:var(--org);
   .hero{height:680px;--p:50.7%}
   .big1{top:128px;font-size:52px;line-height:64px} .big1 .ln{height:auto} .big1 i{width:52px}
   .hero.c7 .big1{font-size:46px;line-height:58px} .hero.c7 .big1 i{width:46px} /* 7个字的行在手机上缩一档 */ .big1 .mbr{display:block}
-  .hl.t .sel .tag,.hl.t .sel .hd,.an,.lhl{display:none} .hl.t .sel::before{inset:4px -3px 2px -3px}
+  .an,.lhl{display:none} .hl.t .sel::before{inset:4px -3px 2px -3px}
+  /* 12-12 手机也留选中框四角小方块和尺寸标签（用户「四角上的小矩框没了吗」）：按手机字号等比缩小，方块中心落在蓝框四角 */
+  .hl.t .sel .hd{width:6px;height:6px;border-width:1px}
+  .hl.t .sel b.hd:nth-of-type(1){left:-7px!important;top:0!important} .hl.t .sel b.hd:nth-of-type(2){right:-7px!important;left:auto!important;top:0!important}
+  .hl.t .sel b.hd:nth-of-type(3){left:-7px!important;bottom:-2px!important;top:auto!important} .hl.t .sel b.hd:nth-of-type(4){right:-7px!important;left:auto!important;bottom:-2px!important;top:auto!important}
+  .hl.t .sel .tag{right:-3px;bottom:-20px;font-size:10px;line-height:15px}
   .base{display:none}
-  .hero .lbl2{top:100px;font-size:11px}
-  .hero .eb{top:72px}
+  .hero .lbl2{top:108px;font-size:11px}
+  .hero .eb{top:80px} /* 12-12 离吊顶导航多留8px */
   .hero .sub{top:356px;font-size:15px;line-height:24px;right:20px}
   .hero .acts{top:468px} .hero .acts .btn{height:46px;font-size:15px}
-  .knob{top:612px;width:44px;height:44px;margin:-22px 0 0 -22px}
-  .hint{top:530px;left:var(--pad)}
+  /* 12-12 飞书等内置浏览器可用高度只有约595：首屏高度跟屏幕走（560–680），拖杆手柄贴底不被切；提示语挪到手柄左边同一行 */
+  .hero{height:min(680px,max(560px,100vh));height:min(680px,max(560px,100svh))}
+  .knob{top:min(612px,calc(100% - 40px));width:44px;height:44px;margin:-22px 0 0 -22px}
+  .hint{top:calc(min(612px,calc(100% - 40px)) - 11px);left:calc(var(--p) + 32px)} /* 手机提示语放手柄右边，文案换短的（脚本里按断点换） */
   .works{padding:72px 0 56px}
   .board{grid-template-columns:minmax(0,1fr);row-gap:48px}
   .board .head,.a1,.a2,.a3,.a4,.a5,.a6{grid-column:1}
@@ -471,13 +479,27 @@ a:hover .arw,a:focus-visible .arw{background:var(--org);border-color:var(--org);
 /* 12-12 auto：电脑只显示两列错位，≤1100 只显示横滑 */
 .works.auto #rowsS{display:none}
 @media (max-width:1100px){.works.auto #rows{display:none!important} .works.auto #rowsS{display:block} .works.auto.g2 .board{display:block}}
+
+/* ========== 12-12 模块衔接 ①②③④ ========== */
+.gmore{order:99;display:inline-flex;align-items:center;gap:10px;align-self:flex-start;font-size:16px;line-height:24px;color:var(--sub-d);border-bottom:1px solid var(--line-d);padding-bottom:4px;transition:color .2s,border-color .2s}
+.gmore span{transition:transform .2s} .gmore:hover{color:var(--org);border-color:var(--org)} .gmore:hover span{transform:translateX(4px)}
+.works.lite .gmore{color:var(--sub);border-color:var(--line)}
+.ctw{margin-top:96px;padding-top:40px;border-top:1px solid var(--line);scroll-margin-top:88px} .about.dark .ctw{border-color:var(--line-d)}
+.ctw .sig{margin-top:28px}
+.flow{padding-bottom:64px} /* ③ 方法区底部 96→64 */
+.foot{justify-content:flex-start}
+@media (max-width:1100px){
+  .gmore{display:none}
+  .ctw{margin-top:56px;padding-top:28px;scroll-margin-top:72px} .ctw .sig{margin-top:20px}
+  .flow{padding-bottom:40px}
+}
 </style>
 </head>
 <body>
 
 <nav class="nav" id="nav" aria-label="主导航">
   <a class="logo" href="#top"><b>[</b> Forlan <b>]</b></a>
-  <div class="links"><a href="#works">作品</a><a href="#flow">方法</a><a href="#about">关于</a><a href="#mail">联系</a></div>
+  <div class="links"><a href="#works">作品</a><a href="#flow">方法</a><a href="#about">关于</a><a href="#contact">联系</a></div>
 </nav>
 
 <main id="live">
@@ -547,7 +569,8 @@ a:hover .arw,a:focus-visible .arw{background:var(--org);border-color:var(--org);
       <div><em>02</em><h4>每块一种构图</h4><p>灰稿阶段就定构图，整页不出现两块长得一样的。</p></div>
       <div><em>03</em><h4>交出去就能用</h4><p>组件、变量、标注一起交，开发不用再来回问。</p></div>
     </div>
-    <div class="sig rv">
+    <div class="ctw rv" id="contact"><div class="eb">[ 05联系 ]</div>
+    <div class="sig">
       <div><span class="wm"><b>[</b>Forlan<b>]</b></span><span class="who">UI/UX设计师</span>
         <p class="rec">10年以上 · 组件库 / 后台页面 / 落地页 / 多语种 · 最近在研究落地页流程和AI出稿</p></div>
       <div class="mail" id="mail">
@@ -559,7 +582,8 @@ a:hover .arw,a:focus-visible .arw{background:var(--org);border-color:var(--org);
           <button class="btn btn-line" style="border-radius:10px;height:46px;font-size:15px" data-copy="forlan7329327" data-msg="已复制微信号"><svg class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="1" width="12" height="12" rx="3"/><path d="M13 13v1a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h1"/></svg><span>复制微信号</span></button></div>
       </div>
     </div>
-    <footer class="foot"><span class="wm"><b>[</b>Forlan<b>]</b></span><span>© 2026 Forlan · 01–03为工作中做的项目；04–07为个人项目，品牌和数据均为虚构</span></footer>
+    </div>
+    <footer class="foot"><span>© 2026 Forlan · 01–03为工作中做的项目；04–07为个人项目，品牌和数据均为虚构</span></footer>
   </div>
 </section>
 </main>
@@ -596,14 +620,15 @@ const COPY={
     sub:'帮产品经理，把需求理成能评审的方案；<br>帮开发，拿到带组件、变量和标注的稿，不用来回问；<br>帮品牌，做出一眼讲清卖点的落地页。',l3:1,
     ebM:'[ UI/UX设计师 · 10年以上 ]',subM:'帮产品理需求，帮开发拿到能直接用的稿，帮品牌做讲清卖点的落地页。'},
  4:{eb:'[ UI/UX设计师 · 10年以上 ]',lines:[['把冗余的需求，'],['交付成','清晰的设计']],sel:'清晰的设计 · 640 × 128',lbl:['清晰的设计','冗余的需求'],lh:1060,hl:[['需求','org'],['设计','blu']],hint:'拖着杆往右，从冗余到清晰 →',aria:'拖动对比：往右拖，冗余的需求变成清晰的设计',
-    sub:'10年UI/UX，做过组件库、B端后台、品牌落地页和多语种界面。<br>先把问题想清楚，再交组件、变量和标注，开发不用来回问。'},
+    sub:'10年UI/UX，做过组件库、B端后台、品牌落地页和多语种界面。先把问题想清楚，再交组件、变量和标注，开发不用来回问。'},
  3:{eb:'[ UI/UX设计师 · 10年以上 ]',lines:[['把乱的需求，'],['交成','能上线的设计']],sel:'能上线的设计 · 768 × 128',lbl:['交出去的设计','手里的需求'],lh:1060,
-    sub:'10年UI/UX，做过组件库、B端后台、品牌落地页和多语种界面。<br>先把问题想清楚，再交组件、变量和标注，开发不用来回问。'}};
+    sub:'10年UI/UX，做过组件库、B端后台、品牌落地页和多语种界面。先把问题想清楚，再交组件、变量和标注，开发不用来回问。'}};
 const CP=COPY[(location.search.match(/[?&]copy=(\d)/)||[])[1]]||COPY[4]; /* 12-12 用户定：「把冗余的需求，交付成清晰的设计」 */
 {const MOB=matchMedia('(max-width:1100px)').matches;$('#heroEb').textContent=MOB&&CP.ebM||CP.eb;$('#heroSub').innerHTML=MOB&&CP.subM||CP.sub;$('#heroSub').classList.toggle('l3',!!CP.l3&&!MOB);
  $('#heroH1').textContent=CP.lines.map(l=>l.join('')).join('');$('#top').classList.toggle('c7',CP.lines.some(l=>l.join('').length>=7&&l.length===1));
  if(CP.lbl){$('#lblL').textContent=CP.lbl[0];$('#lblR').textContent=CP.lbl[1];$('#lblL').style.left='calc(var(--p) - 130px)';}
  if(CP.hint){document.querySelector('.hint').textContent=CP.hint;$('#knob').setAttribute('aria-label',CP.aria);}
+ if(matchMedia('(max-width:1100px)').matches)document.querySelector('.hint').textContent='往右拖，看清晰 →';
  if(CP.lh){$('#lhT').style.left=`calc(var(--pad) + ${CP.lh}px)`;$('#lhL').style.left=`calc(var(--pad) + ${CP.lh+16}px)`;}}
 /* 01 巨字对比：同一句标题画两层，左层每个字歪斜错乱，右层整齐带标注，拖杆决定分界 */
 (function(){const h=$('#hero'),sec=$('#top'),k=$('#knob');
@@ -655,7 +680,7 @@ else if(!CANVAS){const R=$('#rows');WK.classList.add('wkx');
    /* 电脑：左列先放标题区再放偶数号，右列从顶上放奇数号——标题区本身就是错位；手机：标题在上、按编号顺序排（.gcol 变 display:contents，靠 order 排序） */
    const card=(c,i)=>`<a class="gc" style="order:${i+1}" href="${CASE_BASE+c.href}">${frm(c)}${tx(c)}</a>`;
    const hd=document.querySelector('#works .board .head');
-   T.innerHTML=`<div class="gcol L"><div class="ghead">${hd?hd.innerHTML:''}</div>${CASES.map((c,i)=>i%2?card(c,i):'').join('')}</div><div class="gcol R">${CASES.map((c,i)=>i%2?'':card(c,i)).join('')}</div>`;
+   T.innerHTML=`<div class="gcol L"><div class="ghead">${hd?hd.innerHTML:''}</div>${CASES.map((c,i)=>i%2?card(c,i):'').join('')}<a class="gmore" href="#contact">更多工作稿可以联系我要<span aria-hidden="true">→</span></a></div><div class="gcol R">${CASES.map((c,i)=>i%2?'':card(c,i)).join('')}</div>`;
    const L=T.querySelector('.gcol.L'),fit=()=>{const cs=L.querySelectorAll('.gc');if(cs.length<2||!cs[0].offsetHeight)return;const top=cs[0].offsetTop-L.offsetTop,step=cs[1].offsetTop-cs[0].offsetTop;T.style.setProperty('--rOff',Math.max(0,Math.round(top-step/2))+'px');};
    fit();addEventListener('resize',fit);addEventListener('load',fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(L);};
   const buildSlide=T=>{T.className='slide rv';T.innerHTML=`<div class="sl-tr" id="slTr">${CASES.map(c=>`<a class="sc" href="${CASE_BASE+c.href}">${frm(c)}${tx(c)}</a>`).join('')}</div><div class="sl-ctl"><button type="button" id="slP" aria-label="上一个">←</button><button type="button" id="slN" aria-label="下一个">→</button><div class="sl-bar"><i id="slB"></i></div><span class="pg" id="slG">01 / ${String(CASES.length).padStart(2,'0')}</span></div>`;
@@ -703,7 +728,7 @@ function onScroll(){const y=scrollY;nav.classList.toggle('stuck',y>80);
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 /* 进场：进屏一次 */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target);}}),{threshold:.15});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target);}}),{threshold:0,rootMargin:'0px 0px -10% 0px'}); /* 12-12 原来按露出15%触发，手机上很高的步骤列表要露出约270px才出场，中间一段是空的；改成顶边进到视口九成处就出场，和块的高矮无关 */
 $$('.rv').forEach(e=>io.observe(e));
 </script>
 </body>
