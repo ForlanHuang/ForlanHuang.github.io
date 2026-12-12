@@ -307,7 +307,18 @@ section{position:relative}
 .pv .im{aspect-ratio:4/3;overflow:hidden;background:#1F1F23;box-shadow:0 32px 64px rgba(0,0,0,.45)}
 .pv .ds{font-size:16px;line-height:26px;color:var(--sub-d);margin-top:20px} .pv .mt{font-family:var(--mono);font-size:13px;color:var(--weak-d);margin-top:10px}
 /* 浅底（预设B） */
-.works.wkx.lite .fp,.works.wkx.lite .bt{background:#E2E0DA} .works.wkx.lite .fp .vt{color:var(--sub)}
+.works.wkx.lite .fp,.works.wkx.lite .bt{background:#E2E0DA}
+/* 12-12 作品区：图和字分开，不再把文字压在带字的截图上（用户反馈手机上文案和图片混在一起） */
+.fp .im{inset:0 0 auto 0;height:56%} .fp::after{display:none}
+.fp.on .n{font-size:200px;top:calc(56% + 40px)}
+.fp .cap{bottom:24px}
+.bt{display:block} .bt .im{inset:0 0 auto 0;height:calc(100% - 88px)} .bt::after{display:none}
+.bt:nth-child(1) .im{height:calc(100% - 120px)}
+.bt .n{font-size:72px;bottom:10px} .bt:nth-child(1) .n{font-size:110px;bottom:14px}
+.bt .cap{bottom:14px} .bt:nth-child(1) .cap{bottom:20px}
+.bt .cap{max-width:calc(100% - 120px)} .bt h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .bt:nth-child(1) .cap{max-width:calc(100% - 200px)}
+.works.wkx.lite .fp.on,.works.wkx.lite .bt{background:#1F1F23}
+ .works.wkx.lite .fp .vt{color:var(--sub)}
 .works.wkx.lite .it{color:var(--weak);border-color:var(--line)} .works.wkx.lite .it.on{color:var(--ink)}
 .works.wkx.lite .pv .ds{color:var(--sub)} .works.wkx.lite .pv .im{box-shadow:0 24px 48px rgba(0,0,0,.12)}
 
@@ -382,6 +393,13 @@ section{position:relative}
   .works .h2{font-size:40px;line-height:48px} .ab .num{font-size:44px;line-height:44px;margin-bottom:8px} .board{row-gap:56px}
   .flow .h2{font-size:44px;line-height:52px} .ver .v{font-size:32px;line-height:36px} .ver .t{font-size:22px;line-height:30px}
   .about .say2{font-size:40px;line-height:52px} .say2 .selb .tag,.about .ztag{display:none} .say2 .selb{inset:4px -4px 0 -4px}
+}
+/* 12-12 手机：作品区图在上、字在下（放在最后，盖住前面的手机规则） */
+@media (max-width:1100px){
+  .fp.on{height:480px} .fp .im{height:190px} .fp.on .n{font-size:64px;top:206px}
+  .fp .cap{top:268px;bottom:auto}
+  .bt .n,.bt:nth-child(1) .n{font-size:64px;bottom:12px} .bt .cap,.bt:nth-child(1) .cap{bottom:14px}
+  .bt .im,.bt:nth-child(1) .im{height:calc(100% - 88px)}
 }
 </style>
 </head>
