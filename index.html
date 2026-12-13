@@ -509,6 +509,85 @@ a:hover .arw,a:focus-visible .arw{background:var(--org);border-color:var(--org);
 .ver.head .v{color:var(--blu)} .flow.dark .ver.head .v{color:var(--blu-d)}
 .flow .node.h,.flow.lite .node.h{background:var(--blu)}
 .flow.lite .eb,.works.lite .eb,.about.lite .eb{color:var(--org-l)}
+
+/* ========== 12-12 AI 工作流栏目（用户选方案B：浅色服务区，放在关于和联系之间；方案A见 _old-v23） ========== */
+.wf{padding:120px 0;position:relative}
+.wf .h2{font-size:96px;line-height:104px;letter-spacing:-.01em}
+.wf .lead{max-width:520px}
+.wf .note{font-size:13px;color:var(--weak);margin-top:14px}
+.sc4s{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.sc4{background:var(--card);color:var(--ink);border-radius:20px;padding:12px 12px 24px;display:flex;flex-direction:column}
+.sc4 .vis{min-height:228px;border-radius:12px;background:#ECEBE6;padding:16px;display:flex;flex-direction:column;gap:8px;overflow:hidden;font-size:12px;line-height:18px}
+.sc4 .vis>*{flex:none}
+.sc4 .tm{font-family:var(--mono);font-size:12px;color:var(--blu);margin:20px 12px 0}
+.sc4 h4{font-weight:700;font-size:20px;line-height:28px;margin:4px 12px 0}
+.sc4 p{font-size:14px;line-height:22px;color:var(--sub);margin:6px 12px 0}
+/* 示意界面零件 */
+.mk-b{max-width:86%;padding:8px 10px;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.mk-b.me{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:4px}
+.mk-b.ai{border-bottom-left-radius:4px}
+.mk-t{font-family:var(--mono);font-size:10px;color:var(--weak);align-self:center}
+.mk-ab{display:flex;gap:6px;margin-top:6px}
+.mk-ab span{flex:1;height:30px;border-radius:6px;display:grid;place-items:center;font-size:10px;position:relative}
+.mk-ab .o{background:#FFE3D8;color:#B03A10} .mk-ab .n{background:#2B2B30;color:#fff;outline:1.5px solid var(--blu);outline-offset:2px}
+.mk-r{display:flex;align-items:center;gap:8px;background:#fff;border-radius:8px;padding:8px 10px}
+.mk-r b{font-weight:500;flex:1} .mk-r i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--weak)}
+.mk-r .ok{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:#DDF3E6;color:var(--grn)}
+.mk-r .ng{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:#FFE3D8;color:#C43A08;font-weight:700;font-size:11px}
+.mk-r.bad{outline:1.5px solid var(--blu);outline-offset:-1.5px}
+.mk-hd{font-family:var(--mono);font-size:11px;color:var(--weak);display:flex;justify-content:space-between}
+.mk-card{background:#fff;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.mk-card .q{color:var(--sub)} .mk-card .dr{background:#EEF2FF;border-radius:6px;padding:6px 8px;color:var(--ink)}
+.mk-card .dr em{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--blu);display:block}
+.mk-bt{display:flex;gap:6px} .mk-bt span{height:26px;padding:0 12px;border-radius:999px;display:grid;place-items:center;font-size:11px;font-weight:500}
+.mk-bt .go{background:var(--org);color:#fff} .mk-bt .ed{border:1px solid var(--line);color:var(--sub)}
+.mk-st{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px dashed #D4D2CB}
+.mk-st:last-child{border:0} .mk-st b{font-weight:500;flex:1}
+.mk-st .ok{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:#DDF3E6;color:var(--grn)}
+.mk-st i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--weak)}
+.mk-st.now .ok{background:var(--blu);color:#fff}
+/* 服务形式 */
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.svc div{border-top:1px solid var(--line);padding-top:16px}
+.svc em{font-style:normal;font-family:var(--mono);font-weight:500;font-size:13px;color:var(--blu)}
+.svc h5{font-weight:700;font-size:18px;line-height:26px;margin-top:4px} .svc p{font-size:14px;line-height:22px;color:var(--sub);margin-top:4px}
+
+/* 方案B：浅色服务区·左固定右滚（关于 → AI工作流 → 联系），紧挨联系，看完直接找我 */
+.wf.wb{background:var(--paper);color:var(--ink)}
+.wf.wb .eb{color:var(--org-l)}
+.wb .split{display:grid;grid-template-columns:440px minmax(0,1fr);gap:64px;align-items:start}
+.wb .side{position:sticky;top:120px}
+.wb .h2{font-size:72px;line-height:80px}
+.wb .svc{grid-template-columns:minmax(0,1fr);gap:0;margin-top:36px}
+.wb .svc div{display:grid;grid-template-columns:28px 88px minmax(0,1fr);align-items:baseline;gap:0 8px;padding:12px 0}
+.wb .svc h5{font-size:16px;margin:0} .wb .svc p{margin:0}
+.wb .acts{margin-top:32px}
+.wb .sc4s{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.wb .sc4{box-shadow:0 12px 32px rgba(0,0,0,.06)}
+.wb .sc4:nth-child(even){transform:translateY(64px)}
+.wb .sc4s{padding-bottom:64px}
+.cts{padding:96px 0 32px}
+.cts.dark .sig .who,.cts.dark .sig .rec{color:var(--sub-d)}
+.cts.lite{background:var(--paper);color:var(--ink)} .cts.lite .eb{color:var(--org-l)}
+/* 预设B：关于是浅底，AI工作流换深底，联系换浅底，保持深浅交替 */
+.wf.wb.dark{background:var(--canvas);color:var(--ink-d)} .wf.wb.dark .eb{color:var(--org)} .wf.wb.dark .lead{color:var(--sub-d)} .wf.wb.dark .note{color:var(--weak-d)}
+.wb.dark .svc div{border-color:var(--line-d)} .wb.dark .svc em{color:var(--blu-d)} .wb.dark .svc p{color:var(--sub-d)} .wb.dark .sc4{box-shadow:none}
+.cts .ctw{margin-top:0;padding-top:0;border:0}
+.about.cut{padding-bottom:120px}
+
+@media (max-width:1100px){
+  .wf{padding:72px 0}
+  .wf .h2,.wb .h2{font-size:40px;line-height:48px}
+  .sc4 .vis{height:auto;min-height:196px}
+  .svc{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
+  .wb .split{display:block} .wb .side{position:static}
+  .wb .svc{grid-template-columns:minmax(0,1fr)} .wb .svc div{grid-template-columns:24px 76px minmax(0,1fr)}
+  .wb .sc4s{grid-template-columns:minmax(0,1fr);margin-top:40px;padding-bottom:0} .wb .sc4:nth-child(even){transform:none}
+  .cts{padding:56px 0 24px} .about.cut{padding-bottom:72px}
+}
+@media (min-width:700px) and (max-width:1100px){
+  .wb .sc4s{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px} /* 平板两列，示意界面别被拉宽 */
+}
 </style>
 </head>
 <body>
@@ -576,7 +655,7 @@ a:hover .arw,a:focus-visible .arw{background:var(--org);border-color:var(--org);
 </section>
 
 <!-- 04 关于 · 宣言（浅） -->
-<section class="about dark" id="about">
+<section class="about dark cut" id="about">
   <div class="wrap">
     <span class="tag ztag">字号120 · Bold</span>
     <div class="rv"><div class="eb">[ 04关于 ]</div><p class="say2">先把问题想清楚，<br>再把稿子<u>画漂亮<span class="selb"><i></i><i></i><i></i><i></i><span class="tag b">画漂亮 · 360 × 120</span></span></u>。</p></div>
@@ -585,7 +664,52 @@ a:hover .arw,a:focus-visible .arw{background:var(--org);border-color:var(--org);
       <div><em>02</em><h4>每块一种构图</h4><p>灰稿阶段就定构图，整页不出现两块长得一样的。</p></div>
       <div><em>03</em><h4>交出去就能用</h4><p>组件、变量、标注一起交，开发不用再来回问。</p></div>
     </div>
-    <div class="ctw rv" id="contact"><div class="eb">[ 05联系 ]</div>
+  </div>
+</section>
+
+<!-- 05 AI工作流 · 左固定右滚（浅）12-12 用户选方案B -->
+<section class="wf wb lite" id="wf">
+  <div class="wrap"><div class="split">
+    <div class="side rv"><div class="eb">[ 05AI工作流 ]</div><h2 class="h2">重复的活，<br>交给AI</h2><p class="lead">人在手机上派活，AI在电脑上改稿、出图、写说明、回消息，做完回执。这套流程我自己天天在用，也可以帮设计师和小团队搭一套。</p>
+      <div class="svc"><div><em>01</em><h5>诊断</h5><p>看一遍你现在的流程，指出最该交给AI的3个环节。</p></div>
+      <div><em>02</em><h5>单点搭建</h5><p>挑一个场景搭好，配操作手册，教会你用。</p></div>
+      <div><em>03</em><h5>团队套装</h5><p>3–5个场景串起来，整个团队一起用。</p></div>
+      <div><em>04</em><h5>按月陪跑</h5><p>每月两次会，随时小改，接新工具。</p></div></div>
+      <div class="acts"><a class="btn btn-org" href="#contact">聊聊你的流程 ↓</a></div><p class="note">界面为示意，名字和数据都是虚构的</p></div>
+    <div class="sc4s rv"><article class="sc4"><div class="vis" aria-hidden="true">
+        <span class="mk-t">21:40</span>
+        <div class="mk-b me">把首页主按钮改成深灰，橙色太跳了</div>
+        <div class="mk-b ai">改好了，一共3处，前后对比：<div class="mk-ab"><span class="o">改前</span><span class="n">改后</span></div></div>
+        <span class="mk-t">21:46 · 已回执</span></div>
+      <div class="tm">在手机上 → 电脑上</div><h4>手机派活，AI改稿</h4><p>不在电脑前，发一句话，AI在设计稿里改好，截图发回手机。</p></article>
+      <article class="sc4"><div class="vis" aria-hidden="true">
+        <div class="mk-hd"><span>出稿自检 · 首页</span><span>3项</span></div>
+        <div class="mk-r"><span class="ok"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2 5 8.6l4.5-5"/></svg></span><b>颜色</b><i>48处 都在规范里</i></div>
+        <div class="mk-r bad"><span class="ng">2</span><b>字号</b><i>15px不在字阶</i></div>
+        <div class="mk-r"><span class="ok"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2 5 8.6l4.5-5"/></svg></span><b>间距</b><i>都是8的倍数</i></div>
+        <div class="mk-r"><span class="ok"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2 5 8.6l4.5-5"/></svg></span><b>图层命名</b><i>0个默认名</i></div></div>
+      <div class="tm">出稿后自动跑</div><h4>出稿规范自检</h4><p>颜色、字号、间距有没有用规范值，一条条列出来，交稿前就改掉。</p></article>
+      <article class="sc4"><div class="vis" aria-hidden="true">
+        <div class="mk-hd"><span>新消息 · 客户A</span><span>刚刚</span></div>
+        <div class="mk-card"><span class="q">「首页改版什么时候能看初稿？」</span>
+          <div class="dr"><em>AI拟好的回复</em>周四下午发初稿链接，先看首屏两种方向，您挑一个再往下做。</div>
+          <div class="mk-bt"><span class="go">发送</span><span class="ed">改一下</span></div></div></div>
+      <div class="tm">有人找你时</div><h4>一键回复卡</h4><p>AI先按你的口吻拟好回复，你在手机上点一下就发出去。</p></article>
+      <article class="sc4"><div class="vis" aria-hidden="true">
+        <div class="mk-hd"><span>个人站 · 改版</span><span>5步</span></div>
+        <div class="mk-st"><span class="ok"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2 5 8.6l4.5-5"/></svg></span><b>需求和方案</b><i>2套</i></div>
+        <div class="mk-st"><span class="ok"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2 5 8.6l4.5-5"/></svg></span><b>AI出页面</b><i>电脑＋手机</i></div>
+        <div class="mk-st"><span class="ok"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2 5 8.6l4.5-5"/></svg></span><b>压缩图片和字体</b><i>不糊</i></div>
+        <div class="mk-st"><span class="ok"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2 5 8.6l4.5-5"/></svg></span><b>发布上线</b><i>一条命令</i></div>
+        <div class="mk-st now"><span class="ok"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2 5 8.6l4.5-5"/></svg></span><b>手机截图验收</b><i>回执</i></div></div>
+      <div class="tm">这个网站就是这样做的</div><h4>网站和demo一条龙</h4><p>从需求到上线、压缩、手机验收，一条流程跑完，你只管拍板。</p></article></div>
+  </div></div>
+</section>
+
+<!-- 06 联系（深） -->
+<section class="cts dark" id="cts">
+  <div class="wrap">
+    <div class="ctw rv" id="contact"><div class="eb">[ 06联系 ]</div>
     <div class="sig">
       <div><span class="wm"><b>[</b>Forlan<b>]</b></span><span class="who">UI/UX设计师</span>
         <p class="rec">10年以上 · 组件库 / 后台页面 / 落地页 / 多语种 · 最近在研究落地页流程和AI出稿</p></div>
@@ -609,7 +733,7 @@ a:hover .arw,a:focus-visible .arw{background:var(--org);border-color:var(--org);
 <script>
 const CASE_BASE='cases/'; /* 12-11 起指向 demo 里套了新外壳的案例副本 */
 /* 12-11 预设B（深浅交替）：网址加 ?preset=b，作品浅 / 方法深 / 关于浅；默认不变 */
-if(/[?&]preset=b/i.test(location.search)){const sw=(id,a,b)=>{const e=document.getElementById(id);e.classList.remove(a);e.classList.add(b);};sw('works','dark','lite');sw('flow','lite','dark');sw('about','dark','lite');document.documentElement.dataset.preset='b';}
+if(/[?&]preset=b/i.test(location.search)){const sw=(id,a,b)=>{const e=document.getElementById(id);e.classList.remove(a);e.classList.add(b);};sw('works','dark','lite');sw('flow','lite','dark');sw('about','dark','lite');sw('wf','lite','dark');sw('cts','dark','lite');document.documentElement.dataset.preset='b';}
 const CASES=[
  {n:'01',k:'落地页',t:'hellobuyer 交易宣传页改版',d:'需求文档、设计稿到能点开的 demo，把「钱先到平台」讲到首屏',m:'Web · 1920 · 9 模块 · 手机＋5档屏宽',img:'assets/case07.jpg',dim:'1440 × 651',href:'hellobuyer/',work:1},
  {n:'02',k:'AI 助手',t:'AI 麦可助手面板改版',d:'458宽的窄面板里放下待办、对话和一排 Agent，大任务往左展开成宽抽屉',m:'Web · 458 窄面板 · 上百个状态',img:'assets/case08.jpg',dim:'1440 × 900',href:'ai-maike/',work:1,ai:1},
@@ -739,11 +863,11 @@ async function copy(text,msg){let ok=false;try{await navigator.clipboard.writeTe
 $$('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const ok=await copy(b.dataset.copy,b.dataset.msg);const sp=b.querySelector('span');if(ok&&sp){sp.dataset.o=sp.dataset.o||sp.textContent;sp.textContent='已复制';clearTimeout(b._t);b._t=setTimeout(()=>sp.textContent=sp.dataset.o,2000);}}));
 
 /* 导航吸顶 + 深底识别 + 当前锚点 */
-const nav=$('#nav');const darkSecs=$$('section.dark');const secs=['works','flow','about'].map(id=>document.getElementById(id));
+const nav=$('#nav');const darkSecs=$$('section.dark');const secs=['works','flow','about','wf','cts'].map(id=>document.getElementById(id)).filter(Boolean);
 function onScroll(){const y=scrollY;nav.classList.toggle('stuck',y>80);
  const ny=nav.getBoundingClientRect().top+24;nav.classList.toggle('on-dark',darkSecs.some(s=>{const b=s.getBoundingClientRect();return b.top<=ny&&b.bottom>=ny;}));
- let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id;});
- $$('.nav .links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));}
+ let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id;});if(innerHeight+y>=document.documentElement.scrollHeight-2)cur=secs[secs.length-1].id; /* 12-12 滚到底时联系块顶边到不了判定线，直接算最后一块 */
+ $$('.nav .links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(cur==='cts'?'contact':cur)));}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 /* 进场：进屏一次 */
