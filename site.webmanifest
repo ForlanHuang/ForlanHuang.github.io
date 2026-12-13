@@ -1,0 +1,14 @@
+{
+  "name": "Forlan · UI/UX设计师",
+  "short_name": "Forlan",
+  "start_url": "./",
+  "display": "minimal-ui",
+  "background_color": "#1C1C1F",
+  "theme_color": "#1C1C1F",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
