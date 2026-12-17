@@ -602,6 +602,92 @@ a:hover .arw,a:focus-visible .arw{background:var(--org);border-color:var(--org);
 .js2 .a-n{opacity:0;scale:.4} .js2 .a-n.in{opacity:1;scale:1;transition:opacity .4s var(--d,0s),scale .5s cubic-bezier(.2,.7,.2,1.4) var(--d,0s)}
 .js2 .a-done{opacity:1!important;scale:none!important;translate:none!important;animation:none!important}
 @media (prefers-reduced-motion:reduce){.js2 .a-t,.js2 .a-c,.js2 .a-i,.js2 .a-n{opacity:1;scale:none;translate:none;animation:none;transition:none}}
+/* ===== 12-17 作品区「空间互动」：默认＝电脑 A 画布漫游＋手机/平板 C 景深卡片（用户选）；?works=space1/2/3 单独看 ===== */
+.works.sp{padding-bottom:96px}
+.works.sp #rows{margin-top:56px}
+/* A 画布漫游 */
+.sp1{position:relative;margin:0 var(--pad)}
+.sp1 .vp{position:relative;height:min(720px,78vh);border-radius:24px;overflow:hidden;background:#141416;border:1px solid var(--line-d);cursor:grab;touch-action:pan-y;outline:none;transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .6s}
+.sp1 .vp.far{transform:perspective(1400px) translateZ(-160px) rotateX(8deg);opacity:.4}
+.sp1 .vp.dragging{cursor:grabbing}
+.sp1 .vp:focus-visible{box-shadow:0 0 0 2px var(--blu)}
+.sp1 .dots{position:absolute;inset:0;background-image:radial-gradient(#2E2E34 1.2px,transparent 1.4px);background-size:28px 28px;pointer-events:none}
+.sp1 .lay{position:absolute;left:0;top:0;transform-origin:0 0}
+.ab3{position:absolute;left:0;top:0;display:block;will-change:transform;user-select:none;-webkit-user-drag:none}
+.ab3 .lb{display:flex;gap:8px;align-items:baseline;font-family:var(--mono);font-size:12px;color:#8E8E96;margin-bottom:8px;white-space:nowrap}
+.ab3 .lb b{font-weight:500;color:var(--org)} .ab3 .lb i{font-style:normal;margin-left:auto;color:#5C5C63}
+.ab3 .pic{display:block;background:var(--tint);border-radius:6px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.ab3 .pic img{display:block;width:100%;height:auto;pointer-events:none}
+.ab3.ph .pic{border-radius:22px;border:6px solid #0d0d0f}
+.ab3 .sel{position:absolute;left:-6px;right:-6px;bottom:-6px;top:22px;border:1.5px solid var(--blu);opacity:0;transition:opacity .2s;pointer-events:none}
+.ab3 .sel i{position:absolute;width:8px;height:8px;background:#fff;border:1.5px solid var(--blu)}
+.ab3 .sel i:nth-child(1){left:-5px;top:-5px} .ab3 .sel i:nth-child(2){right:-5px;top:-5px} .ab3 .sel i:nth-child(3){left:-5px;bottom:-5px} .ab3 .sel i:nth-child(4){right:-5px;bottom:-5px}
+.ab3 .sel em{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);font:500 11px/18px var(--mono);font-style:normal;color:#fff;background:var(--blu);padding:0 6px;white-space:nowrap}
+.ab3:hover .sel,.ab3:focus-visible .sel{opacity:1} .ab3:hover .pic{transform:translateY(-6px)}
+.sp1 .vhint{position:absolute;left:20px;top:18px;display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:rgba(42,42,46,.85);border:1px solid #3A3A40;color:#A1A1A8;font-size:13px;pointer-events:none;transition:opacity .4s}
+.sp1 .vp.dragging .vhint{opacity:0}
+.ab3.on .sel{opacity:1}
+.sp-ui{display:flex;align-items:center;gap:24px;margin-top:20px}
+.sp-ui .jump{display:flex;gap:6px;flex-wrap:wrap;margin-right:auto}
+.sp-ui .jump button{display:flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 10px;border-radius:999px;border:1px solid #3A3A40;color:#A1A1A8;font-size:13px;transition:color .2s,border-color .2s,background .2s}
+.sp-ui .jump button b{font:500 12px var(--mono);color:#7C7C84}
+.sp-ui .jump button:hover{color:#F1F0EC;border-color:#5C5C63}
+.sp-ui .jump button.on{background:#F1F0EC;border-color:#F1F0EC;color:#17171A} .sp-ui .jump button.on b{color:var(--org)}
+.sp-ui .mini{position:relative;flex:none;width:132px;height:68px;border:1px solid #3A3A40;border-radius:6px;cursor:pointer;overflow:hidden}
+.sp-ui .mini i{position:absolute;background:#3A3A40;border-radius:1px} .sp-ui .mini b{position:absolute;border:1.5px solid var(--org);border-radius:2px}
+.sp1 .gmore,.works.sp #rowsS .gmore{margin-top:40px}
+/* 浅色作品区（预设B） */
+.works.lite .sp1 .vp{background:#E2E0DA;border-color:var(--line)} .works.lite .sp1 .dots{background-image:radial-gradient(#C9C7C0 1.2px,transparent 1.4px)}
+.works.lite .ab3 .lb{color:var(--sub)} .works.lite .ab3 .pic{box-shadow:0 24px 50px rgba(0,0,0,.18)}
+.works.lite .sp1 .vhint{background:rgba(250,250,248,.9);border-color:var(--line);color:var(--sub)}
+.works.lite .sp-ui .jump button{border-color:var(--line);color:var(--sub)} .works.lite .sp-ui .jump button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.works.lite .sp-ui .mini{border-color:var(--line)} .works.lite .sp-ui .mini i{background:#C9C7C0}
+.works.lite .t3 .cap h3{color:var(--ink)} .works.lite .t3 .cap p{color:var(--sub)} .works.lite .t3 .plate{box-shadow:0 24px 50px rgba(0,0,0,.16)}
+/* B 镜头前推 */
+.sp2{position:relative}
+.sp2 .st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1100px;perspective-origin:50% 45%}
+.sp2 .scene{position:absolute;inset:0;transform-style:preserve-3d}
+.sp2 .cd{position:absolute;left:50%;top:46%;width:min(660px,52vw);display:block;transform-style:preserve-3d;will-change:transform,opacity}
+.sp2 .cd .pic{display:block;background:var(--tint);border-radius:14px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.55)}
+.sp2 .cd .pic img{display:block;width:100%;height:auto}
+.sp2 .cd.ph{width:min(240px,20vw)} .sp2 .cd.ph .pic{border-radius:28px;border:7px solid #0d0d0f}
+.sp2 .info{position:absolute;left:var(--pad);bottom:56px;width:360px;opacity:0;transform:translateY(12px);transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1)}
+.sp2 .info.on{opacity:1;transform:none}
+.sp2 .info .no{font-family:var(--mono);font-size:13px;color:var(--org)} .sp2 .info h3{font-size:28px;line-height:36px;font-weight:700;color:#F1F0EC;margin-top:6px}
+.sp2 .info p{font-size:15px;line-height:24px;color:#A1A1A8;margin-top:8px}
+.sp2 .chips,.sp3 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.sp2 .chips span,.sp3 .chips span{font-family:var(--mono);font-size:12px;line-height:22px;padding:0 10px;border-radius:999px;border:1px solid #3A3A40;color:#A1A1A8}
+.sp2 .chips span.w,.sp3 .chips span.w{color:var(--blu-d);border-color:var(--blu-d)}
+.sp2 .go{display:inline-block;margin-top:18px;color:var(--org);font-weight:500;border-bottom:1px solid currentColor}
+.sp2 .pg{position:absolute;right:var(--pad);bottom:60px;font-family:var(--mono);font-size:14px;color:#7C7C84;display:flex;align-items:center;gap:12px}
+.sp2 .pg b{color:#F1F0EC;font-weight:500} .sp2 .pg .bar{width:160px;height:2px;background:#3A3A40;position:relative} .sp2 .pg .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--org)}
+.sp2 .tip{position:absolute;left:50%;top:24px;transform:translateX(-50%);font-size:13px;color:#7C7C84;font-family:var(--mono)}
+/* C 景深卡片 */
+.sp3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px 48px;margin:0 var(--pad)}
+.sp3 .t3:nth-child(even){margin-top:200px}
+.t3{display:block;perspective:1200px;color:inherit}
+.t3i{position:relative;display:block;aspect-ratio:16/11;transform-style:preserve-3d;transform:rotateX(calc(var(--rx,0deg) + var(--sx,0deg))) rotateY(var(--ry,0deg)) translateZ(var(--sz,0px));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.t3.hov .t3i{transition:transform .12s linear}
+.t3 .plate{position:absolute;inset:0;border-radius:22px;background:var(--tint);box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.t3 .num{position:absolute;right:24px;top:6px;font:600 120px/1 var(--latin);color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.22);transform:translateZ(20px)}
+.t3 .pic{position:absolute;left:9%;right:9%;top:12%;bottom:16%;border-radius:10px;overflow:hidden;background:#fff;transform:translateZ(60px);box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.t3.ph .pic{left:36%;right:36%;top:8%;bottom:8%;border-radius:20px;border:5px solid #0d0d0f}
+.t3 .pic img{width:100%;height:100%;object-fit:cover;object-position:left top}
+.t3 .chips{position:absolute;left:9%;bottom:5%;margin:0;transform:translateZ(90px)}
+.t3 .chips span{background:rgba(20,20,22,.7);backdrop-filter:blur(6px)}
+.t3 .glare{position:absolute;inset:0;border-radius:22px;pointer-events:none;transform:translateZ(100px);mix-blend-mode:screen}
+.t3 .cap{display:block;margin-top:24px} .t3 .cap b{font-family:var(--mono);font-weight:500;font-size:13px;color:#7C7C84}
+.t3 .cap h3{font-size:22px;line-height:30px;font-weight:700;color:#F1F0EC;margin-top:4px} .t3 .cap p{font-size:14px;line-height:22px;color:#A1A1A8;margin-top:4px}
+.works.lite.sp .t3 .cap h3,.works.lite.sp .sp2 .info h3{color:var(--ink)}
+@media (max-width:1100px){
+ .sp2 .info{left:20px;right:20px;width:auto;bottom:72px} .sp2 .info h3{font-size:20px;line-height:28px} .sp2 .info p{display:none}
+ .sp2 .pg{right:20px;left:20px;bottom:28px} .sp2 .pg .bar{flex:1} .sp2 .cd{width:82vw;top:36%} .sp2 .cd.ph{width:44vw}
+ .sp3{grid-template-columns:minmax(0,1fr);gap:56px;margin:0 16px} .sp3 .t3:nth-child(even){margin-top:0}
+ .t3 .num{font-size:72px;right:14px} .t3 .cap h3{font-size:19px;line-height:27px}
+ .t3 .chips{right:9%} .t3 .chips span{font-size:11px;line-height:20px;padding:0 8px}
+}
+@media (min-width:700px) and (max-width:1100px){.sp3{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 24px} .sp3 .t3:nth-child(even){margin-top:120px}}
+@media (prefers-reduced-motion:reduce){.sp1 .vp{transition:none} .t3i{transition:none}}
 </style>
 <!-- 12-12 网站图标（方向B 橙底大F） -->
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -891,11 +977,92 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 /* 进场：进屏一次 */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target);}}),{threshold:0,rootMargin:'0px 0px -10% 0px'});
+/* 12-17 作品区「空间互动」：用户选「电脑 A 画布漫游＋手机 C 景深卡片」，设为默认（auto）。
+   ?works=space1 只看画布 / space2 镜头前推（落选方向留着备查）/ space3 只看景深卡片 */
+{const q=(location.search.match(/[?&]works=(space[123])/i)||[])[1];const MODE=q?q.toLowerCase():(WM==='auto'?'auto':null);
+if(MODE){
+const WK=document.getElementById('works'),R=document.getElementById('rows');
+const RMs=matchMedia('(prefers-reduced-motion:reduce)').matches,MOB=matchMedia('(max-width:1100px)');
+const old=document.getElementById('rowsS');if(old)old.parentNode.removeChild(old);
+WK.classList.remove('g2');WK.classList.add('sp','sp-'+MODE);R.className='';R.removeAttribute('style');
+const TINT={'b2b-design-system/':'#1D2A27','mobile-flow/':'#2A2724','saas-landing/':'#1C2130','rtl-mirror/':'#2A2722','factory-stories/':'#2C2520','hellobuyer/':'#1B2A21','ai-maike/':'#211F2E'};
+const C=CASES,N=C.length,url=c=>CASE_BASE+c.href,ratio=c=>{const m=(c.dim||'1440 × 900').split('×').map(x=>parseFloat(x));return c.ph?812/375:m[1]/m[0];};
+const tags=c=>`<span>${c.k}</span>${c.m.split(' · ').slice(0,2).map(x=>`<span>${x}</span>`).join('')}${c.ai?'<span class="w">AI 项目</span>':''}${c.work?'<span class="w">工作项目</span>':''}`;
+const more=`<a class="gmore" href="#contact">更多工作稿可以联系我要<span aria-hidden="true">→</span></a>`;
+const zm=document.querySelector('#works .zoom');if(zm)zm.style.display='none';
+
+/* ---------- A 画布漫游（电脑）：作品是散在大画布上的画板；按住拖动、触控板左右滑或方向键浏览；近的画板移动快、远的慢（景深）；
+   下面一排 01–07 点一下镜头平滑移到那张；悬停出蓝色选中框（呼应首屏）；鼠标滚轮照常翻页，不被画布吃掉 ---------- */
+const buildA=T=>{
+ // [x,y,宽,景深]：开场以 01 为中心，左右上下都露出半张，提示还能往外拖
+ const P=[[1150,560,720,1],[1980,170,560,.93],[300,250,620,.95],[2020,930,600,1.04],[1560,1080,200,1.07],[300,960,600,.97],[2700,520,520,.91]];
+ const BW=3300,BH=1620;
+ T.innerHTML=`<div class="sp1"><div class="vp" tabindex="0" aria-label="作品画布：按住拖动、左右滑或用方向键浏览，点画板进入案例"><div class="dots"></div><div class="lay">${C.map((c,i)=>{const [x,y,w,d]=P[i];const h=Math.round(w*ratio(c));return `<a class="ab3${c.ph?' ph':''}" href="${url(c)}" data-i="${i}" style="--tint:${TINT[c.href]}" draggable="false"><span class="lb"><b>${c.n}</b>${c.t}<i>${c.dim}</i></span><span class="pic"><img src="${c.img}" alt="${c.t}" loading="lazy" draggable="false"></span><span class="sel" aria-hidden="true"><i></i><i></i><i></i><i></i><em>${c.k} · ${c.m.split(' · ')[0]}</em></span></a>`}).join('')}</div><span class="vhint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1v16M1 9h16M9 1 6.5 3.5M9 1l2.5 2.5M9 17l-2.5-2.5M9 17l2.5-2.5M1 9l2.5-2.5M1 9l2.5 2.5M17 9l-2.5-2.5M17 9l-2.5 2.5"/></svg>按住拖动画布</span></div>
+ <div class="sp-ui"><div class="jump" role="tablist" aria-label="跳到作品">${C.map((c,i)=>`<button type="button" data-i="${i}" title="${c.n} ${c.t}"><b>${c.n}</b><span>${c.t.replace(/改版|栏目首页|外贸订单塔台|采购后台组件库/g,'').trim()}</span></button>`).join('')}</div><div class="mini" aria-hidden="true">${C.map((c,i)=>{const [x,y,w]=P[i];const h=w*ratio(c);return `<i style="left:${x/BW*100}%;top:${y/BH*100}%;width:${w/BW*100}%;height:${h/BH*100}%"></i>`}).join('')}<b></b></div></div>${more}</div>`;
+ const vp=T.querySelector('.vp'),abs=[...vp.querySelectorAll('.ab3')],dots=vp.querySelector('.dots'),view=T.querySelector('.mini b'),jb=[...T.querySelectorAll('.jump button')];
+ let tx=0,ty=0,vx=0,vy=0,drag=null,moved=0,anim=0,ready=false,S=1;const lay=vp.querySelector('.lay');
+ /* 画布按画面宽度等比缩放（窄屏画板整体变小，旁边的画板也能露出来）；下面的坐标都按画布单位算 */
+ const fitS=()=>{S=Math.min(1,Math.max(.62,vp.clientWidth/1350));lay.style.transform=`scale(${S})`;};
+ const W=()=>vp.clientWidth/S,H=()=>vp.clientHeight/S;
+ /* 拖动边界：保证每张画板都能被拖到画面正中，再多留一点余量（各画板景深不同，按它们各自居中所需的位移算） */
+ const clamp=()=>{const ts=P.map((_,i)=>target(i)),xs=ts.map(t=>t[0]),ys=ts.map(t=>t[1]),m=120;tx=Math.min(Math.max(...xs)+m,Math.max(Math.min(...xs)-m,tx));ty=Math.min(Math.max(...ys)+m,Math.max(Math.min(...ys)-m,ty));};
+ const draw=()=>{abs.forEach((a,i)=>{const [x,y,w,d]=P[i];a.style.transform=`translate3d(${(x+tx*d).toFixed(1)}px,${(y+ty*d).toFixed(1)}px,0)`;a.style.width=w+'px';});
+  dots.style.backgroundPosition=`${(tx*S*.6).toFixed(1)}px ${(ty*S*.6).toFixed(1)}px`;view.style.cssText=`left:${-tx/BW*100}%;top:${-ty/BH*100}%;width:${W()/BW*100}%;height:${H()/BH*100}%`;
+  // 离画面中心最近的画板＝当前，底部编号跟着亮
+  let best=0,bd=1e9;P.forEach(([x,y,w,d],i)=>{const h=w*ratio(C[i]);const cx=x+tx*d+w/2-W()/2,cy=y+ty*d+h/2-H()/2;const dd=cx*cx+cy*cy;if(dd<bd){bd=dd;best=i;}});jb.forEach((b,i)=>b.classList.toggle('on',i===best));};
+ const target=i=>{const [x,y,w,d]=P[i];const h=w*ratio(C[i]);return [(W()/2-x-w/2)/d,(H()/2-y-h/2)/d];};
+ const fly=(i,inst)=>{cancelAnimationFrame(anim);const [ex,ey]=target(i);const sx=tx,sy=ty,t0=performance.now(),dur=inst||RMs?0:700;
+  abs.forEach((a,k)=>a.classList.toggle('on',k===i));
+  const step=t=>{const k=dur?Math.min(1,(t-t0)/dur):1,e=1-Math.pow(1-k,3);tx=sx+(ex-sx)*e;ty=sy+(ey-sy)*e;draw();if(k<1)anim=requestAnimationFrame(step);else{clamp();draw();}};anim=requestAnimationFrame(step);};
+ vp.addEventListener('pointerdown',e=>{if(e.button)return;cancelAnimationFrame(anim);drag={x:e.clientX,y:e.clientY,tx,ty};moved=0;vx=vy=0;});
+ addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));if(moved>4){vp.classList.add('dragging');abs.forEach(a=>a.classList.remove('on'));}
+  const ntx=drag.tx+dx/S,nty=drag.ty+dy/S;vx=ntx-tx;vy=nty-ty;tx=ntx;ty=nty;clamp();draw();});
+ const up=()=>{if(!drag)return;drag=null;setTimeout(()=>vp.classList.remove('dragging'),0);if(RMs)return;const go=()=>{if(drag||(Math.abs(vx)<.2&&Math.abs(vy)<.2))return;tx+=vx;ty+=vy;vx*=.92;vy*=.92;clamp();draw();anim=requestAnimationFrame(go);};anim=requestAnimationFrame(go);};
+ addEventListener('pointerup',up);addEventListener('pointercancel',up);
+ abs.forEach(a=>{a.addEventListener('click',e=>{if(moved>6)e.preventDefault();});a.addEventListener('dragstart',e=>e.preventDefault());});
+ // 触控板左右滑动＝平移画布；普通上下滚轮照常翻页
+ vp.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.shiftKey){e.preventDefault();cancelAnimationFrame(anim);tx-=(e.shiftKey&&!e.deltaX?e.deltaY:e.deltaX)/S;clamp();draw();}},{passive:false});
+ vp.addEventListener('keydown',e=>{const k={ArrowLeft:[160,0],ArrowRight:[-160,0],ArrowUp:[0,160],ArrowDown:[0,-160]}[e.key];if(!k)return;e.preventDefault();tx+=k[0];ty+=k[1];clamp();draw();});
+ jb.forEach((b,i)=>b.addEventListener('click',()=>fly(i)));
+ T.querySelector('.mini').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();tx=W()/2-(e.clientX-r.left)/r.width*BW;ty=H()/2-(e.clientY-r.top)/r.height*BH;clamp();draw();});
+ const init=()=>{if(!vp.clientWidth)return;fitS();const [a,b]=target(0);tx=a;ty=b;clamp();draw();ready=true;};
+ init();addEventListener('resize',()=>{if(!ready)init();else{fitS();clamp();draw();}});
+ // 进屏：画布从远处推近、画板从散开落到位置（只播一次）
+ if(!RMs){vp.classList.add('far');new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){if(!ready)init();vp.classList.remove('far');o.disconnect();}},{threshold:.2}).observe(vp);}
+};
+
+/* ---------- C 景深卡片（手机/平板，也可 ?works=space3 在电脑看）：卡片分层；手机随滚动从后仰到放平；电脑鼠标移动时倾斜 ---------- */
+const buildC=T=>{
+ T.innerHTML=`<div class="sp3">${C.map((c,i)=>`<a class="t3${c.ph?' ph':''}" href="${url(c)}" style="--tint:${TINT[c.href]}"><span class="t3i"><span class="plate"></span><span class="num" aria-hidden="true">${c.n}</span><span class="pic"><img src="${c.img}" alt="${c.t}" loading="lazy" draggable="false"></span><span class="chips">${tags(c)}</span><span class="glare"></span></span><span class="cap"><b>${c.n}</b><h3>${c.t}</h3><p>${c.d}</p></span></a>`).join('')}</div>${more}`;
+ const ts=[...T.querySelectorAll('.t3')];
+ ts.forEach(t=>{const i=t.querySelector('.t3i'),g=t.querySelector('.glare');
+  t.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||RMs)return;const r=i.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;t.classList.add('hov');i.style.setProperty('--ry',(px*16).toFixed(2)+'deg');i.style.setProperty('--rx',(-py*12).toFixed(2)+'deg');g.style.background=`radial-gradient(circle at ${(px+.5)*100}% ${(py+.5)*100}%,rgba(255,255,255,.22),transparent 55%)`;});
+  t.addEventListener('pointerleave',()=>{t.classList.remove('hov');i.style.setProperty('--ry','0deg');i.style.setProperty('--rx','0deg');g.style.background='';});});
+ const tick=()=>{if(!T.offsetParent)return;const Hh=innerHeight;ts.forEach(t=>{const r=t.getBoundingClientRect();const k=Math.max(0,Math.min(1,(r.top+r.height/2-Hh*.45)/(Hh*.6)));t.style.setProperty('--sx',(k*(MOB.matches?26:14)).toFixed(2)+'deg');t.style.setProperty('--sz',(k*-110).toFixed(0)+'px');});};
+ if(!RMs){addEventListener('scroll',()=>requestAnimationFrame(tick),{passive:true});addEventListener('resize',tick);tick();}
+};
+
+/* ---------- B 镜头前推（落选，?works=space2 备查） ---------- */
+const buildB=T=>{
+ T.innerHTML=`<div class="sp2" style="height:${N*70+60}vh"><div class="st"><div class="scene">${C.map((c,i)=>`<a class="cd${c.ph?' ph':''}" href="${url(c)}" style="--tint:${TINT[c.href]}"><span class="pic"><img src="${c.img}" alt="${c.t}" loading="lazy" draggable="false"></span></a>`).join('')}</div><div class="info"></div><div class="pg"><b>01</b> / ${String(N).padStart(2,'0')}<span class="bar"><i></i></span></div><div class="tip">往下滚，镜头往前飞</div></div></div>`;
+ const box=T.querySelector('.sp2'),cds=[...box.querySelectorAll('.cd')],inf=box.querySelector('.info');let cur=-1;const D=()=>MOB.matches?700:1000;
+ const setInfo=i=>{if(i===cur)return;cur=i;const c=C[i];inf.classList.remove('on');setTimeout(()=>{inf.innerHTML=`<div class="no">${c.n}</div><h3>${c.t}</h3><p>${c.d}</p><div class="chips">${tags(c)}</div><a class="go" href="${url(c)}">看这个案例 →</a>`;inf.classList.add('on');},RMs?0:120);box.querySelector('.pg b').textContent=c.n;};
+ const frame=()=>{const r=box.getBoundingClientRect(),len=r.height-innerHeight;const p=Math.min(1,Math.max(0,-r.top/len));const d=D(),cam=p*(N-1)*d,mob=MOB.matches;box.querySelector('.bar i').style.width=(p*100)+'%';
+  cds.forEach((el,i)=>{const zz=-i*d+cam,side=i%2?1:-1,x=mob?side*30:side*(260+((i*37)%60)),y=mob?-40+(i%3)*14:((i*53)%90)-45;const op=zz>260?Math.max(0,1-(zz-260)/240):zz<-3*d?Math.max(0,1-(-3*d-zz)/d):1;
+   el.style.transform=`translate3d(calc(-50% + ${x}px),calc(-50% + ${y}px),${zz}px) rotateY(${mob?0:-side*8}deg)`;el.style.opacity=op;el.style.pointerEvents=Math.abs(zz)<d/2?'auto':'none';el.style.zIndex=1000+Math.round(zz);});
+  setInfo(Math.min(N-1,Math.round(p*(N-1))));};
+ addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});addEventListener('resize',frame);frame();
+};
+
+if(MODE==='auto'){buildA(R);const R2=document.createElement('div');R2.id='rowsS';R.after(R2);buildC(R2);}
+else if(MODE==='space1')buildA(R);else if(MODE==='space2')buildB(R);else buildC(R);
+}}
+
 /* 12-12 出场（按《出场动效基础规范》）：第二块起。T=文字层（按阅读顺序每级0.06s）；C 卡片／I 列表项／N 数字=内容层（同一批逐个错开0.08s，排在文字后面） */
 {const RM2=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const T={works:'.eb,.h2,.lead',flow:'.top .eb,.top .h2,.top .lead',about:'.eb,.say2',wf:'.side .eb,.side .h2,.side .lead',cts:'.ctw > .eb'};
- const C={works:'.gc,.sl-tr .sc',wf:'.sc4'};
- const I={works:'.gmore,.sl-ctl',flow:'.branch,.ver',about:'.tenets > div',wf:'.side .svc > div,.side .acts,.side .note',cts:'.sig > div,.foot'};
+ const C={works:'.gc,.sl-tr .sc,.t3',wf:'.sc4'};
+ const I={works:'.gmore,.sl-ctl,.sp-ui',flow:'.branch,.ver',about:'.tenets > div',wf:'.side .svc > div,.side .acts,.side .note',cts:'.sig > div,.foot'};
  const N={flow:'.nums > div'};
  const vis=e=>!e.checkVisibility||e.checkVisibility();const items=[];const add=(e,k,lv)=>{if(vis(e)&&!items.some(x=>x.e===e))items.push({e,k,lv});};
  for(const id of ['works','flow','about','wf','cts']){const sec=document.getElementById(id);if(!sec)continue;sec.querySelectorAll('.rv').forEach(w=>w.classList.add('rv-w'));
