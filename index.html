@@ -688,6 +688,25 @@ a:hover .arw,a:focus-visible .arw{background:var(--org);border-color:var(--org);
 }
 @media (min-width:700px) and (max-width:1100px){.sp3{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 24px} .sp3 .t3:nth-child(even){margin-top:120px}}
 @media (prefers-reduced-motion:reduce){.sp1 .vp{transition:none} .t3i{transition:none}}
+
+/* 12-17 作品图加载：没到之前画板占好位置、底色上一道扫光；到了淡入 */
+.ab3 .pic img,.t3 .pic img{opacity:0;transition:opacity .45s ease}
+.ab3 .pic img.ok,.t3 .pic img.ok{opacity:1}
+.ab3 .pic,.t3 .pic{background-image:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.07) 50%,transparent 70%);background-size:250% 100%;background-repeat:no-repeat;animation:spLoad 1.4s linear infinite}
+.ab3 .pic:has(img.ok),.t3 .pic:has(img.ok){animation:none;background-image:none}
+@keyframes spLoad{from{background-position:130% 0}to{background-position:-30% 0}}
+@media (prefers-reduced-motion:reduce){.ab3 .pic,.t3 .pic{animation:none}.ab3 .pic img,.t3 .pic img{transition:none}}
+
+/* 12-17 画布透视：画板分层（标签、选中框在前，悬停时图浮起），图上跟鼠标的高光 */
+.ab3{transform-style:preserve-3d}
+.ab3 .lb{transform:translateZ(28px)}
+.ab3 .sel{transform:translateZ(18px)}
+.ab3 .pic{position:relative}
+.ab3:hover .pic,.ab3:hover .sel{transform:translateZ(36px) translateY(-6px)}
+.ab3 .sel{transition:opacity .2s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.ab3 .pic::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.16),transparent 55%);opacity:0;transition:opacity .3s}
+.ab3:hover .pic::after{opacity:1}
+@media (prefers-reduced-motion:reduce){.ab3:hover .pic{transform:none}.ab3 .pic::after{display:none}}
 </style>
 <!-- 12-12 网站图标（方向B 橙底大F） -->
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -986,6 +1005,9 @@ const RMs=matchMedia('(prefers-reduced-motion:reduce)').matches,MOB=matchMedia('
 const old=document.getElementById('rowsS');if(old)old.parentNode.removeChild(old);
 WK.classList.remove('g2');WK.classList.add('sp','sp-'+MODE);R.className='';R.removeAttribute('style');
 const TINT={'b2b-design-system/':'#1D2A27','mobile-flow/':'#2A2724','saas-landing/':'#1C2130','rtl-mirror/':'#2A2722','factory-stories/':'#2C2520','hellobuyer/':'#1B2A21','ai-maike/':'#211F2E'};
+const IMG2S={"assets/case01.png": {"set": "assets/case01-567.webp 567w, assets/case01-1134.webp 1134w", "sizes": "(max-width:1100px) 567px, 496px"}, "assets/case02.jpg": {"set": "assets/case02-264.webp 264w, assets/case02-528.webp 528w", "sizes": "(max-width:1100px) 264px, 232px"}, "assets/case03.jpg": {"set": "assets/case03-669.webp 669w, assets/case03-1338.webp 1338w", "sizes": "(max-width:1100px) 669px, 584px"}, "assets/case04.jpg": {"set": "assets/case04-506.webp 506w, assets/case04-1012.webp 1012w", "sizes": "(max-width:1100px) 506px, 476px"}, "assets/case06.jpg": {"set": "assets/case06-740.webp 740w, assets/case06-1440.webp 1440w", "sizes": "(max-width:1100px) 740px, 646px"}, "assets/case07.jpg": {"set": "assets/case07-699.webp 699w, assets/case07-1398.webp 1398w", "sizes": "(max-width:1100px) 699px, 611px"}, "assets/case08.jpg": {"set": "assets/case08-496.webp 496w, assets/case08-992.webp 992w", "sizes": "(max-width:1100px) 496px, 476px"}};/* 和网格版 IMG2 同一份（那份在别的作用域里拿不到） */
+const NAT={'assets/case01.png':[1440,802],'assets/case02.jpg':[800,1000],'assets/case03.jpg':[1440,680],'assets/case04.jpg':[1600,1000],'assets/case06.jpg':[1440,615],'assets/case07.jpg':[1440,651],'assets/case08.jpg':[1200,764]};
+const imgA=(c,sz,eager)=>{const m=IMG2S[c.img],n=NAT[c.img];return `<img src="${c.img}"${m?` srcset="${m.set}" sizes="${sz}"`:''}${n?` width="${n[0]}" height="${n[1]}"`:''} alt="${c.t}" loading="${eager?'eager':'lazy'}" decoding="async" draggable="false" onload="this.classList.add('ok')">`;};
 const C=CASES,N=C.length,url=c=>CASE_BASE+c.href,ratio=c=>{const m=(c.dim||'1440 × 900').split('×').map(x=>parseFloat(x));return c.ph?812/375:m[1]/m[0];};
 const tags=c=>`<span>${c.k}</span>${c.m.split(' · ').slice(0,2).map(x=>`<span>${x}</span>`).join('')}${c.ai?'<span class="w">AI 项目</span>':''}${c.work?'<span class="w">工作项目</span>':''}`;
 const more=`<a class="gmore" href="#contact">更多工作稿可以联系我要<span aria-hidden="true">→</span></a>`;
@@ -997,16 +1019,17 @@ const buildA=T=>{
  // [x,y,宽,景深]：开场以 01 为中心，左右上下都露出半张，提示还能往外拖
  const P=[[1150,560,720,1],[1980,170,560,.93],[300,250,620,.95],[2020,930,600,1.04],[1560,1080,200,1.07],[300,960,600,.97],[2700,520,520,.91]];
  const BW=3300,BH=1620;
- T.innerHTML=`<div class="sp1"><div class="vp" tabindex="0" aria-label="作品画布：按住拖动、左右滑或用方向键浏览，点画板进入案例"><div class="dots"></div><div class="lay">${C.map((c,i)=>{const [x,y,w,d]=P[i];const h=Math.round(w*ratio(c));return `<a class="ab3${c.ph?' ph':''}" href="${url(c)}" data-i="${i}" style="--tint:${TINT[c.href]}" draggable="false"><span class="lb"><b>${c.n}</b>${c.t}<i>${c.dim}</i></span><span class="pic"><img src="${c.img}" alt="${c.t}" loading="lazy" draggable="false"></span><span class="sel" aria-hidden="true"><i></i><i></i><i></i><i></i><em>${c.k} · ${c.m.split(' · ')[0]}</em></span></a>`}).join('')}</div><span class="vhint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1v16M1 9h16M9 1 6.5 3.5M9 1l2.5 2.5M9 17l-2.5-2.5M9 17l2.5-2.5M1 9l2.5-2.5M1 9l2.5 2.5M17 9l-2.5-2.5M17 9l-2.5 2.5"/></svg>按住拖动画布</span></div>
+ T.innerHTML=`<div class="sp1"><div class="vp" tabindex="0" aria-label="作品画布：按住拖动、左右滑或用方向键浏览，点画板进入案例"><div class="dots"></div><div class="lay">${C.map((c,i)=>{const [x,y,w,d]=P[i];const h=Math.round(w*ratio(c));return `<a class="ab3${c.ph?' ph':''}" href="${url(c)}" data-i="${i}" style="--tint:${TINT[c.href]}" draggable="false"><span class="lb"><b>${c.n}</b>${c.t}<i>${c.dim}</i></span><span class="pic">${imgA(c,w+'px',matchMedia('(min-width:1101px)').matches)}</span><span class="sel" aria-hidden="true"><i></i><i></i><i></i><i></i><em>${c.k} · ${c.m.split(' · ')[0]}</em></span></a>`}).join('')}</div><span class="vhint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1v16M1 9h16M9 1 6.5 3.5M9 1l2.5 2.5M9 17l-2.5-2.5M9 17l2.5-2.5M1 9l2.5-2.5M1 9l2.5 2.5M17 9l-2.5-2.5M17 9l-2.5 2.5"/></svg>按住拖动画布</span></div>
  <div class="sp-ui"><div class="jump" role="tablist" aria-label="跳到作品">${C.map((c,i)=>`<button type="button" data-i="${i}" title="${c.n} ${c.t}"><b>${c.n}</b><span>${c.t.replace(/改版|栏目首页|外贸订单塔台|采购后台组件库/g,'').trim()}</span></button>`).join('')}</div><div class="mini" aria-hidden="true">${C.map((c,i)=>{const [x,y,w]=P[i];const h=w*ratio(c);return `<i style="left:${x/BW*100}%;top:${y/BH*100}%;width:${w/BW*100}%;height:${h/BH*100}%"></i>`}).join('')}<b></b></div></div>${more}</div>`;
  const vp=T.querySelector('.vp'),abs=[...vp.querySelectorAll('.ab3')],dots=vp.querySelector('.dots'),view=T.querySelector('.mini b'),jb=[...T.querySelectorAll('.jump button')];
  let tx=0,ty=0,vx=0,vy=0,drag=null,moved=0,anim=0,ready=false,S=1;const lay=vp.querySelector('.lay');
+ const R=P.map(()=>({x:0,y:0})),HV=P.map(()=>null);let lastMv=0,tk=0;
  /* 画布按画面宽度等比缩放（窄屏画板整体变小，旁边的画板也能露出来）；下面的坐标都按画布单位算 */
  const fitS=()=>{S=Math.min(1,Math.max(.62,vp.clientWidth/1350));lay.style.transform=`scale(${S})`;};
  const W=()=>vp.clientWidth/S,H=()=>vp.clientHeight/S;
  /* 拖动边界：保证每张画板都能被拖到画面正中，再多留一点余量（各画板景深不同，按它们各自居中所需的位移算） */
  const clamp=()=>{const ts=P.map((_,i)=>target(i)),xs=ts.map(t=>t[0]),ys=ts.map(t=>t[1]),m=120;tx=Math.min(Math.max(...xs)+m,Math.max(Math.min(...xs)-m,tx));ty=Math.min(Math.max(...ys)+m,Math.max(Math.min(...ys)-m,ty));};
- const draw=()=>{abs.forEach((a,i)=>{const [x,y,w,d]=P[i];a.style.transform=`translate3d(${(x+tx*d).toFixed(1)}px,${(y+ty*d).toFixed(1)}px,0)`;a.style.width=w+'px';});
+ const draw=()=>{abs.forEach((a,i)=>{const [x,y,w,d]=P[i];a.style.transform=`translate3d(${(x+tx*d).toFixed(1)}px,${(y+ty*d).toFixed(1)}px,0) perspective(1400px) rotateX(${R[i].x.toFixed(2)}deg) rotateY(${R[i].y.toFixed(2)}deg)`;a.style.width=w+'px';});
   dots.style.backgroundPosition=`${(tx*S*.6).toFixed(1)}px ${(ty*S*.6).toFixed(1)}px`;view.style.cssText=`left:${-tx/BW*100}%;top:${-ty/BH*100}%;width:${W()/BW*100}%;height:${H()/BH*100}%`;
   // 离画面中心最近的画板＝当前，底部编号跟着亮
   let best=0,bd=1e9;P.forEach(([x,y,w,d],i)=>{const h=w*ratio(C[i]);const cx=x+tx*d+w/2-W()/2,cy=y+ty*d+h/2-H()/2;const dd=cx*cx+cy*cy;if(dd<bd){bd=dd;best=i;}});jb.forEach((b,i)=>b.classList.toggle('on',i===best));};
@@ -1015,9 +1038,18 @@ const buildA=T=>{
   abs.forEach((a,k)=>a.classList.toggle('on',k===i));
   const step=t=>{const k=dur?Math.min(1,(t-t0)/dur):1,e=1-Math.pow(1-k,3);tx=sx+(ex-sx)*e;ty=sy+(ey-sy)*e;draw();if(k<1)anim=requestAnimationFrame(step);else{clamp();draw();}};anim=requestAnimationFrame(step);};
  vp.addEventListener('pointerdown',e=>{if(e.button)return;cancelAnimationFrame(anim);drag={x:e.clientX,y:e.clientY,tx,ty};moved=0;vx=vy=0;});
- addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));if(moved>4){vp.classList.add('dragging');abs.forEach(a=>a.classList.remove('on'));}
-  const ntx=drag.tx+dx/S,nty=drag.ty+dy/S;vx=ntx-tx;vy=nty-ty;tx=ntx;ty=nty;clamp();draw();});
- const up=()=>{if(!drag)return;drag=null;setTimeout(()=>vp.classList.remove('dragging'),0);if(RMs)return;const go=()=>{if(drag||(Math.abs(vx)<.2&&Math.abs(vy)<.2))return;tx+=vx;ty+=vy;vx*=.92;vy*=.92;clamp();draw();anim=requestAnimationFrame(go);};anim=requestAnimationFrame(go);};
+ addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));if(moved>4){vp.classList.add('dragging');abs.forEach(a=>a.classList.remove('on'));HV.fill(null);}
+  const ntx=drag.tx+dx/S,nty=drag.ty+dy/S;vx=ntx-tx;vy=nty-ty;tx=ntx;ty=nty;lastMv=performance.now();clamp();draw();kick();});
+ const up=()=>{if(!drag)return;drag=null;setTimeout(()=>vp.classList.remove('dragging'),0);if(RMs)return;const go=()=>{if(drag||(Math.abs(vx)<.2&&Math.abs(vy)<.2))return;tx+=vx;ty+=vy;vx*=.92;vy*=.92;clamp();draw();anim=requestAnimationFrame(go);};anim=requestAnimationFrame(go);kick();};
+ /* 透视：拖动速度→倾斜（按景深放大），悬停→跟鼠标倾斜；每帧往目标角度缓动，到位就停 */
+ const tilt=()=>{tk=0;if(drag&&performance.now()-lastMv>60){vx=vy=0;}
+  const gy=Math.max(-12,Math.min(12,vx*.6)),gx=Math.max(-9,Math.min(9,-vy*.6));let live=false;
+  R.forEach((r,i)=>{const d=P[i][3],h=HV[i],ax=gx*d+(h?h[1]:0),ay=gy*d+(h?h[0]:0);r.x+=(ax-r.x)*.14;r.y+=(ay-r.y)*.14;if(Math.abs(ax-r.x)>.02||Math.abs(ay-r.y)>.02)live=true;});
+  draw();if(live||drag||Math.abs(vx)>.2||Math.abs(vy)>.2)tk=requestAnimationFrame(tilt);};
+ function kick(){if(!tk&&!RMs)tk=requestAnimationFrame(tilt);}
+ abs.forEach((a,i)=>{const pic=a.querySelector('.pic');
+  a.addEventListener('pointermove',e=>{if(drag||RMs||e.pointerType!=='mouse')return;const r=pic.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;HV[i]=[px*14,-py*10];a.style.setProperty('--gx',((px+.5)*100).toFixed(1)+'%');a.style.setProperty('--gy',((py+.5)*100).toFixed(1)+'%');kick();});
+  a.addEventListener('pointerleave',()=>{HV[i]=null;kick();});});
  addEventListener('pointerup',up);addEventListener('pointercancel',up);
  abs.forEach(a=>{a.addEventListener('click',e=>{if(moved>6)e.preventDefault();});a.addEventListener('dragstart',e=>e.preventDefault());});
  // 触控板左右滑动＝平移画布；普通上下滚轮照常翻页
@@ -1033,7 +1065,7 @@ const buildA=T=>{
 
 /* ---------- C 景深卡片（手机/平板，也可 ?works=space3 在电脑看）：卡片分层；手机随滚动从后仰到放平；电脑鼠标移动时倾斜 ---------- */
 const buildC=T=>{
- T.innerHTML=`<div class="sp3">${C.map((c,i)=>`<a class="t3${c.ph?' ph':''}" href="${url(c)}" style="--tint:${TINT[c.href]}"><span class="t3i"><span class="plate"></span><span class="num" aria-hidden="true">${c.n}</span><span class="pic"><img src="${c.img}" alt="${c.t}" loading="lazy" draggable="false"></span><span class="chips">${tags(c)}</span><span class="glare"></span></span><span class="cap"><b>${c.n}</b><h3>${c.t}</h3><p>${c.d}</p></span></a>`).join('')}</div>${more}`;
+ T.innerHTML=`<div class="sp3">${C.map((c,i)=>`<a class="t3${c.ph?' ph':''}" href="${url(c)}" style="--tint:${TINT[c.href]}"><span class="t3i"><span class="plate"></span><span class="num" aria-hidden="true">${c.n}</span><span class="pic">${imgA(c,'(max-width:700px) 82vw, 40vw',false)}</span><span class="chips">${tags(c)}</span><span class="glare"></span></span><span class="cap"><b>${c.n}</b><h3>${c.t}</h3><p>${c.d}</p></span></a>`).join('')}</div>${more}`;
  const ts=[...T.querySelectorAll('.t3')];
  ts.forEach(t=>{const i=t.querySelector('.t3i'),g=t.querySelector('.glare');
   t.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||RMs)return;const r=i.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;t.classList.add('hov');i.style.setProperty('--ry',(px*16).toFixed(2)+'deg');i.style.setProperty('--rx',(-py*12).toFixed(2)+'deg');g.style.background=`radial-gradient(circle at ${(px+.5)*100}% ${(py+.5)*100}%,rgba(255,255,255,.22),transparent 55%)`;});
